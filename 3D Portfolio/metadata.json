@@ -1,0 +1,6 @@
+{
+  "name": "3D Personal Portfolio",
+  "description": "A futuristic, minimalist, Apple-style 3D personal portfolio website featuring an interactive scroll-driven morphing shape, custom starry space, and click-to-explore project nodes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
