@@ -7,7 +7,7 @@ Interactive 3D developer portfolio built with React 19, TypeScript, React Three 
 ## Highlights
 
 - **3D Procedural Core & Orbital Nodes:** Custom GLSL Fresnel/harmonic displacement sculpture, 1,200-star particle backdrop, and clickable orbital project nodes.
-- **Real Project Showcase:** Features **PillSync** (with direct Android v1.6 APK release download), **Holmes Agent**, this **3D Spatial Portfolio**, and **RigForge AI**.
+- **Real Project Showcase:** Features **PillSync** ([v1.6 APK](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk)), **Holmes Agent**, this **3D Spatial Portfolio**, and **RigForge AI** ([Live Demo](https://rigforge-ai.vercel.app)).
 - **Responsive & Accessible:** Desktop & mobile floating navigation, keyboard-dismissible case study modal, copyable contact email, and opt-in procedural ambient audio.
 
 ## Local Development
