@@ -194,6 +194,11 @@ export const PROJECTS: Project[] = [
     ],
     links: [
       {
+        label: "Live Demo",
+        url: "https://rigforge-ai.vercel.app",
+        kind: "live",
+      },
+      {
         label: "GitHub Repo",
         url: "https://github.com/Arif13010/RigForge-AI",
         kind: "github",
