@@ -8,13 +8,35 @@
 }
 
 html {
-  scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
+  background-color: #050508;
+  color-scheme: dark;
 }
 
-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(99, 102, 241, 0.35);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.55);
 }
 
 @keyframes soundWave {
@@ -37,4 +59,3 @@ section {
 .sound-bar-4 {
   animation: soundWave 0.7s ease-in-out infinite 0.45s;
 }
-

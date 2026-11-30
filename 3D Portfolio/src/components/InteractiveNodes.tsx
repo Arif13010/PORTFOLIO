@@ -160,8 +160,8 @@ function NodeItem({
           style={{
             pointerEvents: "none",
             transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-            transform: `scale(${hovered || isSelected ? 1 : 0.85})`,
-            opacity: hovered || isSelected ? 1 : 0,
+            transform: `scale(${hovered || isSelected ? 1 : 0.9})`,
+            opacity: hovered || isSelected ? 1 : 0.82,
           }}
         >
           <div className="flex flex-col items-center select-none whitespace-nowrap">

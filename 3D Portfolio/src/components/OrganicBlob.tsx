@@ -23,36 +23,36 @@ export default function OrganicBlob({
   // Define section-based target transformation states
   const sectionTransforms = useMemo(() => [
     {
-      position: new THREE.Vector3(0, 0.2, 0),
-      scale: 1.8,
-      distortion: 0.15,
+      position: new THREE.Vector3(1.55, 0.15, -0.2), // Frame right side of Hero
+      scale: 1.55,
+      distortion: 0.14,
       frequency: 1.2,
-      colorA: new THREE.Color("#007aff"), // Apple standard blue
-      colorB: new THREE.Color("#5856d6"), // Purple
+      colorA: new THREE.Color("#38bdf8"), // Sky cyan
+      colorB: new THREE.Color("#6366f1"), // Indigo
     },
     {
-      position: new THREE.Vector3(-1.3, 0.0, 0), // Shift left for project info
-      scale: 1.3,
-      distortion: 0.25, // More energetic morphing
-      frequency: 1.8,
-      colorA: new THREE.Color("#ff2d55"), // Rose/pink
-      colorB: new THREE.Color("#af52de"), // Violet
+      position: new THREE.Vector3(1.25, 0.05, -0.35), // Frame right orbital cluster
+      scale: 1.25,
+      distortion: 0.22,
+      frequency: 1.75,
+      colorA: new THREE.Color("#6366f1"), // Indigo
+      colorB: new THREE.Color("#c084fc"), // Violet
     },
     {
-      position: new THREE.Vector3(1.3, -0.2, 0), // Shift right for tech stack
-      scale: 1.5,
-      distortion: 0.1, // Subtle, sharp technical state
-      frequency: 2.2,
-      colorA: new THREE.Color("#34c759"), // Green
-      colorB: new THREE.Color("#00c7be"), // Teal
-    },
-    {
-      position: new THREE.Vector3(0, 0.3, -0.5), // Center, deep
+      position: new THREE.Vector3(-1.45, -0.15, -0.3), // Balance Stack bento grid
       scale: 1.4,
-      distortion: 0.08, // Serene, peaceful
+      distortion: 0.1,
+      frequency: 2.1,
+      colorA: new THREE.Color("#34d399"), // Emerald
+      colorB: new THREE.Color("#38bdf8"), // Sky
+    },
+    {
+      position: new THREE.Vector3(1.1, 0.1, -0.5), // Calm Contact accent
+      scale: 1.35,
+      distortion: 0.08,
       frequency: 0.9,
-      colorA: new THREE.Color("#007aff"), // Blue
-      colorB: new THREE.Color("#ff9500"), // Orange highlight
+      colorA: new THREE.Color("#6366f1"), // Indigo
+      colorB: new THREE.Color("#38bdf8"), // Cyan
     },
   ], []);
 
@@ -272,7 +272,7 @@ export default function OrganicBlob({
       // Fade outer shell slightly when zooming to nodes to make content stand out
       materialRef.current.uniforms.uOpacity.value = THREE.MathUtils.lerp(
         materialRef.current.uniforms.uOpacity.value,
-        zoomActive ? 0.3 : 0.82,
+        zoomActive ? 0.24 : 0.62,
         0.08
       );
     }

@@ -1,20 +1,12 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Syed Aafaq Arif — 3D Spatial Portfolio
 
-# Run and deploy your AI Studio app
+React 19 + TypeScript + React Three Fiber + Tailwind CSS v4 portfolio deployed at https://portfolio-beige-eta-84.vercel.app.
 
-This contains everything you need to run your app locally.
+## Commands
 
-View your app in AI Studio: https://ai.studio/apps/61a0c4ca-f5a0-44b5-b89b-68082d634e3a
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run lint    # tsc --noEmit
+npm run build   # production bundle -> dist/
+```

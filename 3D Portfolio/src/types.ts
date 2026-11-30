@@ -3,6 +3,12 @@ export interface ProjectStats {
   value: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+  kind: "github" | "live" | "apk";
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -15,10 +21,21 @@ export interface Project {
   color: string;
   stats: ProjectStats[];
   longDescription: string;
+  highlights: string[];
+  links?: ProjectLink[];
 }
 
 export interface ActiveSection {
   id: string;
+  label: string;
   title: string;
   subtitle: string;
+}
+
+export interface SkillPillar {
+  id: string;
+  title: string;
+  description: string;
+  accent: string;
+  tags: string[];
 }
