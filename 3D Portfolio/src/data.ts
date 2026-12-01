@@ -3,7 +3,6 @@ import {
   ActiveSection,
   SkillPillar,
   MilestoneItem,
-  ValueProp,
 } from "./types";
 
 export const PROFILE = {
@@ -21,40 +20,6 @@ export const PROFILE = {
     "https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk",
   statusText: "Open to Internships & Full-Stack / AI Engineering Roles",
 };
-
-export const HERO_METRICS = [
-  { label: "Shipped Systems", value: "4+", detail: "Mobile, Web & AI" },
-  { label: "Verified Tests", value: "136", detail: "100% Pass Suite" },
-  { label: "AI Fast-Path", value: "<1s", detail: "Streaming Latency" },
-  { label: "Indic OCR", value: "7 Langs", detail: "Live Android APK" },
-];
-
-export const VALUE_PROPS: ValueProp[] = [
-  {
-    id: "delivery",
-    title: "Zero-to-One Product Delivery",
-    metric: "APK + Live Cloud",
-    description:
-      "Ships complete products beyond prototypes—from signed Capacitor Android APKs (PillSync v1.6) to live Vercel full-stack web apps (RigForge AI).",
-    accent: "sky",
-  },
-  {
-    id: "hybrid-ai",
-    title: "Pragmatic, Cost-Aware AI",
-    metric: "Zero-Key & Hybrid",
-    description:
-      "Pairs LLM reasoning (Gemini, Ollama) with deterministic validators and offline fallbacks (Tesseract.js) so systems remain fast, reliable, and cost-efficient.",
-    accent: "indigo",
-  },
-  {
-    id: "quality",
-    title: "Engineering Rigor & Privacy",
-    metric: "136 Tests · DPDP",
-    description:
-      "Maintains automated unit test coverage, strict TypeScript contracts, and DPDP Act 2023 privacy-first consent flows across user-facing software.",
-    accent: "emerald",
-  },
-];
 
 export const SECTIONS: ActiveSection[] = [
   {

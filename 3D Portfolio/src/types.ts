@@ -54,11 +54,3 @@ export interface MilestoneItem {
   summary: string;
   tags: string[];
 }
-
-export interface ValueProp {
-  id: string;
-  title: string;
-  metric: string;
-  description: string;
-  accent: "sky" | "indigo" | "emerald";
-}

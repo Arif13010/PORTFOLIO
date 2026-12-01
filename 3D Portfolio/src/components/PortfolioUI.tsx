@@ -16,23 +16,18 @@ import {
   Mail,
   MapPin,
   Moon,
-  Rocket,
   Server,
-  ShieldCheck,
   Smartphone,
-  Sparkles,
   Sun,
   VolumeX,
 } from "lucide-react";
 import { Project, ProjectFilterGroup, ProjectLink } from "../types";
 import {
-  HERO_METRICS,
   MILESTONES,
   PROFILE,
   PROJECTS,
   SECTIONS,
   SKILL_PILLARS,
-  VALUE_PROPS,
 } from "../data";
 import { audioEngine } from "../lib/audioEngine";
 import ProjectModal from "./ProjectModal";
@@ -98,12 +93,6 @@ function PillarIcon({ id }: { id: string }) {
   if (id === "frontend") return <Layers className="h-5 w-5" />;
   if (id === "mobile") return <Smartphone className="h-5 w-5" />;
   return <Server className="h-5 w-5" />;
-}
-
-function ValuePropIcon({ id }: { id: string }) {
-  if (id === "delivery") return <Rocket className="h-4 w-4" />;
-  if (id === "hybrid-ai") return <Sparkles className="h-4 w-4" />;
-  return <ShieldCheck className="h-4 w-4" />;
 }
 
 function ProjectQuickLinkIcon({ kind }: { kind: ProjectLink["kind"] }) {
@@ -455,40 +444,6 @@ export default function PortfolioUI({
                   agents with 136 passing tests and live full-stack web apps.
                 </motion.p>
 
-                {/* Proof Metrics Bar for Hiring Managers */}
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.55, delay: 0.14 }}
-                  className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1"
-                >
-                  {HERO_METRICS.map((m) => (
-                    <div
-                      key={m.label}
-                      className={`p-3.5 rounded-2xl border backdrop-blur-md transition-transform hover:-translate-y-0.5 ${cardSurface}`}
-                    >
-                      <div className="text-xl sm:text-2xl font-display font-bold bg-gradient-to-r from-sky-500 to-indigo-600 bg-clip-text text-transparent">
-                        {m.value}
-                      </div>
-                      <div
-                        className={`text-[11px] font-semibold leading-tight mt-0.5 ${
-                          isLight ? "text-slate-800" : "text-white/90"
-                        }`}
-                      >
-                        {m.label}
-                      </div>
-                      <div
-                        className={`text-[10px] font-mono ${
-                          isLight ? "text-slate-500" : "text-white/50"
-                        }`}
-                      >
-                        {m.detail}
-                      </div>
-                    </div>
-                  ))}
-                </motion.div>
-
                 {/* Primary CTAs */}
                 <motion.div
                   initial={{ opacity: 0, y: 14 }}
@@ -689,56 +644,6 @@ export default function PortfolioUI({
                 </div>
               </motion.div>
             </div>
-
-            {/* Why Hire Me / Engineering Value Pillars */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-4 pointer-events-auto"
-            >
-              {VALUE_PROPS.map((prop) => {
-                const styles = ACCENT_CLASSES[prop.accent];
-                return (
-                  <div
-                    key={prop.id}
-                    className={`p-5 rounded-2xl border backdrop-blur-xl transition-all duration-200 ${cardSurface} ${
-                      isLight ? styles.borderHoverLight : styles.borderHoverDark
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <div
-                        className={`h-8 w-8 rounded-xl border flex items-center justify-center ${
-                          isLight ? styles.iconBoxLight : styles.iconBoxDark
-                        }`}
-                      >
-                        <ValuePropIcon id={prop.id} />
-                      </div>
-                      <span
-                        className={`text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full ${
-                          isLight
-                            ? "bg-slate-100 text-slate-600"
-                            : "bg-white/10 text-white/75"
-                        }`}
-                      >
-                        {prop.metric}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-display font-bold mb-1">
-                      {prop.title}
-                    </h3>
-                    <p
-                      className={`text-xs leading-relaxed ${
-                        isLight ? "text-slate-600" : "text-white/65"
-                      }`}
-                    >
-                      {prop.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </motion.div>
           </div>
         </section>
 
