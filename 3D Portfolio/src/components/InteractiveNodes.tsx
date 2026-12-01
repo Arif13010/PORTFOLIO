@@ -9,14 +9,16 @@ interface InteractiveNodesProps {
   activeSectionIndex: number;
   onNodeSelect: (project: Project) => void;
   selectedProject: Project | null;
+  theme: "light" | "dark";
 }
 
 export default function InteractiveNodes({
   activeSectionIndex,
   onNodeSelect,
   selectedProject,
+  theme,
 }: InteractiveNodesProps) {
-  const isVisible = activeSectionIndex === 1; // Only show in Projects section (index 1)
+  const isVisible = activeSectionIndex === 1;
 
   return (
     <group>
@@ -28,6 +30,7 @@ export default function InteractiveNodes({
           isVisible={isVisible}
           onSelect={onNodeSelect}
           isSelected={selectedProject?.id === project.id}
+          theme={theme}
         />
       ))}
     </group>
@@ -40,6 +43,7 @@ interface NodeItemProps {
   isVisible: boolean;
   onSelect: (project: Project) => void;
   isSelected: boolean;
+  theme: "light" | "dark";
 }
 
 function NodeItem({
@@ -48,27 +52,23 @@ function NodeItem({
   isVisible,
   onSelect,
   isSelected,
+  theme,
 }: NodeItemProps) {
   const groupRef = useRef<THREE.Group>(null);
   const ringRef1 = useRef<THREE.Mesh>(null);
   const ringRef2 = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
 
-  // Smooth appearance transitions
   const scaleRef = useRef(0);
 
   useFrame((state) => {
     if (!groupRef.current) return;
-
     const time = state.clock.getElapsedTime();
 
-    // 1. Hover/Visibility scale transition
     const targetScale = isVisible ? (hovered ? 1.3 : 1.0) : 0;
     scaleRef.current = THREE.MathUtils.lerp(scaleRef.current, targetScale, 0.1);
-    groupRef.current.scale.set(scaleRef.current, scaleRef.current, scaleRef.current);
+    groupRef.current.scale.setScalar(scaleRef.current);
 
-    // 2. Slow zero-gravity orbital float
-    // Unique float offset based on index
     const waveY = Math.sin(time * 1.2 + index * 4.0) * 0.12;
     const waveX = Math.cos(time * 0.8 + index * 3.0) * 0.08;
     const waveZ = Math.sin(time * 1.5 + index * 2.0) * 0.08;
@@ -79,25 +79,23 @@ function NodeItem({
       project.nodePosition[2] + waveZ
     );
 
-    // 3. Pulsing outer ring effects
     if (ringRef1.current) {
       ringRef1.current.rotation.z = time * 0.5;
       const pulse1 = 1.0 + Math.sin(time * 3.0 + index) * 0.15;
-      ringRef1.current.scale.set(pulse1, pulse1, pulse1);
+      ringRef1.current.scale.setScalar(pulse1);
     }
     if (ringRef2.current) {
       ringRef2.current.rotation.z = -time * 0.3;
       const pulse2 = 1.3 + Math.cos(time * 2.5 + index * 1.5) * 0.2;
-      ringRef2.current.scale.set(pulse2, pulse2, pulse2);
+      ringRef2.current.scale.setScalar(pulse2);
     }
   });
 
-  // Base color parsing
   const color = project.color;
+  const isLight = theme === "light";
 
   return (
     <group ref={groupRef} position={project.nodePosition}>
-      {/* Click Target (Invisible larger sphere for easier interaction) */}
       <mesh
         onPointerOver={(e) => {
           e.stopPropagation();
@@ -118,67 +116,73 @@ function NodeItem({
           }
         }}
       >
-        <sphereGeometry args={[0.3, 16, 16]} />
+        <sphereGeometry args={[0.32, 16, 16]} />
         <meshBasicMaterial visible={false} />
       </mesh>
 
-      {/* Main Core Node Point */}
       <mesh>
-        <sphereGeometry args={[0.08, 16, 16]} />
+        <sphereGeometry args={[0.085, 16, 16]} />
         <meshBasicMaterial color={color} />
       </mesh>
 
-      {/* Glowing Inner Ring */}
       <mesh ref={ringRef1}>
-        <ringGeometry args={[0.12, 0.15, 32]} />
+        <ringGeometry args={[0.125, 0.155, 32]} />
         <meshBasicMaterial
           color={color}
           side={THREE.DoubleSide}
           transparent={true}
-          opacity={0.8}
+          opacity={0.85}
         />
       </mesh>
 
-      {/* Glowing Pulsing Outer Ring */}
       <mesh ref={ringRef2}>
-        <ringGeometry args={[0.18, 0.2, 32]} />
+        <ringGeometry args={[0.19, 0.215, 32]} />
         <meshBasicMaterial
           color={color}
           side={THREE.DoubleSide}
           transparent={true}
-          opacity={0.4}
-          blending={THREE.AdditiveBlending}
+          opacity={0.45}
+          blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
         />
       </mesh>
 
-      {/* Floating HTML Tag Label */}
       {isVisible && (
         <Html
-          position={[0, 0.35, 0]}
+          position={[0, 0.36, 0]}
           center
           distanceFactor={6}
           style={{
             pointerEvents: "none",
             transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-            transform: `scale(${hovered || isSelected ? 1 : 0.9})`,
-            opacity: hovered || isSelected ? 1 : 0.82,
+            transform: `scale(${hovered || isSelected ? 1.04 : 0.94})`,
+            opacity: hovered || isSelected ? 1 : 0.92,
           }}
         >
           <div className="flex flex-col items-center select-none whitespace-nowrap">
-            {/* Minimalist Micro Label */}
             <div
-              className="px-2 py-1 text-[10px] font-mono rounded-md border text-white backdrop-blur-md shadow-2xl transition-colors duration-300"
+              className={`px-2.5 py-1 text-[10px] font-mono font-semibold rounded-full border backdrop-blur-md transition-colors duration-300 ${
+                isLight ? "text-slate-900" : "text-white"
+              }`}
               style={{
-                borderColor: `${color}40`,
-                background: `rgba(10, 10, 15, 0.75)`,
-                boxShadow: `0 4px 20px -2px ${color}30`,
+                borderColor: `${color}55`,
+                background: isLight
+                  ? "rgba(255, 255, 255, 0.92)"
+                  : "rgba(11, 16, 33, 0.85)",
+                boxShadow: isLight
+                  ? `0 8px 24px -6px ${color}35`
+                  : `0 6px 24px -4px ${color}40`,
               }}
             >
-              <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full animate-ping" style={{ backgroundColor: color }} />
+              <span
+                className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full animate-pulse"
+                style={{ backgroundColor: color }}
+              />
               {project.title}
             </div>
-            {/* Stem indicator */}
-            <div className="w-px h-2 opacity-50" style={{ backgroundColor: color }} />
+            <div
+              className="w-px h-2.5 opacity-60"
+              style={{ backgroundColor: color }}
+            />
           </div>
         </Html>
       )}

@@ -9,12 +9,17 @@ export interface ProjectLink {
   kind: "github" | "live" | "apk";
 }
 
+export type ProjectFilterGroup = "all" | "ai" | "mobile" | "web";
+
 export interface Project {
   id: string;
   title: string;
   category: string;
+  filterGroup: Exclude<ProjectFilterGroup, "all">;
   tagline: string;
+  impactBadge: string;
   description: string;
+  challenge: string;
   tech: string[];
   year: string;
   nodePosition: [number, number, number];
@@ -38,4 +43,22 @@ export interface SkillPillar {
   description: string;
   accent: string;
   tags: string[];
+}
+
+export interface MilestoneItem {
+  id: string;
+  period: string;
+  roleOrTitle: string;
+  organization: string;
+  type: "Education" | "Shipped Product" | "AI Engineering";
+  summary: string;
+  tags: string[];
+}
+
+export interface ValueProp {
+  id: string;
+  title: string;
+  metric: string;
+  description: string;
+  accent: "sky" | "indigo" | "emerald";
 }

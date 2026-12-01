@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -9,17 +9,16 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #050508;
-  color-scheme: dark;
 }
 
 body {
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 ::selection {
-  background-color: rgba(99, 102, 241, 0.35);
-  color: #ffffff;
+  background-color: rgba(14, 165, 233, 0.25);
+  color: inherit;
 }
 
 ::-webkit-scrollbar {
@@ -27,16 +26,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #050508;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(100, 116, 139, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.55);
+  background: rgba(14, 165, 233, 0.6);
 }
 
 @keyframes soundWave {
@@ -58,4 +57,27 @@ body {
 
 .sound-bar-4 {
   animation: soundWave 0.7s ease-in-out infinite 0.45s;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 }

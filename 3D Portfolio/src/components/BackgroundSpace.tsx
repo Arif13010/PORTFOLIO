@@ -2,18 +2,22 @@ import { useRef, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-export default function BackgroundSpace() {
+interface BackgroundSpaceProps {
+  theme: "light" | "dark";
+}
+
+export default function BackgroundSpace({ theme }: BackgroundSpaceProps) {
   const pointsRef = useRef<THREE.Points>(null);
   const { pointer } = useThree();
 
-  const count = 1200;
-  const [positions, colors] = useMemo(() => {
+  const count = 900;
+  const [positions, lightColors, darkColors] = useMemo(() => {
     const pos = new Float32Array(count * 3);
-    const cols = new Float32Array(count * 3);
+    const lCols = new Float32Array(count * 3);
+    const dCols = new Float32Array(count * 3);
 
     for (let i = 0; i < count; i++) {
-      // Generate stars distributed in a shell far away from the camera
-      const r = 25 + Math.random() * 25; // radius between 25 and 50
+      const r = 18 + Math.random() * 26;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
 
@@ -21,40 +25,59 @@ export default function BackgroundSpace() {
       pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       pos[i * 3 + 2] = r * Math.cos(phi);
 
-      // Distribute star colors (futuristic blues, purples, and crisp whites)
       const colorRand = Math.random();
-      if (colorRand < 0.25) {
-        // Soft electric blue
-        cols[i * 3] = 0.4;
-        cols[i * 3 + 1] = 0.8;
-        cols[i * 3 + 2] = 1.0;
-      } else if (colorRand < 0.45) {
-        // Soft lavender/purple
-        cols[i * 3] = 0.8;
-        cols[i * 3 + 1] = 0.5;
-        cols[i * 3 + 2] = 1.0;
+      if (colorRand < 0.35) {
+        // Vibrant sky/cobalt
+        lCols[i * 3] = 0.05;
+        lCols[i * 3 + 1] = 0.52;
+        lCols[i * 3 + 2] = 0.92;
+
+        dCols[i * 3] = 0.35;
+        dCols[i * 3 + 1] = 0.82;
+        dCols[i * 3 + 2] = 1.0;
+      } else if (colorRand < 0.65) {
+        // Indigo / violet
+        lCols[i * 3] = 0.42;
+        lCols[i * 3 + 1] = 0.28;
+        lCols[i * 3 + 2] = 0.92;
+
+        dCols[i * 3] = 0.72;
+        dCols[i * 3 + 1] = 0.52;
+        dCols[i * 3 + 2] = 1.0;
+      } else if (colorRand < 0.85) {
+        // Emerald mint accent
+        lCols[i * 3] = 0.06;
+        lCols[i * 3 + 1] = 0.68;
+        lCols[i * 3 + 2] = 0.48;
+
+        dCols[i * 3] = 0.25;
+        dCols[i * 3 + 1] = 0.92;
+        dCols[i * 3 + 2] = 0.7;
       } else {
-        // High-purity white stars
-        cols[i * 3] = 0.95;
-        cols[i * 3 + 1] = 0.95;
-        cols[i * 3 + 2] = 1.0;
+        // Crisp slate/white
+        lCols[i * 3] = 0.52;
+        lCols[i * 3 + 1] = 0.62;
+        lCols[i * 3 + 2] = 0.78;
+
+        dCols[i * 3] = 0.95;
+        dCols[i * 3 + 1] = 0.97;
+        dCols[i * 3 + 2] = 1.0;
       }
     }
-    return [pos, cols];
+    return [pos, lCols, dCols];
   }, []);
+
+  const activeColors = theme === "light" ? lightColors : darkColors;
 
   useFrame((state) => {
     if (!pointsRef.current) return;
-
     const time = state.clock.getElapsedTime();
 
-    // Constant slow orbital rotation
-    pointsRef.current.rotation.y = time * 0.012;
-    pointsRef.current.rotation.z = time * 0.004;
+    pointsRef.current.rotation.y = time * 0.015;
+    pointsRef.current.rotation.z = time * 0.005;
 
-    // Soft cursor parallax tracking (tilting the background stars)
-    const targetX = pointer.x * 0.4;
-    const targetY = pointer.y * 0.4;
+    const targetX = pointer.x * 0.45;
+    const targetY = pointer.y * 0.45;
 
     pointsRef.current.position.x = THREE.MathUtils.lerp(
       pointsRef.current.position.x,
@@ -69,24 +92,18 @@ export default function BackgroundSpace() {
   });
 
   return (
-    <points ref={pointsRef}>
+    <points ref={pointsRef} key={theme}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
-        <bufferAttribute
-          attach="attributes-color"
-          args={[colors, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-color" args={[activeColors, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.12}
+        size={theme === "light" ? 0.14 : 0.13}
         sizeAttenuation={true}
         vertexColors={true}
         transparent={true}
-        opacity={0.8}
-        blending={THREE.AdditiveBlending}
+        opacity={theme === "light" ? 0.55 : 0.85}
+        blending={theme === "light" ? THREE.NormalBlending : THREE.AdditiveBlending}
         depthWrite={false}
       />
     </points>
