@@ -1,15 +1,25 @@
-import { useState, useEffect, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
+import { useReducedMotion } from "motion/react";
 import { Project } from "./types";
 import { SECTIONS } from "./data";
 import { audioEngine } from "./lib/audioEngine";
 import PortfolioUI from "./components/PortfolioUI";
 import CustomCursor from "./components/CustomCursor";
+import CanvasErrorBoundary from "./components/CanvasErrorBoundary";
+import StaticSpatialFallback from "./components/StaticSpatialFallback";
+
+const SpatialScene = lazy(() => import("./components/SpatialScene"));
 
 export default function App() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const [theme, setTheme] = useState<"light" | "dark">(() => {
-    if (typeof window !== "undefined") {
-      const saved = window.localStorage.getItem("portfolio-theme");
-      if (saved === "light" || saved === "dark") return saved;
+    try {
+      if (typeof window !== "undefined") {
+        const saved = window.localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") return saved;
+      }
+    } catch {
+      // Ignore storage access errors
     }
     return "light";
   });
@@ -18,16 +28,27 @@ export default function App() {
   const [activeSectionIndex, setActiveSectionIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [canvasMounted, setCanvasMounted] = useState(false);
   const activeIndexRef = useRef(0);
 
   const isLight = theme === "light";
 
   useEffect(() => {
-    window.localStorage.setItem("portfolio-theme", theme);
+    try {
+      window.localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Ignore storage write errors
+    }
     document.documentElement.style.colorScheme = theme;
     document.body.style.backgroundColor = isLight ? "#F4F1EA" : "#0D0D0C";
     document.body.style.color = isLight ? "#111110" : "#F4F1EA";
   }, [theme, isLight]);
+
+  // Defer lazy 3D scene mounting until after first paint so text paints immediately
+  useEffect(() => {
+    const id = window.setTimeout(() => setCanvasMounted(true), 60);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     audioEngine.triggerPulse();
@@ -98,20 +119,11 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (selectedProject) setSelectedProject(null);
-        if (isResumeOpen) setIsResumeOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedProject, isResumeOpen]);
-
   const toggleTheme = () => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
+
+  const staticFallback = <StaticSpatialFallback isLight={isLight} />;
 
   return (
     <div
@@ -120,6 +132,20 @@ export default function App() {
       }`}
     >
       <CustomCursor />
+
+      {canvasMounted ? (
+        <CanvasErrorBoundary fallback={staticFallback}>
+          <Suspense fallback={staticFallback}>
+            <SpatialScene
+              theme={theme}
+              activeSectionIndex={activeSectionIndex}
+              reducedMotion={prefersReducedMotion}
+            />
+          </Suspense>
+        </CanvasErrorBoundary>
+      ) : (
+        staticFallback
+      )}
 
       {/* Main editorial Swiss layout */}
       <PortfolioUI
