@@ -7,9 +7,20 @@ export class AmbientAudioEngine {
   private isMuted: boolean = true;
   private scrollIntensity: number = 0;
   private lastScrollTime: number = Date.now();
+  private static readonly STORAGE_KEY = "portfolio-audio-muted";
 
   constructor() {
-    // Initialized on first user interaction
+    // Always off until user explicitly clicks the audio toggle; remember saved mute preference safely.
+    try {
+      if (typeof window !== "undefined") {
+        const saved = window.localStorage.getItem(AmbientAudioEngine.STORAGE_KEY);
+        if (saved === "true") {
+          this.isMuted = true;
+        }
+      }
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
   }
 
   public init() {
@@ -153,6 +164,11 @@ export class AmbientAudioEngine {
   public toggleMute() {
     if (!this.ctx) {
       this.init();
+      try {
+        window.localStorage.setItem(AmbientAudioEngine.STORAGE_KEY, "false");
+      } catch {
+        // Ignore storage errors
+      }
       return false;
     }
 
@@ -166,6 +182,12 @@ export class AmbientAudioEngine {
     } else {
       this.isMuted = true;
       this.primaryGain?.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.8);
+    }
+
+    try {
+      window.localStorage.setItem(AmbientAudioEngine.STORAGE_KEY, String(this.isMuted));
+    } catch {
+      // Ignore storage errors
     }
 
     return this.isMuted;

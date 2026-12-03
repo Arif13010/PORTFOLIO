@@ -31,7 +31,7 @@ export default function ProjectMediaFrame({
   const borderClass = isLight
     ? "border-[#111110]/20 bg-[#F4F1EA]"
     : "border-[#F4F1EA]/20 bg-[#0D0D0C]";
-  const mutedClass = isLight ? "text-[#57524A]" : "text-[#ACA69C]";
+  const mutedClass = isLight ? "text-[#524D45]" : "text-[#B5AEA3]";
 
   if (project.video && !videoFailed) {
     return (
@@ -72,7 +72,7 @@ export default function ProjectMediaFrame({
       className={`w-full aspect-[16/10] border flex flex-col justify-between p-4 ${borderClass}`}
       aria-label={`${project.title} preview placeholder`}
     >
-      <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.12em]">
+      <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.08em]">
         <span className={mutedClass}>{project.category}</span>
         <span className="h-2 w-2 bg-[#FF4D1F]" aria-hidden="true" />
       </div>

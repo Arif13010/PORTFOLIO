@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 
-/** Desktop-only precision magnetic cursor inspired by Awwwards motion portfolios. */
+/** Desktop-only decorative cursor ring (never hides native cursor or activates on touch/reduced motion). */
 export default function CustomCursor() {
+  const prefersReducedMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [cursorLabel, setCursorLabel] = useState<string | null>(null);
@@ -16,8 +17,10 @@ export default function CustomCursor() {
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!finePointer || reduced) return;
+    if (!finePointer || prefersReducedMotion) {
+      setEnabled(false);
+      return;
+    }
 
     setEnabled(true);
 
@@ -46,9 +49,9 @@ export default function CustomCursor() {
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
     };
-  }, [rawX, rawY]);
+  }, [rawX, rawY, prefersReducedMotion]);
 
-  if (!enabled || !visible) return null;
+  if (!enabled || !visible || prefersReducedMotion) return null;
 
   return (
     <motion.div
@@ -63,10 +66,10 @@ export default function CustomCursor() {
     >
       {cursorLabel ? (
         <motion.div
-          initial={{ scale: 0.75, opacity: 0 }}
+          initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: isPressed ? 0.92 : 1, opacity: 1 }}
           transition={{ duration: 0.16, ease: [0.19, 1, 0.22, 1] }}
-          className="px-2.5 py-1 bg-[#FF4D1F] text-[#F4F1EA] font-mono text-[10px] font-medium uppercase tracking-[0.14em] whitespace-nowrap shadow-md"
+          className="px-2.5 py-1 bg-[#FF4D1F] text-[#111110] font-mono text-xs font-semibold uppercase tracking-[0.06em] whitespace-nowrap shadow-md"
         >
           {cursorLabel}
         </motion.div>
@@ -76,7 +79,7 @@ export default function CustomCursor() {
             scale: isPressed ? 0.75 : 1,
           }}
           transition={{ duration: 0.14 }}
-          className="flex items-center justify-center w-6 h-6 border border-[#FF4D1F]/70 rounded-full"
+          className="flex items-center justify-center w-6 h-6 border border-[#FF4D1F]/80 rounded-full"
         >
           <span className="w-1.5 h-1.5 bg-[#FF4D1F] rounded-full" />
         </motion.div>
