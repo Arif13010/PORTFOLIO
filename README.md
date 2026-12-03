@@ -1,33 +1,34 @@
 # Syed Aafaq Arif — Portfolio (`@Arif13010`)
 
-Built with React 19, TypeScript, Tailwind CSS v4, Motion, and Web Audio synthesis.
+**Live Site:** [portfolio-beige-eta-84.vercel.app](https://portfolio-beige-eta-84.vercel.app)
 
-## Highlights
+Personal developer portfolio built with React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, and React Three Fiber. Designed around a Swiss-editorial grid with Paper (`#F4F1EA`) and Obsidian (`#0D0D0C`) themes and `#FF4D1F` vermilion accents.
 
-- **Editorial Swiss Grid & Dual Contrast Modes:** Paper (`#F4F1EA` / `#111110`) and Obsidian (`#0D0D0C` / `#F4F1EA`) themes with `#FF4D1F` international vermilion accents, `Space Grotesk` + `Instrument Serif` + `IBM Plex Mono` typography, hairline 1px grid rules, and printable ATS resume modal.
-- **Kinetic Motion & Editorial Work Index:** Masked line-by-line headline reveals, desktop magnetic cursor, continuous section ticker, and hover-synced case-study preview sheet.
-- **Featured Work:** **RigForge AI** ([Live Demo](https://rigforge-ai.vercel.app)), **PillSync** ([v1.6 APK](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk)), **Holmes Agent**, and this portfolio architecture.
+## Features
+
+- **Editorial Swiss Grid & Dual Themes:** Warm Paper (`#F4F1EA`) and matte Obsidian (`#0D0D0C`) themes separated by `1px` structural hairline rules.
+- **Kinetic Typography & Index Drawer:** Masked line-by-line headline reveals, hover-synced project preview sheet, desktop magnetic cursor, and continuous ticker strip.
+- **Accessible & Printable Resume:** Single-page case-study modals and an ATS-friendly `@media print` resume sheet.
+- **Opt-In Web Audio Synth:** Off by default; starts only on explicit user toggle with persistent muted/unmuted preference.
+
+## Projects Listed
+
+- **[RigForge AI](https://github.com/Arif13010/RigForge-AI)** ([Live Demo](https://rigforge-ai.vercel.app)) — PC hardware compatibility checker and side-by-side part comparator with INR and USD pricing.
+- **[PillSync](https://github.com/Arif13010/PillSync)** ([Android APK v1.6](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk)) — Handwritten prescription reader, 7-language Indian translator, and Android reminder companion.
+- **Holmes Agent** — Local terminal AI assistant designed for fast response times on ordinary hardware.
+- **Portfolio (`@Arif13010`)** — This site.
 
 ## Local Development
 
-The application lives in [`3D Portfolio/`](./3D%20Portfolio):
-
 ```bash
-cd "3D Portfolio"
 npm install
-npm run dev
-```
-
-### Typecheck & Production Build
-
-```bash
-cd "3D Portfolio"
-npm run lint
-npm run build
+npm run dev     # http://localhost:3000
+npm run lint    # tsc --noEmit
+npm run build   # production bundle -> dist/
 ```
 
 ## Contact
 
-- **GitHub:** https://github.com/Arif13010
-- **Email:** syedaafaqarif2021@gmail.com
+- **GitHub:** [github.com/Arif13010](https://github.com/Arif13010)
+- **Email:** [syedaafaqarif2021@gmail.com](mailto:syedaafaqarif2021@gmail.com)
 - **Location:** Hyderabad, India
