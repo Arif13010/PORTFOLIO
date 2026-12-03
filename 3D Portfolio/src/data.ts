@@ -8,8 +8,8 @@ import {
 export const PROFILE = {
   name: "Syed Aafaq Arif",
   handle: "Arif13010",
-  role: "AI Systems & Full-Stack Engineer",
-  headlineRole: "AI Systems, Mobile & Full-Stack Engineer",
+  role: "B.E. CSE Student · Full-Stack & Mobile Builder",
+  headlineRole: "B.E. Computer Science & Engineering @ MCET Hyderabad",
   location: "Hyderabad, India",
   institution: "Methodist College of Engineering & Technology",
   degree: "B.E. in Computer Science & Engineering",
@@ -18,81 +18,131 @@ export const PROFILE = {
   githubUrl: "https://github.com/Arif13010",
   pillsyncApkUrl:
     "https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk",
-  statusText: "Open to Internships & Full-Stack / AI Engineering Roles",
+  statusText: "Open to SWE & Full-Stack Internships · 2026",
 };
 
 export const SECTIONS: ActiveSection[] = [
   {
     id: "about",
-    label: "Overview",
-    title: "AI Systems, Mobile Apps & Interactive Web",
+    label: "Index",
+    title: "Syed Aafaq Arif",
     subtitle:
-      "Designing practical software that pairs resilient AI pipelines with crisp, responsive interfaces.",
+      "B.E. CSE student building full-stack TypeScript web apps, Capacitor Android tools, and grounded AI utilities.",
   },
   {
     id: "projects",
-    label: "Projects",
+    label: "Work",
     title: "Selected Work",
     subtitle:
-      "Shipped Android releases, local-first autonomous AI tooling, and interactive 3D web applications.",
+      "Live deployments, signed Android releases, and deterministic engineering systems.",
   },
   {
     id: "tech",
-    label: "Stack",
-    title: "Engineering Stack",
+    label: "Capabilities",
+    title: "Technical Foundation",
     subtitle:
-      "End-to-end execution across TypeScript, Python AI agents, mobile runtimes, and WebGL.",
+      "Tools and runtimes actively used across my shipped repositories.",
   },
   {
     id: "milestones",
-    label: "Background",
-    title: "Education & Milestones",
-    subtitle:
-      "Academic foundation combined with continuous, verifiable product shipping.",
+    label: "Timeline",
+    title: "Education & Releases",
+    subtitle: "Academic track paired with public software releases.",
   },
   {
     id: "contact",
     label: "Contact",
-    title: "Let's Build Together",
+    title: "Get in Touch",
     subtitle:
-      "Available for internships, full-stack engineering roles, and select AI product collaborations.",
+      "Reach out for software engineering internships, code reviews, or technical discussions.",
   },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: "pillsync",
-    title: "PillSync",
-    category: "HealthTech · Android & AI",
-    filterGroup: "mobile",
-    tagline: "Handwritten prescriptions simplified in 7 Indian languages.",
-    impactBadge: "v1.6 Signed APK · 7 Languages",
+    id: "rigforge-ai",
+    title: "RigForge AI",
+    category: "Full-Stack Web · PC Configurator",
+    filterGroup: "web",
+    tagline:
+      "Deterministic PC hardware compatibility engine, 4-way Smartprix-style comparator & INR/USD catalog.",
+    impactBadge: "105 Parts · 7 Unit Tests",
     description:
-      "AI-powered handwritten doctor prescription reader, multilingual translator, and smart medication reminder Android app.",
+      "Custom PC builder combining deterministic socket, RAM, clearance, and PSU validation across 105 parts with INR/USD retail links, D3 budget breakdowns, and optional Gemini recommendations.",
     challenge:
-      "Patients and elderly caregivers frequently struggle to decipher handwritten prescriptions and dosage timings across regional languages.",
+      "LLMs frequently suggest incompatible CPU sockets, mismatched DDR4/DDR5 kits, or undersized PSUs when picking PC parts from prompts alone.",
     tech: [
-      "React 19",
       "TypeScript",
-      "Gemini AI",
-      "Tesseract.js",
-      "Capacitor 8",
-      "Flutter",
+      "React 19",
+      "Express",
+      "D3.js",
+      "Three.js",
+      "Gemini API",
+      "Tailwind CSS",
     ],
     year: "2026",
-    nodePosition: [2.1, 0.9, 0.7],
-    color: "#0284c7",
+    nodePosition: [1.8, 0.75, 0.35],
+    color: "#FF4D1F",
     stats: [
-      { label: "Languages", value: "7 Indic" },
-      { label: "Android Build", value: "v1.6 APK" },
-      { label: "Privacy", value: "DPDP 2023" },
+      { label: "Catalog", value: "105 Parts" },
+      { label: "Currencies", value: "INR / USD" },
+      { label: "Validation", value: "Deterministic" },
     ],
     longDescription:
-      "PillSync decodes handwritten doctor prescriptions using Gemini Vision OCR with an offline Tesseract.js fallback, translates dosage instructions into English, Hindi, Urdu (full RTL), Telugu, Bengali, Marathi, and Tamil, and schedules native Android medication alarms.",
+      "RigForge AI places deterministic TypeScript rule checking ahead of LLM reasoning. It validates CPU sockets, memory generation, GPU length against chassis clearance, cooler height/TDP, and transient PSU wattage across 105 parts, while providing 4-way Smartprix-style spec comparisons, D3 budget allocation charts, and printable PDF build sheets.",
     highlights: [
-      "Pre-OCR blur, darkness, and resolution quality inspector for camera & gallery uploads",
-      "Signed Android release APK (v1.6) built with Capacitor 8 & custom native alarm scheduling",
-      "DPDP Act 2023 consent workflow, multi-profile family support, and PDF summary export",
+      "Deterministic rule engine (`compatibilityEngine.ts`) catching hardware blockers offline before rendering suggestions",
+      "Side-by-side 4-part spec comparator (`partComparison.ts`) highlighting category winners and quantified advantages",
+      "Dual INR/USD pricing (`USD_TO_INR_RATE = 93`) with automated `node:test` unit coverage across core engines",
+    ],
+    links: [
+      {
+        label: "Live App",
+        url: "https://rigforge-ai.vercel.app",
+        kind: "live",
+      },
+      {
+        label: "Source",
+        url: "https://github.com/Arif13010/RigForge-AI",
+        kind: "github",
+      },
+    ],
+  },
+  {
+    id: "pillsync",
+    title: "PillSync",
+    category: "Android & Web · OCR Companion",
+    filterGroup: "mobile",
+    tagline:
+      "Handwritten prescription reader, 7-language Indian translator, and offline Android reminder companion.",
+    impactBadge: "v1.6 APK · 7 Languages",
+    description:
+      "Combines server-side Gemini Vision OCR with client-side Tesseract.js fallback, template-first regional translation, IndexedDB persistence, and native Android notifications.",
+    challenge:
+      "Patients and elderly caregivers struggle to interpret handwritten prescriptions or verify exact medicine dosages across Indian regional scripts.",
+    tech: [
+      "TypeScript",
+      "React 19",
+      "Express",
+      "Capacitor 8",
+      "Tesseract.js",
+      "IndexedDB",
+      "Gemini API",
+    ],
+    year: "2026",
+    nodePosition: [-1.75, 0.55, -0.35],
+    color: "#111110",
+    stats: [
+      { label: "Scripts", value: "7 Languages" },
+      { label: "Release", value: "v1.6 APK" },
+      { label: "Storage", value: "IndexedDB" },
+    ],
+    longDescription:
+      "PillSync decodes doctor prescriptions from camera photos, gallery uploads, HEIC files, or PDFs using pre-OCR blur checks, Gemini structured extraction, and local Tesseract.js fallback. Structured dosages map deterministically into English, Hindi, Urdu (RTL), Telugu, Bengali, Marathi, and Tamil with numeric preservation checks and Capacitor local alarms on Android.",
+    highlights: [
+      "2-layer translation architecture separating deterministic dosage templates from free-text translation",
+      "Bidirectional number-preservation verification ensuring mg counts and schedules stay intact across languages",
+      "Offline-first IndexedDB store paired with a signed Capacitor 8 Android release APK (v1.6)",
     ],
     links: [
       {
@@ -101,7 +151,7 @@ export const PROJECTS: Project[] = [
         kind: "apk",
       },
       {
-        label: "GitHub Repo",
+        label: "Source",
         url: "https://github.com/Arif13010/PillSync",
         kind: "github",
       },
@@ -110,128 +160,72 @@ export const PROJECTS: Project[] = [
   {
     id: "holmes-agent",
     title: "Holmes Agent",
-    category: "Autonomous AI · Python",
+    category: "Local CLI · Python Tooling",
     filterGroup: "ai",
-    tagline: "Zero-API-key research, memory & motion-graphics orchestrator.",
-    impactBadge: "136 Passing Tests · <1s Fast-Path",
+    tagline:
+      "Local-first Python CLI assistant with fast-path query routing, memory layers, and media tooling.",
+    impactBadge: "Local CLI · 136 Tests",
     description:
-      "Local-first AI agent combining persistent memory, AST dependency graphing, zero-key web intelligence, and programmatic video synthesis.",
+      "Terminal coding and research agent running against local Ollama models with fast-path routing on simple prompts, structured memory layers, and programmatic video scripts.",
     challenge:
-      "Local LLM agents often suffer 30s+ prefill delays on simple queries and depend heavily on paid API keys for search, memory, and media.",
-    tech: [
-      "Python",
-      "Ollama",
-      "Mem0 & Letta",
-      "Axon AST",
-      "Remotion",
-      "Rich CLI",
-    ],
+      "Local Ollama setups incur heavy prefill latency when large tool schemas are sent on simple conversational turns.",
+    tech: ["Python", "Ollama", "Mem0", "Remotion", "Rich CLI", "Pytest"],
     year: "2026",
-    nodePosition: [-2.2, 0.45, -0.4],
-    color: "#7c3aed",
+    nodePosition: [-1.25, -1.15, 0.45],
+    color: "#676259",
     stats: [
-      { label: "Fast-Path", value: "<1s" },
-      { label: "Test Suite", value: "136 Passing" },
-      { label: "API Cost", value: "Zero-Key" },
+      { label: "Routing", value: "Fast-Path" },
+      { label: "Suite", value: "136 Tests" },
+      { label: "Runtime", value: "Local CLI" },
     ],
     longDescription:
-      "Holmes Agent is a modular local-first research and coding assistant powered by Ollama, Mem0, Letta, and Axon AST graphs. It routes simple queries to sub-second streaming while orchestrating multi-step research, YouTube transcript fact-checking, FLUX.1 image generation, and Remotion MP4 motion graphics without paid API keys.",
+      "Holmes Agent is a modular local Python environment exploring low-latency Ollama tool routing, persistent user preference blocks, YouTube transcript extraction/verification workflows, and automated Remotion scene generation.",
     highlights: [
-      "Sub-second fast-path routing by stripping heavy tool schemas on conversational queries",
-      "Zero-key YouTube transcript summarization with live web claim verification badges",
-      "Programmatic 1080p Remotion motion-graphics video & procedural stereo audio synthesis",
-    ],
-  },
-  {
-    id: "rigforge-ai",
-    title: "RigForge AI",
-    category: "Full-Stack AI · PC Builder",
-    filterGroup: "web",
-    tagline: "Deterministic hardware compatibility meets AI build planning.",
-    impactBadge: "Live Production App · D3 Analytics",
-    description:
-      "Full-stack custom PC builder with deterministic compatibility validation, wattage & PSU sizing, D3 budget tracking, and Gemini AI build recommendations.",
-    challenge:
-      "Purely LLM-generated PC builds frequently hallucinate incompatible sockets, RAM generations, or under-sized power supplies.",
-    tech: [
-      "React 19",
-      "TypeScript",
-      "Express",
-      "D3.js",
-      "Gemini AI",
-      "Tailwind v4",
-    ],
-    year: "2026",
-    nodePosition: [-0.9, 1.65, -0.8],
-    color: "#059669",
-    stats: [
-      { label: "Catalog", value: "32 Parts" },
-      { label: "Budget UI", value: "D3 Chart" },
-      { label: "Validation", value: "Deterministic" },
-    ],
-    longDescription:
-      "RigForge AI combines a deterministic PC compatibility engine—checking socket, chipset, RAM generation, clearance, TDP, and PSU sizing—with live D3 budget tracking, thermal/power stress simulations, future-proofing scores, PDF build sheet export, and Gemini-powered AI recommendations.",
-    highlights: [
-      "Deterministic compatibility, TDP wattage, and recommended PSU validation across 32 hardware components",
-      "Interactive D3 budget visualization, side-by-side part comparison, price alerts, and PDF build export",
-      "Optional Gemini AI build recommender, upgrade-path planner, and persistent hardware assistant",
-    ],
-    links: [
-      {
-        label: "Live Demo",
-        url: "https://rigforge-ai.vercel.app",
-        kind: "live",
-      },
-      {
-        label: "GitHub Repo",
-        url: "https://github.com/Arif13010/RigForge-AI",
-        kind: "github",
-      },
+      "Stripped fast-path system prompt for sub-second conversational responses on CPU/local GPUs",
+      "Modular command routing for web search, YouTube transcript verification, and motion scenes",
+      "Maintained 136 automated unit tests covering prompt parsing and tool dispatch",
     ],
   },
   {
     id: "spatial-portfolio",
-    title: "3D Spatial Portfolio",
-    category: "WebGL · Creative Frontend",
+    title: "Spatial Index Portfolio",
+    category: "Interactive Web · WebGL",
     filterGroup: "web",
-    tagline: "Procedural GLSL shaders & reactive Web Audio in the browser.",
-    impactBadge: "WebGL 2 · Custom GLSL",
+    tagline:
+      "Editorial Swiss layout coupled with an interactive React Three Fiber CAD lattice and Web Audio.",
+    impactBadge: "R3F + GLSL · TypeScript",
     description:
-      "Interactive 3D developer portfolio featuring custom vertex/fragment shaders, orbital project nodes, and procedural ambient sound.",
+      "Personal engineering index pairing kinetic masked typography and asymmetric grid architecture with a real-time Three.js wireframe sculpture and Web Audio synthesizer.",
     challenge:
-      "Delivering an expressive 3D spatial experience with smooth 60fps camera choreography while keeping recruiter content scannable and accessible.",
+      "Most developer 3D sites sacrifice typography hierarchy and reading clarity behind blurry gradients and heavy floating meshes.",
     tech: [
+      "React 19",
+      "TypeScript",
       "React Three Fiber",
       "Three.js",
-      "GLSL Shaders",
-      "TypeScript",
       "Tailwind v4",
+      "Motion",
     ],
     year: "2026",
-    nodePosition: [0.35, -1.65, 1.05],
-    color: "#4f46e5",
+    nodePosition: [1.15, -1.25, -0.45],
+    color: "#FF4D1F",
     stats: [
-      { label: "Render Engine", value: "WebGL 2" },
+      { label: "Renderer", value: "WebGL 2" },
       { label: "Audio", value: "Web Audio" },
-      { label: "Deploy", value: "Vercel" },
+      { label: "Layout", value: "Swiss Grid" },
     ],
     longDescription:
-      "Built on React Three Fiber and custom GLSL shaders, this portfolio pairs an adaptive holographic icosahedron core and particle field with smooth camera transitions, interactive case-study modals, Light/Dark studio theming, and an opt-in multi-oscillator Web Audio synthesizer.",
+      "Designed around paper-and-ink contrast, exposed hairline grids, and deliberate motion easing. An architectural parametric icosahedron responds gently to scroll progression and pointer velocity without competing against case-study readability.",
     highlights: [
-      "Custom Fresnel & harmonic displacement GLSL shaders running completely on the GPU",
-      "Orbital 3D project nodes with smooth camera focus lerping and keyboard navigation",
-      "Opt-in procedural lowpass ambient synth that reacts dynamically to scroll velocity",
+      "Parametric GLSL wireframe lattice paired with masked line-by-line typography reveals",
+      "Custom desktop magnetic cursor and Paper / Obsidian dual contrast themes",
+      "Built-in printable ATS resume modal styled cleanly via `@media print` rules",
     ],
     links: [
       {
-        label: "GitHub Repo",
+        label: "Source",
         url: "https://github.com/Arif13010/PORTFOLIO",
         kind: "github",
-      },
-      {
-        label: "Live Site",
-        url: "https://portfolio-beige-eta-84.vercel.app",
-        kind: "live",
       },
     ],
   },
@@ -239,78 +233,78 @@ export const PROJECTS: Project[] = [
 
 export const SKILL_PILLARS: SkillPillar[] = [
   {
-    id: "ai",
-    title: "AI & Agent Systems",
-    description:
-      "Building practical OCR pipelines, tool-calling agents, persistent memory layers, and local-first LLM workflows.",
-    accent: "indigo",
-    tags: ["Gemini API", "Ollama", "Tesseract.js", "Mem0 / Letta", "Python"],
-  },
-  {
     id: "frontend",
-    title: "Frontend & 3D Web",
+    title: "01 / Web & Interface Engineering",
     description:
-      "Crafting responsive React & TypeScript interfaces paired with Three.js, GLSL shaders, D3.js, and fluid motion design.",
-    accent: "sky",
-    tags: ["React 19", "TypeScript", "Tailwind CSS", "Three.js / R3F", "D3.js"],
-  },
-  {
-    id: "mobile",
-    title: "Mobile Engineering",
-    description:
-      "Shipping signed Android APKs with Capacitor, native alarms, offline-first persistence, and Flutter architectures.",
-    accent: "emerald",
-    tags: ["Capacitor 8", "Android SDK", "Flutter", "Local Alarms", "Signed APK"],
+      "Building responsive React 19 interfaces in strict TypeScript with Tailwind CSS, Vite, Three.js / R3F, D3 data charts, and jsPDF export pipelines.",
+    accent: "vermilion",
+    tags: ["TypeScript", "React 19", "Tailwind CSS", "Vite", "Three.js", "D3.js"],
   },
   {
     id: "backend",
-    title: "Backend & Delivery",
+    title: "02 / Backend APIs & Persistence",
     description:
-      "Designing Express APIs, automated unit test suites, Vite build pipelines, and cloud deployments on Vercel.",
-    accent: "purple",
-    tags: ["Node.js / Express", "Vite", "Git / GitHub", "Vercel", "Unit Testing"],
+      "Writing REST endpoints in Node.js + Express, serverless Vercel handlers, browser-side IndexedDB stores, and JSON-backed domain engines.",
+    accent: "ink",
+    tags: ["Node.js", "Express", "IndexedDB", "Vercel Functions", "REST APIs"],
+  },
+  {
+    id: "mobile",
+    title: "03 / Android Packaging & Offline UX",
+    description:
+      "Packaging React web builds into signed Android release APKs with Capacitor 8, local notification scheduling, HEIC/PDF ingestion, and RTL typography.",
+    accent: "stone",
+    tags: ["Capacitor 8", "Android APK", "Local Notifications", "RTL Scripts", "jsPDF"],
+  },
+  {
+    id: "ai",
+    title: "04 / AI Integration & Testing",
+    description:
+      "Pairing Google Gemini structured outputs (`@google/genai`) with deterministic fallbacks (`tesseract.js`, rule validators) verified by automated unit tests.",
+    accent: "vermilion",
+    tags: ["Gemini API", "Tesseract.js", "node:test / tsx", "Ollama (CLI)", "Python (CLI)"],
   },
 ];
 
 export const MILESTONES: MilestoneItem[] = [
   {
     id: "mcet",
-    period: "2024 – Present",
+    period: "2024 – PRESENT",
     roleOrTitle: "B.E. in Computer Science & Engineering",
     organization: "Methodist College of Engineering & Technology · Hyderabad",
     type: "Education",
     summary:
-      "Pursuing undergraduate engineering in Computer Science while building and shipping production AI, mobile, and full-stack web software.",
-    tags: ["Data Structures", "AI Systems", "Software Architecture"],
-  },
-  {
-    id: "pillsync-release",
-    period: "2026",
-    roleOrTitle: "PillSync v1.6 — Production Android Release",
-    organization: "HealthTech Mobile Product",
-    type: "Shipped Product",
-    summary:
-      "Engineered end-to-end prescription OCR (Gemini Vision + offline Tesseract.js), 7 Indic language translations including RTL Urdu, DPDP 2023 consent flow, and signed Android APK distribution.",
-    tags: ["Capacitor 8", "Gemini Vision", "7 Indic Languages", "Signed APK"],
-  },
-  {
-    id: "holmes-milestone",
-    period: "2026",
-    roleOrTitle: "Holmes Agent — Autonomous Local-First AI Core",
-    organization: "Open-Architecture AI Tooling",
-    type: "AI Engineering",
-    summary:
-      "Architected persistent memory (Mem0 + Letta), AST dependency graphing, zero-key YouTube claim fact-checking, Remotion 1080p motion graphics, and a 136-test passing suite.",
-    tags: ["Python", "Ollama", "136 Unit Tests", "<1s Fast-Path"],
+      "Undergraduate CSE coursework focused on data structures, algorithms, software architecture, and practical application engineering.",
+    tags: ["B.E. CSE", "Hyderabad", "MCET"],
   },
   {
     id: "rigforge-milestone",
     period: "2026",
-    roleOrTitle: "RigForge AI — Deterministic Full-Stack Web App",
-    organization: "Live Cloud Deployment (Vercel)",
+    roleOrTitle: "RigForge AI — Web App & Unit Suite",
+    organization: "Vercel + GitHub Public Release",
     type: "Shipped Product",
     summary:
-      "Built a full-stack React 19 + Express hardware configurator combining deterministic socket/TDP/PSU validation with D3 budget analytics and Gemini recommendations.",
-    tags: ["React 19", "Express", "D3.js", "Vercel"],
+      "Built a 105-part PC configurator with deterministic socket/clearance/PSU checks, Smartprix-style 4-way comparison, INR/USD currency support, and passing unit tests.",
+    tags: ["React 19", "Express", "D3.js", "105 Parts"],
+  },
+  {
+    id: "pillsync-release",
+    period: "2026",
+    roleOrTitle: "PillSync v1.6 — Signed Android APK",
+    organization: "GitHub Releases (com.pillsync.app)",
+    type: "Shipped Product",
+    summary:
+      "Shipped handwritten prescription OCR (Gemini + offline Tesseract.js), 7 Indian language translations with numeric checks, IndexedDB storage, and Capacitor Android APK builds.",
+    tags: ["Capacitor 8", "Tesseract.js", "7 Languages", "v1.6 APK"],
+  },
+  {
+    id: "holmes-milestone",
+    period: "2026",
+    roleOrTitle: "Holmes Agent — Local CLI Tooling",
+    organization: "Local Python Research Environment",
+    type: "AI Engineering",
+    summary:
+      "Built local Ollama fast-path prompt routing, structured memory integration, transcript verification scripts, and Remotion video tooling.",
+    tags: ["Python", "Ollama", "Remotion", "136 Tests"],
   },
 ];

@@ -1,14 +1,12 @@
 # Syed Aafaq Arif — Portfolio (`@Arif13010`)
 
-**Live Site:** https://portfolio-beige-eta-84.vercel.app
-
-Interactive 3D developer portfolio built with React 19, TypeScript, React Three Fiber, Three.js custom GLSL shaders, Tailwind CSS v4, Motion, and Web Audio synthesis.
+Built with React 19, TypeScript, React Three Fiber, Three.js, Tailwind CSS v4, Motion, and Web Audio synthesis.
 
 ## Highlights
 
-- **3D Procedural Core & Orbital Nodes:** Custom GLSL Fresnel/harmonic displacement sculpture, 1,200-star particle backdrop, and clickable orbital project nodes.
-- **Real Project Showcase:** Features **PillSync** ([v1.6 APK](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk)), **Holmes Agent**, this **3D Spatial Portfolio**, and **RigForge AI** ([Live Demo](https://rigforge-ai.vercel.app)).
-- **Responsive & Accessible:** Desktop & mobile floating navigation, keyboard-dismissible case study modal, copyable contact email, and opt-in procedural ambient audio.
+- **Editorial Swiss Grid & Dual Contrast Modes:** Paper (`#F4F1EA` / `#111110`) and Obsidian (`#0D0D0C` / `#F4F1EA`) themes with `#FF4D1F` international vermilion accents, `Space Grotesk` + `Instrument Serif` + `IBM Plex Mono` typography, hairline 1px grid rules, and printable ATS resume modal.
+- **Kinetic Motion & Architectural 3D Canvas:** Masked line-by-line headline reveals, desktop magnetic cursor, hover-synced editorial work index drawer, and a parametric Three.js wireframe lattice with clickable project waypoints.
+- **Featured Work:** **RigForge AI** ([Live Demo](https://rigforge-ai.vercel.app)), **PillSync** ([v1.6 APK](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk)), **Holmes Agent**, and this portfolio architecture.
 
 ## Local Development
 

@@ -8,6 +8,7 @@ import OrganicBlob from "./components/OrganicBlob";
 import InteractiveNodes from "./components/InteractiveNodes";
 import CameraController from "./components/CameraController";
 import PortfolioUI from "./components/PortfolioUI";
+import CustomCursor from "./components/CustomCursor";
 
 export default function App() {
   const [theme, setTheme] = useState<"light" | "dark">(() => {
@@ -29,8 +30,8 @@ export default function App() {
   useEffect(() => {
     window.localStorage.setItem("portfolio-theme", theme);
     document.documentElement.style.colorScheme = theme;
-    document.body.style.backgroundColor = isLight ? "#f6f8fc" : "#080d1e";
-    document.body.style.color = isLight ? "#0f172a" : "#ffffff";
+    document.body.style.backgroundColor = isLight ? "#F4F1EA" : "#0D0D0C";
+    document.body.style.color = isLight ? "#111110" : "#F4F1EA";
   }, [theme, isLight]);
 
   useEffect(() => {
@@ -57,9 +58,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionElements = SECTIONS.map((s) => document.getElementById(s.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
+    const sectionElements = SECTIONS.map((s) =>
+      document.getElementById(s.id)
+    ).filter((el): el is HTMLElement => el !== null);
     if (sectionElements.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -67,13 +68,18 @@ export default function App() {
         let bestEntry: IntersectionObserverEntry | null = null;
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
+            if (
+              !bestEntry ||
+              entry.intersectionRatio > bestEntry.intersectionRatio
+            ) {
               bestEntry = entry;
             }
           }
         }
         if (bestEntry) {
-          const idx = SECTIONS.findIndex((s) => s.id === bestEntry?.target.id);
+          const idx = SECTIONS.findIndex(
+            (s) => s.id === bestEntry?.target.id
+          );
           if (idx !== -1 && idx !== activeIndexRef.current) {
             activeIndexRef.current = idx;
             setActiveSectionIndex(idx);
@@ -81,7 +87,7 @@ export default function App() {
         }
       },
       {
-        rootMargin: "-25% 0px -25% 0px",
+        rootMargin: "-20% 0px -20% 0px",
         threshold: [0.15, 0.35, 0.6],
       }
     );
@@ -115,47 +121,13 @@ export default function App() {
   return (
     <div
       className={`relative isolate min-h-screen transition-colors duration-300 ${
-        isLight ? "text-slate-900" : "text-white"
+        isLight ? "bg-[#F4F1EA] text-[#111110]" : "bg-[#0D0D0C] text-[#F4F1EA]"
       }`}
     >
-      {/* Radiant Studio / Cosmic Backdrop */}
-      <div
-        className={`no-print fixed inset-0 w-full h-full z-0 overflow-hidden transition-colors duration-500 ${
-          isLight ? "bg-[#f6f8fc]" : "bg-[#080d1e]"
-        }`}
-      >
-        {isLight ? (
-          <>
-            <div className="absolute top-[-16%] left-[-8%] w-[55%] h-[55%] bg-sky-200/75 rounded-full blur-[120px]" />
-            <div className="absolute top-[15%] right-[-10%] w-[52%] h-[52%] bg-indigo-200/65 rounded-full blur-[130px]" />
-            <div className="absolute bottom-[-14%] left-[25%] w-[48%] h-[48%] bg-emerald-100/80 rounded-full blur-[130px]" />
-            <div className="absolute bottom-[10%] right-[15%] w-[28%] h-[28%] bg-violet-200/60 rounded-full blur-[110px]" />
-            <div
-              className="absolute inset-0 opacity-[0.45] pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(#cbd5e1 1px, transparent 1px)",
-                backgroundSize: "32px 32px",
-              }}
-            />
-          </>
-        ) : (
-          <>
-            <div className="absolute top-[-18%] left-[-10%] w-[55%] h-[55%] bg-blue-600/25 rounded-full blur-[130px]" />
-            <div className="absolute bottom-[-12%] right-[-8%] w-[50%] h-[50%] bg-violet-600/25 rounded-full blur-[120px]" />
-            <div className="absolute top-[35%] left-[42%] w-[28%] h-[28%] bg-cyan-400/15 rounded-full blur-[140px]" />
-            <div
-              className="absolute inset-0 opacity-[0.14] pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(#94a3b8 1px, transparent 1px)",
-                backgroundSize: "38px 38px",
-              }}
-            />
-          </>
-        )}
-      </div>
+      <CustomCursor />
 
-      {/* Interactive Three.js R3F Canvas Layer */}
-      <div className="no-print fixed inset-0 w-full h-full z-[1] bg-transparent pointer-events-auto">
+      {/* Subtle architectural CAD spatial canvas */}
+      <div className="no-print fixed inset-0 w-full h-full z-[1] pointer-events-auto">
         <Canvas
           dpr={[1, 2]}
           camera={{ position: [0, 0, 5.5], fov: 45 }}
@@ -165,8 +137,7 @@ export default function App() {
             powerPreference: "high-performance",
           }}
         >
-          <ambientLight intensity={isLight ? 0.9 : 0.65} />
-          <pointLight position={[10, 10, 10]} intensity={1.6} />
+          <ambientLight intensity={isLight ? 0.9 : 0.75} />
 
           <BackgroundSpace theme={theme} />
 
@@ -191,16 +162,7 @@ export default function App() {
         </Canvas>
       </div>
 
-      {/* Soft readable left-edge gradient scrim */}
-      <div
-        className={`no-print fixed inset-0 z-[2] pointer-events-none transition-colors duration-500 ${
-          isLight
-            ? "bg-gradient-to-r from-[#f6f8fc]/80 via-[#f6f8fc]/35 to-transparent"
-            : "bg-gradient-to-r from-[#080d1e]/75 via-[#080d1e]/30 to-transparent"
-        }`}
-      />
-
-      {/* 2D Portfolio UI Overlay */}
+      {/* Main editorial Swiss layout */}
       <PortfolioUI
         theme={theme}
         onToggleTheme={toggleTheme}

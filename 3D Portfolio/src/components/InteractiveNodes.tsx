@@ -12,6 +12,7 @@ interface InteractiveNodesProps {
   theme: "light" | "dark";
 }
 
+/** Crisp architectural reticle waypoints visible in the Work section. */
 export default function InteractiveNodes({
   activeSectionIndex,
   onNodeSelect,
@@ -55,8 +56,7 @@ function NodeItem({
   theme,
 }: NodeItemProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const ringRef1 = useRef<THREE.Mesh>(null);
-  const ringRef2 = useRef<THREE.Mesh>(null);
+  const ringRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
 
   const scaleRef = useRef(0);
@@ -65,34 +65,26 @@ function NodeItem({
     if (!groupRef.current) return;
     const time = state.clock.getElapsedTime();
 
-    const targetScale = isVisible ? (hovered ? 1.3 : 1.0) : 0;
+    const targetScale = isVisible ? (hovered || isSelected ? 1.2 : 0.95) : 0;
     scaleRef.current = THREE.MathUtils.lerp(scaleRef.current, targetScale, 0.1);
     groupRef.current.scale.setScalar(scaleRef.current);
 
-    const waveY = Math.sin(time * 1.2 + index * 4.0) * 0.12;
-    const waveX = Math.cos(time * 0.8 + index * 3.0) * 0.08;
-    const waveZ = Math.sin(time * 1.5 + index * 2.0) * 0.08;
+    const waveY = Math.sin(time * 0.9 + index * 2.5) * 0.08;
+    const waveX = Math.cos(time * 0.7 + index * 2.0) * 0.06;
 
     groupRef.current.position.set(
       project.nodePosition[0] + waveX,
       project.nodePosition[1] + waveY,
-      project.nodePosition[2] + waveZ
+      project.nodePosition[2]
     );
 
-    if (ringRef1.current) {
-      ringRef1.current.rotation.z = time * 0.5;
-      const pulse1 = 1.0 + Math.sin(time * 3.0 + index) * 0.15;
-      ringRef1.current.scale.setScalar(pulse1);
-    }
-    if (ringRef2.current) {
-      ringRef2.current.rotation.z = -time * 0.3;
-      const pulse2 = 1.3 + Math.cos(time * 2.5 + index * 1.5) * 0.2;
-      ringRef2.current.scale.setScalar(pulse2);
+    if (ringRef.current) {
+      ringRef.current.rotation.z = time * 0.4;
     }
   });
 
-  const color = project.color;
   const isLight = theme === "light";
+  const strokeHex = hovered || isSelected ? "#FF4D1F" : isLight ? "#111110" : "#F4F1EA";
 
   return (
     <group ref={groupRef} position={project.nodePosition}>
@@ -116,73 +108,43 @@ function NodeItem({
           }
         }}
       >
-        <sphereGeometry args={[0.32, 16, 16]} />
+        <sphereGeometry args={[0.28, 12, 12]} />
         <meshBasicMaterial visible={false} />
       </mesh>
 
+      {/* Core square/octahedral pin */}
       <mesh>
-        <sphereGeometry args={[0.085, 16, 16]} />
-        <meshBasicMaterial color={color} />
+        <octahedronGeometry args={[0.075, 0]} />
+        <meshBasicMaterial color={strokeHex} wireframe={!hovered && !isSelected} />
       </mesh>
 
-      <mesh ref={ringRef1}>
-        <ringGeometry args={[0.125, 0.155, 32]} />
+      {/* Precision CAD crosshair ring */}
+      <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.19, 0.004, 8, 48]} />
         <meshBasicMaterial
-          color={color}
-          side={THREE.DoubleSide}
-          transparent={true}
-          opacity={0.85}
-        />
-      </mesh>
-
-      <mesh ref={ringRef2}>
-        <ringGeometry args={[0.19, 0.215, 32]} />
-        <meshBasicMaterial
-          color={color}
-          side={THREE.DoubleSide}
-          transparent={true}
-          opacity={0.45}
-          blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
+          color={strokeHex}
+          transparent
+          opacity={hovered || isSelected ? 0.9 : 0.35}
         />
       </mesh>
 
       {isVisible && (
         <Html
-          position={[0, 0.36, 0]}
           center
-          distanceFactor={6}
-          style={{
-            pointerEvents: "none",
-            transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-            transform: `scale(${hovered || isSelected ? 1.04 : 0.94})`,
-            opacity: hovered || isSelected ? 1 : 0.92,
-          }}
+          distanceFactor={8}
+          position={[0, 0.3, 0]}
+          style={{ pointerEvents: "none" }}
         >
-          <div className="flex flex-col items-center select-none whitespace-nowrap">
-            <div
-              className={`px-2.5 py-1 text-[10px] font-mono font-semibold rounded-full border backdrop-blur-md transition-colors duration-300 ${
-                isLight ? "text-slate-900" : "text-white"
-              }`}
-              style={{
-                borderColor: `${color}55`,
-                background: isLight
-                  ? "rgba(255, 255, 255, 0.92)"
-                  : "rgba(11, 16, 33, 0.85)",
-                boxShadow: isLight
-                  ? `0 8px 24px -6px ${color}35`
-                  : `0 6px 24px -4px ${color}40`,
-              }}
-            >
-              <span
-                className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full animate-pulse"
-                style={{ backgroundColor: color }}
-              />
-              {project.title}
-            </div>
-            <div
-              className="w-px h-2.5 opacity-60"
-              style={{ backgroundColor: color }}
-            />
+          <div
+            className={`px-2 py-0.5 border font-mono text-[9px] uppercase tracking-[0.14em] whitespace-nowrap transition-all duration-150 ${
+              hovered || isSelected
+                ? "border-[#FF4D1F] bg-[#FF4D1F] text-[#F4F1EA]"
+                : isLight
+                ? "border-[#111110]/20 bg-[#F4F1EA]/90 text-[#111110]"
+                : "border-[#F4F1EA]/20 bg-[#0D0D0C]/90 text-[#F4F1EA]"
+            }`}
+          >
+            0{index + 1} · {project.title}
           </div>
         </Html>
       )}

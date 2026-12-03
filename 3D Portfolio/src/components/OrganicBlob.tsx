@@ -9,378 +9,192 @@ interface OrganicBlobProps {
   theme: "light" | "dark";
 }
 
+/** Parametric architectural wireframe sculpture replacing decorative gradient blobs. */
 export default function OrganicBlob({
+  scrollProgress,
   activeSectionIndex,
   zoomActive,
   theme,
 }: OrganicBlobProps) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  const wireRef = useRef<THREE.Mesh>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
+  const groupRef = useRef<THREE.Group>(null);
+  const latticeRef = useRef<THREE.Mesh>(null);
+  const innerRef = useRef<THREE.Mesh>(null);
+  const ringOuterRef = useRef<THREE.Mesh>(null);
+  const ringInnerRef = useRef<THREE.Mesh>(null);
   const pointsRef = useRef<THREE.Points>(null);
-  const materialRef = useRef<THREE.ShaderMaterial>(null);
-  const pointsMaterialRef = useRef<THREE.ShaderMaterial>(null);
 
   const { pointer, size } = useThree();
 
   const sectionTransforms = useMemo(
     () => [
       {
-        // Overview / Hero
-        position: new THREE.Vector3(1.75, 0.12, -0.35),
-        scale: 1.48,
-        distortion: 0.13,
-        frequency: 1.25,
-        colorA: new THREE.Color("#0ea5e9"),
-        colorB: new THREE.Color("#6366f1"),
+        // Index / Hero (anchored cleanly right-of-headline)
+        position: new THREE.Vector3(1.85, 0.05, -0.3),
+        scale: 1.42,
+        tiltX: 0.25,
+        spinSpeed: 0.14,
       },
       {
-        // Projects
-        position: new THREE.Vector3(1.35, 0.05, -0.45),
-        scale: 1.22,
-        distortion: 0.2,
-        frequency: 1.75,
-        colorA: new THREE.Color("#4f46e5"),
-        colorB: new THREE.Color("#a855f7"),
+        // Work Index
+        position: new THREE.Vector3(2.15, 0.15, -0.65),
+        scale: 1.2,
+        tiltX: 0.52,
+        spinSpeed: 0.22,
       },
       {
-        // Stack
-        position: new THREE.Vector3(-1.55, -0.1, -0.45),
-        scale: 1.32,
-        distortion: 0.1,
-        frequency: 2.0,
-        colorA: new THREE.Color("#10b981"),
-        colorB: new THREE.Color("#0ea5e9"),
+        // Capabilities
+        position: new THREE.Vector3(-1.9, -0.1, -0.55),
+        scale: 1.24,
+        tiltX: -0.35,
+        spinSpeed: 0.18,
       },
       {
-        // Background & Milestones
-        position: new THREE.Vector3(1.55, -0.05, -0.5),
-        scale: 1.25,
-        distortion: 0.12,
-        frequency: 1.45,
-        colorA: new THREE.Color("#3b82f6"),
-        colorB: new THREE.Color("#14b8a6"),
+        // Timeline
+        position: new THREE.Vector3(1.85, -0.1, -0.5),
+        scale: 1.18,
+        tiltX: 0.3,
+        spinSpeed: 0.12,
       },
       {
         // Contact
-        position: new THREE.Vector3(1.25, 0.08, -0.55),
-        scale: 1.3,
-        distortion: 0.08,
-        frequency: 0.95,
-        colorA: new THREE.Color("#6366f1"),
-        colorB: new THREE.Color("#0ea5e9"),
+        position: new THREE.Vector3(1.55, 0.02, -0.6),
+        scale: 1.26,
+        tiltX: 0.12,
+        spinSpeed: 0.1,
       },
     ],
     []
   );
 
-  const vertexShader = `
-    uniform float uTime;
-    uniform float uDistortion;
-    uniform float uFrequency;
+  // Sparse vertex cloud on an architectural icosahedron
+  const cloudGeometry = useMemo(() => {
+    const ico = new THREE.IcosahedronGeometry(1.12, 2);
+    return ico;
+  }, []);
 
-    varying vec3 vNormal;
-    varying vec3 vPosition;
-    varying vec3 vViewPosition;
-    varying vec2 vUv;
-
-    float displace(vec3 p) {
-      float d = sin(p.x * uFrequency + uTime) * cos(p.y * uFrequency + uTime) * sin(p.z * uFrequency + uTime);
-      d += 0.5 * sin(p.x * uFrequency * 2.1 + uTime * 1.5) * cos(p.y * uFrequency * 1.8 + uTime * 1.2) * sin(p.z * uFrequency * 2.3 + uTime * 1.6);
-      d += 0.25 * sin(p.x * uFrequency * 4.0 + uTime * 2.0) * cos(p.y * uFrequency * 4.2 + uTime * 2.2);
-      return d * uDistortion;
-    }
-
-    void main() {
-      vNormal = normalize(normalMatrix * normal);
-      vUv = uv;
-
-      float disp = displace(position);
-      vec3 displacedPosition = position + normal * disp;
-
-      vPosition = displacedPosition;
-
-      vec4 mvPosition = modelViewMatrix * vec4(displacedPosition, 1.0);
-      vViewPosition = -mvPosition.xyz;
-
-      gl_Position = projectionMatrix * mvPosition;
-    }
-  `;
-
-  const fragmentShader = `
-    uniform vec3 uColorA;
-    uniform vec3 uColorB;
-    uniform float uTime;
-    uniform float uOpacity;
-    uniform float uIsLight;
-
-    varying vec3 vNormal;
-    varying vec3 vPosition;
-    varying vec3 vViewPosition;
-    varying vec2 vUv;
-
-    void main() {
-      vec3 viewDir = normalize(vViewPosition);
-      float ndotv = max(dot(normalize(vNormal), viewDir), 0.0);
-      float fresnel = pow(1.0 - ndotv, 2.6);
-
-      // Iridescent prism shift for vibrant studio crystal look
-      vec3 prism = vec3(
-        0.5 + 0.5 * sin(uTime * 0.7 + vNormal.x * 2.4),
-        0.5 + 0.5 * sin(uTime * 0.7 + vNormal.y * 2.4 + 2.09),
-        0.5 + 0.5 * sin(uTime * 0.7 + vNormal.z * 2.4 + 4.18)
-      );
-
-      vec3 baseColor = mix(uColorA, uColorB, vNormal.y * 0.5 + 0.5);
-      baseColor = mix(baseColor, prism, 0.28);
-
-      float specular = pow(max(dot(reflect(-viewDir, normalize(vNormal)), vec3(0.3, 0.9, 0.4)), 0.0), 22.0);
-      float pulse = sin(uTime * 1.5) * 0.04 + 0.96;
-
-      vec3 finalColor = baseColor * pulse + vec3(1.0) * specular * 0.65;
-      finalColor += mix(uColorA, uColorB, 0.5) * fresnel * (uIsLight > 0.5 ? 0.9 : 1.5);
-
-      // Subtle pearlescent sheen in light mode
-      finalColor = mix(finalColor, vec3(0.96, 0.98, 1.0), uIsLight * ndotv * 0.32);
-
-      gl_FragColor = vec4(finalColor, uOpacity);
-    }
-  `;
-
-  const pointsVertexShader = `
-    uniform float uTime;
-    uniform float uDistortion;
-    uniform float uFrequency;
-    varying vec3 vPosition;
-
-    float displace(vec3 p) {
-      float d = sin(p.x * uFrequency + uTime) * cos(p.y * uFrequency + uTime) * sin(p.z * uFrequency + uTime);
-      return d * uDistortion * 1.08;
-    }
-
-    void main() {
-      float disp = displace(position);
-      vec3 displacedPosition = position + normal * disp;
-      vPosition = displacedPosition;
-
-      vec4 mvPosition = modelViewMatrix * vec4(displacedPosition, 1.0);
-      gl_Position = projectionMatrix * mvPosition;
-
-      gl_PointSize = (11.0 / -mvPosition.z) * (1.0 + 0.25 * sin(uTime * 3.0 + position.y * 2.0));
-    }
-  `;
-
-  const pointsFragmentShader = `
-    uniform vec3 uColorA;
-    uniform vec3 uColorB;
-    uniform float uTime;
-    varying vec3 vPosition;
-
-    void main() {
-      float dist = length(gl_PointCoord - vec2(0.5));
-      if (dist > 0.5) discard;
-
-      float alpha = smoothstep(0.5, 0.1, dist) * 0.78;
-      vec3 color = mix(uColorA, uColorB, vPosition.y * 0.5 + 0.5);
-      float pulse = sin(uTime * 3.5 + vPosition.x * 3.0) * 0.18 + 0.82;
-
-      gl_FragColor = vec4(color * pulse, alpha);
-    }
-  `;
-
-  const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uDistortion: { value: 0.13 },
-      uFrequency: { value: 1.25 },
-      uColorA: { value: new THREE.Color("#0ea5e9") },
-      uColorB: { value: new THREE.Color("#6366f1") },
-      uOpacity: { value: 0.55 },
-      uIsLight: { value: 1.0 },
-    }),
-    []
-  );
-
-  const pointsUniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uDistortion: { value: 0.13 },
-      uFrequency: { value: 1.25 },
-      uColorA: { value: new THREE.Color("#0ea5e9") },
-      uColorB: { value: new THREE.Color("#6366f1") },
-    }),
-    []
-  );
+  const isLight = theme === "light";
+  const inkHex = isLight ? "#111110" : "#F4F1EA";
+  const mutedHex = isLight ? "#676259" : "#8E887E";
+  const accentHex = "#FF4D1F";
 
   useFrame((state) => {
     const time = state.clock.getElapsedTime();
-    const isLight = theme === "light";
-
-    if (materialRef.current) {
-      materialRef.current.uniforms.uTime.value = time;
-      materialRef.current.uniforms.uIsLight.value = THREE.MathUtils.lerp(
-        materialRef.current.uniforms.uIsLight.value,
-        isLight ? 1.0 : 0.0,
-        0.1
-      );
-    }
-    if (pointsMaterialRef.current) {
-      pointsMaterialRef.current.uniforms.uTime.value = time;
-    }
-
-    const currentTransform =
+    const targetConfig =
       sectionTransforms[activeSectionIndex] || sectionTransforms[0];
-
     const isMobile = size.width < 768;
-    const targetPosition = currentTransform.position.clone();
-    let targetScale = currentTransform.scale;
 
+    const targetPos = targetConfig.position.clone();
     if (isMobile) {
-      targetPosition.x = 0;
-      targetPosition.y = 0.55;
-      targetScale = currentTransform.scale * 0.62;
+      targetPos.x = 0;
+      targetPos.y = 0.55;
+      targetPos.z = -1.1;
     }
 
-    if (meshRef.current && pointsRef.current && wireRef.current && ringRef.current) {
-      meshRef.current.position.lerp(targetPosition, 0.08);
-      pointsRef.current.position.copy(meshRef.current.position);
-      wireRef.current.position.copy(meshRef.current.position);
-      ringRef.current.position.copy(meshRef.current.position);
-
-      const scaleLerpFactor = THREE.MathUtils.lerp(
-        meshRef.current.scale.x,
-        targetScale,
-        0.08
+    if (groupRef.current) {
+      groupRef.current.position.lerp(targetPos, 0.06);
+      const baseScale = isMobile
+        ? targetConfig.scale * 0.68
+        : targetConfig.scale;
+      const goalScale = zoomActive ? baseScale * 0.5 : baseScale;
+      const nextScale = THREE.MathUtils.lerp(
+        groupRef.current.scale.x,
+        goalScale,
+        0.06
       );
-      meshRef.current.scale.setScalar(scaleLerpFactor);
-      pointsRef.current.scale.setScalar(scaleLerpFactor * 0.92);
-      wireRef.current.scale.setScalar(scaleLerpFactor * 1.14);
-      ringRef.current.scale.setScalar(scaleLerpFactor * 1.38);
+      groupRef.current.scale.setScalar(nextScale);
 
-      meshRef.current.rotation.y = time * 0.14;
-      meshRef.current.rotation.x = time * 0.06;
-      pointsRef.current.rotation.y = time * 0.2;
-      pointsRef.current.rotation.x = -time * 0.08;
-      wireRef.current.rotation.y = -time * 0.08;
-      wireRef.current.rotation.z = time * 0.05;
-
-      ringRef.current.rotation.x = Math.PI * 0.38 + Math.sin(time * 0.4) * 0.12;
-      ringRef.current.rotation.y = time * 0.22;
-
-      if (!zoomActive) {
-        const tiltX = pointer.y * 0.28;
-        const tiltY = pointer.x * 0.28;
-
-        meshRef.current.rotation.x += tiltX;
-        meshRef.current.rotation.y += tiltY;
-        pointsRef.current.rotation.x += tiltX;
-        pointsRef.current.rotation.y += tiltY;
-        wireRef.current.rotation.x += tiltX * 0.7;
-        wireRef.current.rotation.y += tiltY * 0.7;
-      }
-    }
-
-    if (materialRef.current) {
-      materialRef.current.uniforms.uDistortion.value = THREE.MathUtils.lerp(
-        materialRef.current.uniforms.uDistortion.value,
-        currentTransform.distortion,
-        0.08
+      const pointerTiltX = pointer.y * 0.25 + targetConfig.tiltX;
+      const pointerTiltY = pointer.x * 0.32 + scrollProgress * Math.PI * 0.65;
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(
+        groupRef.current.rotation.x,
+        pointerTiltX,
+        0.05
       );
-      materialRef.current.uniforms.uFrequency.value = THREE.MathUtils.lerp(
-        materialRef.current.uniforms.uFrequency.value,
-        currentTransform.frequency,
-        0.08
-      );
-      materialRef.current.uniforms.uColorA.value.lerp(currentTransform.colorA, 0.08);
-      materialRef.current.uniforms.uColorB.value.lerp(currentTransform.colorB, 0.08);
-
-      const baseOpacity = isLight ? 0.44 : 0.62;
-      materialRef.current.uniforms.uOpacity.value = THREE.MathUtils.lerp(
-        materialRef.current.uniforms.uOpacity.value,
-        zoomActive ? 0.18 : baseOpacity,
-        0.08
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(
+        groupRef.current.rotation.y,
+        pointerTiltY,
+        0.05
       );
     }
 
-    if (pointsMaterialRef.current) {
-      pointsMaterialRef.current.uniforms.uDistortion.value = THREE.MathUtils.lerp(
-        pointsMaterialRef.current.uniforms.uDistortion.value,
-        currentTransform.distortion,
-        0.08
-      );
-      pointsMaterialRef.current.uniforms.uFrequency.value = THREE.MathUtils.lerp(
-        pointsMaterialRef.current.uniforms.uFrequency.value,
-        currentTransform.frequency,
-        0.08
-      );
-      pointsMaterialRef.current.uniforms.uColorA.value.lerp(
-        currentTransform.colorA,
-        0.08
-      );
-      pointsMaterialRef.current.uniforms.uColorB.value.lerp(
-        currentTransform.colorB,
-        0.08
-      );
+    if (latticeRef.current) {
+      latticeRef.current.rotation.y = time * targetConfig.spinSpeed;
+      latticeRef.current.rotation.z = Math.sin(time * 0.35) * 0.14;
+    }
+
+    if (innerRef.current) {
+      innerRef.current.rotation.y = -time * (targetConfig.spinSpeed * 1.35);
+      innerRef.current.rotation.x = time * 0.11;
+    }
+
+    if (ringOuterRef.current) {
+      ringOuterRef.current.rotation.z = time * 0.09;
+    }
+
+    if (ringInnerRef.current) {
+      ringInnerRef.current.rotation.z = -time * 0.14;
+    }
+
+    if (pointsRef.current) {
+      pointsRef.current.rotation.y = time * targetConfig.spinSpeed;
+      pointsRef.current.rotation.z = Math.sin(time * 0.35) * 0.14;
     }
   });
 
-  const accentHex =
-    activeSectionIndex === 2
-      ? "#10b981"
-      : activeSectionIndex === 1
-      ? "#7c3aed"
-      : "#0ea5e9";
-
   return (
-    <group>
-      {/* Outer Holographic Crystal Shell */}
-      <mesh ref={meshRef}>
-        <icosahedronGeometry args={[1, 64]} />
-        <shaderMaterial
-          ref={materialRef}
-          vertexShader={vertexShader}
-          fragmentShader={fragmentShader}
-          uniforms={uniforms}
-          transparent={true}
-          depthWrite={false}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
-
-      {/* Architectural Geodesic Wireframe Cage */}
-      <mesh ref={wireRef}>
-        <icosahedronGeometry args={[1, 2]} />
+    <group ref={groupRef} position={[1.85, 0.05, -0.3]}>
+      {/* Primary architectural wireframe lattice */}
+      <mesh ref={latticeRef}>
+        <icosahedronGeometry args={[1.08, 2]} />
         <meshBasicMaterial
-          color={accentHex}
-          wireframe={true}
-          transparent={true}
-          opacity={theme === "light" ? 0.18 : 0.2}
+          color={inkHex}
+          wireframe
+          transparent
+          opacity={isLight ? 0.16 : 0.2}
         />
       </mesh>
 
-      {/* Orbital Gyroscope Ring */}
-      <mesh ref={ringRef}>
-        <torusGeometry args={[1, 0.012, 16, 100]} />
+      {/* Inner faceted octahedron core */}
+      <mesh ref={innerRef} scale={0.58}>
+        <octahedronGeometry args={[1, 1]} />
         <meshBasicMaterial
-          color={accentHex}
-          transparent={true}
-          opacity={theme === "light" ? 0.35 : 0.45}
+          color={mutedHex}
+          wireframe
+          transparent
+          opacity={isLight ? 0.28 : 0.32}
         />
       </mesh>
 
-      {/* Inner Particle Core */}
-      <points ref={pointsRef} key={`pts-${theme}`}>
-        <icosahedronGeometry args={[0.92, 28]} />
-        <shaderMaterial
-          ref={pointsMaterialRef}
-          vertexShader={pointsVertexShader}
-          fragmentShader={pointsFragmentShader}
-          uniforms={pointsUniforms}
-          transparent={true}
-          depthWrite={false}
-          blending={theme === "light" ? THREE.NormalBlending : THREE.AdditiveBlending}
+      {/* Vertex intersection dots */}
+      <points ref={pointsRef} geometry={cloudGeometry}>
+        <pointsMaterial
+          color={inkHex}
+          size={isLight ? 0.026 : 0.024}
+          sizeAttenuation
+          transparent
+          opacity={isLight ? 0.45 : 0.55}
         />
       </points>
+
+      {/* Primary Vermilion CAD Axis Ring */}
+      <mesh ref={ringOuterRef} rotation={[Math.PI / 2.2, 0.25, 0]}>
+        <torusGeometry args={[1.48, 0.0055, 12, 128]} />
+        <meshBasicMaterial
+          color={accentHex}
+          transparent
+          opacity={isLight ? 0.55 : 0.72}
+        />
+      </mesh>
+
+      {/* Secondary Orthogonal Ring */}
+      <mesh ref={ringInnerRef} rotation={[-Math.PI / 3.1, -0.4, 0.2]}>
+        <torusGeometry args={[1.28, 0.004, 12, 96]} />
+        <meshBasicMaterial
+          color={inkHex}
+          transparent
+          opacity={isLight ? 0.18 : 0.24}
+        />
+      </mesh>
     </group>
   );
 }
