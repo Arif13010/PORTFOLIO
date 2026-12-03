@@ -16,6 +16,7 @@ export interface Project {
   title: string;
   category: string;
   filterGroup: Exclude<ProjectFilterGroup, "all">;
+  plainSummary: string;
   tagline: string;
   impactBadge: string;
   description: string;

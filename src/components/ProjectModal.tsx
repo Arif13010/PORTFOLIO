@@ -82,15 +82,18 @@ export default function ProjectModal({
               <div className="md:col-span-8 p-6 sm:p-9 space-y-6">
                 <ProjectMediaFrame project={project} isLight={isLight} />
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <h3
                     id="project-modal-title"
                     className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[0.98]"
                   >
                     {project.title}
                   </h3>
+                  <p className="text-sm sm:text-base font-medium leading-relaxed">
+                    {project.plainSummary}
+                  </p>
                   <p
-                    className={`text-sm sm:text-base leading-relaxed ${
+                    className={`text-xs sm:text-sm leading-relaxed ${
                       isLight ? "text-[#676259]" : "text-[#9C968C]"
                     }`}
                   >

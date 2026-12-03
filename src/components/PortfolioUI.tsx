@@ -315,8 +315,7 @@ export default function PortfolioUI({
                     <strong className={isLight ? "text-[#111110]" : "text-[#F4F1EA]"}>
                       {PROFILE.name}
                     </strong>{" "}
-                    — a B.E. CSE undergraduate at MCET Hyderabad. I build deterministic
-                    web applications like{" "}
+                    — {PROFILE.role}. Check out{" "}
                     <a
                       href="https://rigforge-ai.vercel.app"
                       target="_blank"
@@ -325,7 +324,7 @@ export default function PortfolioUI({
                     >
                       RigForge AI
                     </a>{" "}
-                    and offline-capable Android tools like{" "}
+                    and{" "}
                     <a
                       href={PROFILE.pillsyncApkUrl}
                       target="_blank"
@@ -517,8 +516,11 @@ export default function PortfolioUI({
                               ↗
                             </span>
                           </h3>
-                          <p className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${muted}`}>
-                            {project.description}
+                          <p className="text-xs sm:text-sm mt-1.5 font-medium leading-relaxed">
+                            {project.plainSummary}
+                          </p>
+                          <p className={`text-xs mt-1 leading-relaxed ${muted}`}>
+                            {project.tagline}
                           </p>
                         </div>
 
@@ -564,6 +566,9 @@ export default function PortfolioUI({
                       <h4 className="text-2xl font-bold tracking-tight">
                         {activePreview.title}
                       </h4>
+                      <p className="text-xs sm:text-sm font-medium leading-relaxed">
+                        {activePreview.plainSummary}
+                      </p>
                       <p className={`text-xs leading-relaxed ${muted}`}>
                         {activePreview.tagline}
                       </p>

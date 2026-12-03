@@ -5,14 +5,19 @@ import {
   MilestoneItem,
 } from "./types";
 
+// TODO: Add GitHub repo URL if/when Holmes Agent is published publicly
+export const HOLMES_REPO_URL = "";
+
 export const PROFILE = {
   name: "Syed Aafaq Arif",
   handle: "Arif13010",
-  role: "B.E. CSE Student · Full-Stack & Mobile Builder",
+  role: "Computer Science student building web apps and Android tools",
   headlineRole: "B.E. Computer Science & Engineering @ MCET Hyderabad",
   location: "Hyderabad, India",
   institution: "Methodist College of Engineering & Technology",
   degree: "B.E. in Computer Science & Engineering",
+  // TODO: Fill in your expected graduation year (e.g., "2028")
+  graduationYear: "",
   email: "syedaafaqarif2021@gmail.com",
   academicEmail: "160724733029@methodist.edu.in",
   githubUrl: "https://github.com/Arif13010",
@@ -27,14 +32,14 @@ export const SECTIONS: ActiveSection[] = [
     label: "Index",
     title: "Syed Aafaq Arif",
     subtitle:
-      "B.E. CSE student building full-stack TypeScript web apps, Capacitor Android tools, and grounded AI utilities.",
+      "B.E. Computer Science student building fast web apps, Android utilities, and practical software.",
   },
   {
     id: "projects",
     label: "Work",
     title: "Selected Work",
     subtitle:
-      "Live deployments, signed Android releases, and deterministic engineering systems.",
+      "Public web apps, Android releases, and software projects built to solve real problems.",
   },
   {
     id: "tech",
@@ -64,6 +69,8 @@ export const PROJECTS: Project[] = [
     title: "RigForge AI",
     category: "Full-Stack Web · PC Configurator",
     filterGroup: "web",
+    plainSummary:
+      "Checks whether the PC parts you pick actually work together, then compares them side by side with prices in INR and USD.",
     tagline:
       "Deterministic PC hardware compatibility engine, 4-way Smartprix-style comparator & INR/USD catalog.",
     impactBadge: "105 Parts · 7 Unit Tests",
@@ -116,6 +123,8 @@ export const PROJECTS: Project[] = [
     title: "PillSync",
     category: "Android & Web · OCR Companion",
     filterGroup: "mobile",
+    plainSummary:
+      "Reads handwritten prescriptions from a photo and explains dosages in 7 Indian languages, with reminders on Android.",
     tagline:
       "Handwritten prescription reader, 7-language Indian translator, and offline Android reminder companion.",
     impactBadge: "v1.6 APK · 7 Languages",
@@ -168,6 +177,8 @@ export const PROJECTS: Project[] = [
     title: "Holmes Agent",
     category: "Local CLI · Python Tooling",
     filterGroup: "ai",
+    plainSummary:
+      "A local, private AI assistant for the terminal that responds fast on ordinary computers.",
     tagline:
       "Local-first Python CLI assistant with fast-path query routing, memory layers, and media tooling.",
     impactBadge: "Local CLI · 136 Tests",
@@ -194,12 +205,17 @@ export const PROJECTS: Project[] = [
       "Modular command routing for web search, YouTube transcript verification, and motion scenes",
       "Maintained 136 automated unit tests covering prompt parsing and tool dispatch",
     ],
+    ...(HOLMES_REPO_URL
+      ? { links: [{ label: "Source", url: HOLMES_REPO_URL, kind: "github" as const }] }
+      : {}),
   },
   {
     id: "spatial-portfolio",
-    title: "Editorial Index Portfolio",
-    category: "Frontend Architecture · UI",
+    title: "Spatial Index Portfolio",
+    category: "Web Architecture · UI",
     filterGroup: "web",
+    plainSummary:
+      "This site, a readable editorial layout paired with an interactive 3D scene.",
     tagline:
       "Swiss grid layout pairing kinetic masked typography, dual Paper/Obsidian contrast, and Web Audio.",
     impactBadge: "React 19 · Motion",
@@ -280,16 +296,25 @@ export const SKILL_PILLARS: SkillPillar[] = [
 export const MILESTONES: MilestoneItem[] = [
   {
     id: "mcet",
-    period: "2024 – PRESENT",
+    // TODO: Add month-level start/expected graduation dates when finalized
+    period: PROFILE.graduationYear
+      ? `2024 – ${PROFILE.graduationYear}`
+      : "2024 – PRESENT",
     roleOrTitle: "B.E. in Computer Science & Engineering",
     organization: "Methodist College of Engineering & Technology · Hyderabad",
     type: "Education",
     summary:
       "Undergraduate CSE coursework focused on data structures, algorithms, software architecture, and practical application engineering.",
-    tags: ["B.E. CSE", "Hyderabad", "MCET"],
+    tags: [
+      "B.E. CSE",
+      "Hyderabad",
+      "MCET",
+      ...(PROFILE.graduationYear ? [`Class of ${PROFILE.graduationYear}`] : []),
+    ],
   },
   {
     id: "rigforge-milestone",
+    // TODO: Add exact release month (e.g., "Nov 2026")
     period: "2026",
     roleOrTitle: "RigForge AI — Web App & Unit Suite",
     organization: "Vercel + GitHub Public Release",
@@ -300,6 +325,7 @@ export const MILESTONES: MilestoneItem[] = [
   },
   {
     id: "pillsync-release",
+    // TODO: Add exact release month for v1.6 APK
     period: "2026",
     roleOrTitle: "PillSync v1.6 — Signed Android APK",
     organization: "GitHub Releases (com.pillsync.app)",
@@ -310,6 +336,7 @@ export const MILESTONES: MilestoneItem[] = [
   },
   {
     id: "holmes-milestone",
+    // TODO: Add exact month-level milestone date
     period: "2026",
     roleOrTitle: "Holmes Agent — Local CLI Tooling",
     organization: "Local Python Research Environment",
