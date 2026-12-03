@@ -188,37 +188,36 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "spatial-portfolio",
-    title: "Spatial Index Portfolio",
-    category: "Interactive Web · WebGL",
+    title: "Editorial Index Portfolio",
+    category: "Frontend Architecture · UI",
     filterGroup: "web",
     tagline:
-      "Editorial Swiss layout coupled with an interactive React Three Fiber CAD lattice and Web Audio.",
-    impactBadge: "R3F + GLSL · TypeScript",
+      "Swiss grid layout pairing kinetic masked typography, dual Paper/Obsidian contrast, and Web Audio.",
+    impactBadge: "React 19 · Motion",
     description:
-      "Personal engineering index pairing kinetic masked typography and asymmetric grid architecture with a real-time Three.js wireframe sculpture and Web Audio synthesizer.",
+      "Personal engineering index built with masked line-by-line typography reveals, interactive project index rows, and a printable ATS resume view.",
     challenge:
-      "Most developer 3D sites sacrifice typography hierarchy and reading clarity behind blurry gradients and heavy floating meshes.",
+      "Standard developer landing pages rely on repetitive gradient cards that bury architecture context behind decorative visual clutter.",
     tech: [
       "React 19",
       "TypeScript",
-      "React Three Fiber",
-      "Three.js",
       "Tailwind v4",
       "Motion",
+      "Web Audio API",
     ],
     year: "2026",
     nodePosition: [1.15, -1.25, -0.45],
     color: "#FF4D1F",
     stats: [
-      { label: "Renderer", value: "WebGL 2" },
-      { label: "Audio", value: "Web Audio" },
       { label: "Layout", value: "Swiss Grid" },
+      { label: "Audio", value: "Web Audio" },
+      { label: "Print", value: "ATS PDF" },
     ],
     longDescription:
-      "Designed around paper-and-ink contrast, exposed hairline grids, and deliberate motion easing. An architectural parametric icosahedron responds gently to scroll progression and pointer velocity without competing against case-study readability.",
+      "Designed around clean paper-and-ink contrast, exposed hairline grids, and deliberate motion easing. Interactive index rows open structured case studies without cluttering the reading viewport.",
     highlights: [
-      "Parametric GLSL wireframe lattice paired with masked line-by-line typography reveals",
-      "Custom desktop magnetic cursor and Paper / Obsidian dual contrast themes",
+      "Masked line-by-line typography reveals paired with shared-layout section indicators",
+      "Desktop magnetic spring cursor and Paper / Obsidian contrast themes",
       "Built-in printable ATS resume modal styled cleanly via `@media print` rules",
     ],
     links: [

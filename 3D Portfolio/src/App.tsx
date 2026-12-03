@@ -1,12 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { Canvas } from "@react-three/fiber";
 import { Project } from "./types";
 import { SECTIONS } from "./data";
 import { audioEngine } from "./lib/audioEngine";
-import BackgroundSpace from "./components/BackgroundSpace";
-import OrganicBlob from "./components/OrganicBlob";
-import InteractiveNodes from "./components/InteractiveNodes";
-import CameraController from "./components/CameraController";
 import PortfolioUI from "./components/PortfolioUI";
 import CustomCursor from "./components/CustomCursor";
 
@@ -125,42 +120,6 @@ export default function App() {
       }`}
     >
       <CustomCursor />
-
-      {/* Subtle architectural CAD spatial canvas */}
-      <div className="no-print fixed inset-0 w-full h-full z-[1] pointer-events-auto">
-        <Canvas
-          dpr={[1, 2]}
-          camera={{ position: [0, 0, 5.5], fov: 45 }}
-          gl={{
-            antialias: true,
-            alpha: true,
-            powerPreference: "high-performance",
-          }}
-        >
-          <ambientLight intensity={isLight ? 0.9 : 0.75} />
-
-          <BackgroundSpace theme={theme} />
-
-          <OrganicBlob
-            scrollProgress={scrollProgress}
-            activeSectionIndex={activeSectionIndex}
-            zoomActive={!!selectedProject}
-            theme={theme}
-          />
-
-          <InteractiveNodes
-            activeSectionIndex={activeSectionIndex}
-            onNodeSelect={setSelectedProject}
-            selectedProject={selectedProject}
-            theme={theme}
-          />
-
-          <CameraController
-            selectedProject={selectedProject}
-            activeSectionIndex={activeSectionIndex}
-          />
-        </Canvas>
-      </div>
 
       {/* Main editorial Swiss layout */}
       <PortfolioUI
