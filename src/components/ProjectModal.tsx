@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { X, Download, Github, ArrowUpRight } from "lucide-react";
 import { Project, ProjectLink } from "../types";
+import ProjectMediaFrame from "./ProjectMediaFrame";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -79,6 +80,8 @@ export default function ProjectModal({
             <div className="grid grid-cols-1 md:grid-cols-12">
               {/* Main Narrative Column */}
               <div className="md:col-span-8 p-6 sm:p-9 space-y-6">
+                <ProjectMediaFrame project={project} isLight={isLight} />
+
                 <div className="space-y-3">
                   <h3
                     id="project-modal-title"

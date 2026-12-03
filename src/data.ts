@@ -71,6 +71,9 @@ export const PROJECTS: Project[] = [
       "Custom PC builder combining deterministic socket, RAM, clearance, and PSU validation across 105 parts with INR/USD retail links, D3 budget breakdowns, and optional Gemini recommendations.",
     challenge:
       "LLMs frequently suggest incompatible CPU sockets, mismatched DDR4/DDR5 kits, or undersized PSUs when picking PC parts from prompts alone.",
+    // TODO: Add screenshot file public/projects/rigforge-ai.png (1600x1000)
+    image: "/projects/rigforge-ai.png",
+    imageAlt: "RigForge AI hardware compatibility builder and side-by-side spec comparator interface",
     tech: [
       "TypeScript",
       "React 19",
@@ -120,6 +123,9 @@ export const PROJECTS: Project[] = [
       "Combines server-side Gemini Vision OCR with client-side Tesseract.js fallback, template-first regional translation, IndexedDB persistence, and native Android notifications.",
     challenge:
       "Patients and elderly caregivers struggle to interpret handwritten prescriptions or verify exact medicine dosages across Indian regional scripts.",
+    // TODO: Add screenshot file public/projects/pillsync.png (1600x1000)
+    image: "/projects/pillsync.png",
+    imageAlt: "PillSync Android prescription OCR scanner and 7-language dosage breakdown",
     tech: [
       "TypeScript",
       "React 19",
@@ -169,6 +175,9 @@ export const PROJECTS: Project[] = [
       "Terminal coding and research agent running against local Ollama models with fast-path routing on simple prompts, structured memory layers, and programmatic video scripts.",
     challenge:
       "Local Ollama setups incur heavy prefill latency when large tool schemas are sent on simple conversational turns.",
+    // TODO: Add screenshot file public/projects/holmes-agent.png (1600x1000)
+    image: "/projects/holmes-agent.png",
+    imageAlt: "Holmes Agent terminal assistant session showing fast-path streaming output",
     tech: ["Python", "Ollama", "Mem0", "Remotion", "Rich CLI", "Pytest"],
     year: "2026",
     nodePosition: [-1.25, -1.15, 0.45],
@@ -198,6 +207,9 @@ export const PROJECTS: Project[] = [
       "Personal engineering index built with masked line-by-line typography reveals, interactive project index rows, and a printable ATS resume view.",
     challenge:
       "Standard developer landing pages rely on repetitive gradient cards that bury architecture context behind decorative visual clutter.",
+    // TODO: Add screenshot file public/projects/spatial-portfolio.png (1600x1000)
+    image: "/projects/spatial-portfolio.png",
+    imageAlt: "Editorial Index Portfolio Swiss grid layout in paper and obsidian themes",
     tech: [
       "React 19",
       "TypeScript",

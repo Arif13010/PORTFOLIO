@@ -21,6 +21,7 @@ import {
 import { audioEngine } from "../lib/audioEngine";
 import ProjectModal from "./ProjectModal";
 import ResumeModal from "./ResumeModal";
+import ProjectMediaFrame from "./ProjectMediaFrame";
 
 interface PortfolioUIProps {
   theme: "light" | "dark";
@@ -556,6 +557,8 @@ export default function PortfolioUI({
                       <span className="text-[#FF4D1F]">Preview Sheet</span>
                       <span>{activePreview.year}</span>
                     </div>
+
+                    <ProjectMediaFrame project={activePreview} isLight={isLight} />
 
                     <div className="space-y-2">
                       <h4 className="text-2xl font-bold tracking-tight">

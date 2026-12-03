@@ -20,6 +20,9 @@ export interface Project {
   impactBadge: string;
   description: string;
   challenge: string;
+  image?: string;
+  imageAlt?: string;
+  video?: string;
   tech: string[];
   year: string;
   nodePosition: [number, number, number];
