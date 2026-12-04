@@ -63,12 +63,12 @@ export default function ProjectModal({
             }`}
           >
             {/* Top rule strip */}
-            <div className={`flex items-center justify-between px-6 py-4 border-b ${rule}`}>
-              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.08em]">
-                <span className="inline-block w-2 h-2 bg-[#FF4D1F]" aria-hidden="true" />
-                <span>{project.category}</span>
-                <span className={muted} aria-hidden="true">//</span>
-                <span>{project.year}</span>
+            <div className={`flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b ${rule}`}>
+              <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs uppercase tracking-[0.06em] min-w-0">
+                <span className="inline-block w-2 h-2 bg-[#FF4D1F] shrink-0" aria-hidden="true" />
+                <span className="truncate">{project.category}</span>
+                <span className={`${muted} hidden sm:inline`} aria-hidden="true">//</span>
+                <span className="hidden sm:inline shrink-0">{project.year}</span>
               </div>
 
               <button

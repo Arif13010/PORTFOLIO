@@ -17,11 +17,14 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 

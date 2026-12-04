@@ -127,7 +127,7 @@ export default function App() {
 
   return (
     <div
-      className={`relative isolate min-h-screen transition-colors duration-300 ${
+      className={`relative isolate min-h-screen w-full max-w-full overflow-x-clip transition-colors duration-300 ${
         isLight ? "bg-[#F4F1EA] text-[#111110]" : "bg-[#0D0D0C] text-[#F4F1EA]"
       }`}
     >

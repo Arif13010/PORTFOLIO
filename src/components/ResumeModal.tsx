@@ -36,10 +36,12 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             className="print-only-sheet relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#FFFFFF] text-[#111110] border border-[#111110] shadow-2xl"
           >
             {/* Top Toolbar (Hidden when printing) */}
-            <div className="no-print sticky top-0 z-20 flex items-center justify-between px-6 py-3.5 bg-[#F4F1EA] border-b border-[#111110]/16">
-              <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.08em]">
-                <span className="h-2 w-2 bg-[#FF4D1F]" aria-hidden="true" />
-                <span>Resume Sheet · Print / Save as PDF</span>
+            <div className="no-print sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#F4F1EA] border-b border-[#111110]/16">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] min-w-0">
+                <span className="h-2 w-2 bg-[#FF4D1F] shrink-0" aria-hidden="true" />
+                <span className="truncate">
+                  Resume Sheet<span className="hidden sm:inline"> · Print / Save as PDF</span>
+                </span>
               </div>
 
               <div className="flex items-center gap-2">

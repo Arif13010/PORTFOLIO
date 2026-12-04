@@ -19,7 +19,6 @@ export const PROFILE = {
   // TODO: Fill in your expected graduation year (e.g., "2028")
   graduationYear: "",
   email: "syedaafaqarif2021@gmail.com",
-  academicEmail: "160724733029@methodist.edu.in",
   githubUrl: "https://github.com/Arif13010",
   pillsyncApkUrl:
     "https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk",
@@ -43,7 +42,7 @@ export const SECTIONS: ActiveSection[] = [
   },
   {
     id: "tech",
-    label: "Capabilities",
+    label: "Stack",
     title: "Technical Foundation",
     subtitle:
       "Tools and runtimes actively used across my shipped repositories.",

@@ -58,11 +58,13 @@ const REVEAL_EASE = [0.19, 1, 0.22, 1] as const;
 function RevealLine({
   children,
   delay = 0,
+  immediate = false,
   reducedMotion,
   className = "",
 }: {
   children: ReactNode;
   delay?: number;
+  immediate?: boolean;
   reducedMotion: boolean;
   className?: string;
 }) {
@@ -70,18 +72,31 @@ function RevealLine({
     return <div className={className}>{children}</div>;
   }
 
+  if (immediate) {
+    return (
+      <div className="overflow-hidden">
+        <motion.div
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          transition={{ duration: 0.65, delay, ease: REVEAL_EASE }}
+          className={className}
+        >
+          {children}
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
-    <div className="overflow-hidden">
-      <motion.div
-        initial={{ y: "105%", opacity: 0 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.72, delay, ease: REVEAL_EASE }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      initial={{ y: 18, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.6, delay, ease: REVEAL_EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -156,7 +171,7 @@ export default function PortfolioUI({
 
   return (
     <div
-      className={`relative z-10 w-full font-sans pointer-events-none ${
+      className={`relative z-10 w-full max-w-full overflow-x-clip font-sans pointer-events-none ${
         isLight ? "text-[#111110]" : "text-[#F4F1EA]"
       }`}
     >
@@ -180,19 +195,19 @@ export default function PortfolioUI({
       <header
         className={`no-print fixed top-0 left-0 w-full z-50 pointer-events-auto border-b backdrop-blur-md transition-colors duration-300 ${headerBg}`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={() => scrollToSection("about")}
             aria-label="Scroll to top of page"
             data-cursor="TOP"
-            className="flex items-center gap-2.5 cursor-pointer text-left group"
+            className="flex items-center gap-2 cursor-pointer text-left group min-w-0"
           >
             <span
               aria-hidden="true"
-              className="inline-block w-2.5 h-2.5 bg-[#FF4D1F] transition-transform duration-300 group-hover:rotate-45"
+              className="inline-block w-2.5 h-2.5 bg-[#FF4D1F] shrink-0 transition-transform duration-300 group-hover:rotate-45"
             />
-            <span className="font-mono text-xs uppercase tracking-[0.08em] font-semibold">
+            <span className="font-mono text-xs uppercase tracking-[0.06em] font-semibold whitespace-nowrap truncate">
               {PROFILE.name}
             </span>
           </button>
@@ -200,7 +215,7 @@ export default function PortfolioUI({
           {/* Desktop Index Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.08em]"
+            className="hidden lg:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.08em]"
           >
             {SECTIONS.map((sec, idx) => {
               const active = activeSectionIndex === idx;
@@ -266,7 +281,7 @@ export default function PortfolioUI({
               aria-label={isMuted ? "Turn ambient sound on" : "Turn ambient sound off"}
               aria-pressed={!isMuted}
               data-cursor="SFX"
-              className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 border font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer ${rule} hover:border-[#FF4D1F]`}
+              className={`hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 border font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer ${rule} hover:border-[#FF4D1F]`}
             >
               {isMuted ? (
                 <>
@@ -289,17 +304,17 @@ export default function PortfolioUI({
         </div>
       </header>
 
-      {/* Mobile Bottom Nav */}
+      {/* Mobile & Tablet Bottom Nav */}
       <nav
         aria-label="Mobile section navigation"
-        className={`no-print fixed bottom-0 left-0 w-full z-50 md:hidden flex items-center justify-around border-t backdrop-blur-md py-2 pointer-events-auto ${headerBg}`}
+        className={`no-print fixed bottom-0 left-0 w-full z-50 lg:hidden flex items-center justify-around border-t backdrop-blur-md py-2 px-1 pointer-events-auto ${headerBg}`}
       >
         {SECTIONS.map((sec, idx) => (
           <button
             type="button"
             key={sec.id}
             onClick={() => scrollToSection(sec.id)}
-            className={`px-2 py-1 font-mono text-xs uppercase tracking-[0.06em] cursor-pointer ${
+            className={`px-1.5 sm:px-3 py-1 font-mono text-xs uppercase tracking-[0.02em] sm:tracking-[0.06em] cursor-pointer ${
               activeSectionIndex === idx ? `${accentText} font-semibold` : muted
             }`}
           >
@@ -308,14 +323,14 @@ export default function PortfolioUI({
         ))}
       </nav>
 
-      <main id="main-content" tabIndex={-1} className="no-print w-full outline-none">
+      <main id="main-content" tabIndex={-1} className="no-print w-full max-w-full overflow-x-clip outline-none">
         {/* SECTION 01: EDITORIAL HERO */}
         <section
           id="about"
           aria-labelledby="about-heading"
           className="w-full min-h-screen flex flex-col justify-between pt-20 pb-8"
         >
-          <div className="max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-12 my-auto py-6 sm:py-8">
+          <div className="max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-12 sm:my-auto py-4 sm:py-8">
             {/* Coordinate & Status Eyebrow (Visible above the fold on mobile & desktop) */}
             <div className={`flex flex-wrap items-center justify-between gap-3 pb-5 border-b pointer-events-auto mb-6 sm:mb-10 ${rule}`}>
               <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] font-semibold">
@@ -332,15 +347,17 @@ export default function PortfolioUI({
               <div className="lg:col-span-9 space-y-6 sm:space-y-8 pointer-events-auto">
                 <h1
                   id="about-heading"
-                  className="text-[clamp(2.5rem,7.4vw,6.8rem)] font-bold tracking-[-0.04em] leading-[0.95]"
+                  className="text-[clamp(2.25rem,7.2vw,6.8rem)] font-bold tracking-[-0.04em] leading-[0.95]"
                 >
-                  <RevealLine reducedMotion={prefersReducedMotion}>Software built</RevealLine>
-                  <RevealLine delay={0.08} reducedMotion={prefersReducedMotion}>
+                  <RevealLine immediate reducedMotion={prefersReducedMotion}>
+                    Software built
+                  </RevealLine>
+                  <RevealLine immediate delay={0.08} reducedMotion={prefersReducedMotion}>
                     <span className={`font-serif italic font-normal pr-2 ${accentText}`}>
                       from first principles,
                     </span>
                   </RevealLine>
-                  <RevealLine delay={0.16} reducedMotion={prefersReducedMotion}>
+                  <RevealLine immediate delay={0.16} reducedMotion={prefersReducedMotion}>
                     shipped in TypeScript.
                   </RevealLine>
                 </h1>
@@ -465,7 +482,7 @@ export default function PortfolioUI({
           {/* Velocity Ticker Ribbon */}
           <div
             aria-hidden="true"
-            className={`w-full border-y py-2.5 overflow-hidden pointer-events-auto ${rule} ${
+            className={`w-full max-w-full min-w-0 border-y py-2.5 overflow-hidden pointer-events-auto ${rule} ${
               isLight ? "bg-[#EBE6DC]/80" : "bg-[#141412]/85"
             }`}
           >
@@ -846,7 +863,7 @@ export default function PortfolioUI({
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className="w-full pt-20 pb-24 md:pb-12 px-5 sm:px-8 lg:px-12"
+          className="w-full pt-20 pb-24 lg:pb-12 px-5 sm:px-8 lg:px-12"
         >
           <div className="max-w-7xl mx-auto space-y-16 pointer-events-auto">
             <div className={`border p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end ${rule} ${surface} backdrop-blur-sm`}>
@@ -885,17 +902,17 @@ export default function PortfolioUI({
                     onClick={handleCopyEmail}
                     aria-label={`Copy email address ${PROFILE.email}`}
                     data-cursor="COPY"
-                    className={`inline-flex items-center gap-2 px-4 py-3 border font-mono text-xs transition-colors cursor-pointer ${rule} hover:border-[#FF4D1F]`}
+                    className={`inline-flex items-center gap-2 max-w-full min-w-0 px-4 py-3 border font-mono text-xs transition-colors cursor-pointer ${rule} hover:border-[#FF4D1F]`}
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className={`h-3.5 w-3.5 ${accentText}`} aria-hidden="true" />
-                        <span className={accentText}>Copied {PROFILE.email}</span>
+                        <Check className={`h-3.5 w-3.5 shrink-0 ${accentText}`} aria-hidden="true" />
+                        <span className={`truncate ${accentText}`}>Copied {PROFILE.email}</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{PROFILE.email}</span>
+                        <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{PROFILE.email}</span>
                       </>
                     )}
                   </button>
@@ -913,14 +930,14 @@ export default function PortfolioUI({
               </div>
 
               {/* Direct Artifact & Profile Links */}
-              <div className={`lg:col-span-4 border divide-y ${rule} ${isLight ? "divide-[#111110]/16" : "divide-[#F4F1EA]/16"}`}>
+              <div className={`lg:col-span-4 border divide-y min-w-0 ${rule} ${isLight ? "divide-[#111110]/16" : "divide-[#F4F1EA]/16"}`}>
                 <a
                   href={`mailto:${PROFILE.email}`}
                   data-cursor="EMAIL"
-                  className="p-4 flex items-center justify-between text-xs font-mono hover:text-[#FF4D1F] transition-colors"
+                  className="p-4 flex items-center justify-between gap-2 text-xs font-mono hover:text-[#FF4D1F] transition-colors"
                 >
-                  <span>01 / {PROFILE.email}</span>
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="truncate">01 / {PROFILE.email}</span>
+                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
                 <a
                   href="https://rigforge-ai.vercel.app"
