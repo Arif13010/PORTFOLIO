@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-new-azure-eight.vercel.app/sitemap.xml
+Sitemap: https://portfolio.syedaafaqarif2021.workers.dev/sitemap.xml

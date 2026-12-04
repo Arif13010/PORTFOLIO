@@ -1,6 +1,6 @@
 # Syed Aafaq Arif — Portfolio (`@Arif13010`)
 
-**Live Site:** [portfolio-new-azure-eight.vercel.app](https://portfolio-new-azure-eight.vercel.app)
+**Live Site:** [portfolio.syedaafaqarif2021.workers.dev](https://portfolio.syedaafaqarif2021.workers.dev)
 
 Personal developer portfolio built with React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, and React Three Fiber. Designed around a Swiss-editorial grid with Paper (`#F4F1EA`) and Obsidian (`#0D0D0C`) themes and `#FF4D1F` vermilion accents.
 
