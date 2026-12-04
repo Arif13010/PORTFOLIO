@@ -1,6 +1,6 @@
 # Syed Aafaq Arif — Portfolio (`@Arif13010`)
 
-**Live Site:** [portfolio-beige-eta-84.vercel.app](https://portfolio-beige-eta-84.vercel.app)
+**Live Site:** [portfolio-new-azure-eight.vercel.app](https://portfolio-new-azure-eight.vercel.app)
 
 Personal developer portfolio built with React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, and React Three Fiber. Designed around a Swiss-editorial grid with Paper (`#F4F1EA`) and Obsidian (`#0D0D0C`) themes and `#FF4D1F` vermilion accents.
 
@@ -15,7 +15,6 @@ Personal developer portfolio built with React 19, TypeScript, Vite 6, Tailwind C
 
 - **[RigForge AI](https://github.com/Arif13010/RigForge-AI)** ([Live Demo](https://rigforge-ai.vercel.app)) — PC hardware compatibility checker and side-by-side part comparator with INR and USD pricing.
 - **[PillSync](https://github.com/Arif13010/PillSync)** ([Android APK v1.6](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk)) — Handwritten prescription reader, 7-language Indian translator, and Android reminder companion.
-- **Portfolio (`@Arif13010`)** — This site.
 
 ## Local Development
 

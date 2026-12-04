@@ -168,53 +168,6 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
-  {
-    id: "spatial-portfolio",
-    title: "Spatial Index Portfolio",
-    category: "Web Architecture · UI",
-    filterGroup: "web",
-    plainSummary:
-      "This site, a readable editorial layout paired with an interactive 3D scene.",
-    tagline:
-      "Swiss grid layout pairing kinetic masked typography, dual Paper/Obsidian contrast, and Web Audio.",
-    impactBadge: "React 19 · Motion",
-    description:
-      "Personal engineering index built with masked line-by-line typography reveals, interactive project index rows, and a printable ATS resume view.",
-    challenge:
-      "Standard developer landing pages rely on repetitive gradient cards that bury architecture context behind decorative visual clutter.",
-    // TODO: Add screenshot file public/projects/spatial-portfolio.png (1600x1000)
-    image: "/projects/spatial-portfolio.png",
-    imageAlt: "Editorial Index Portfolio Swiss grid layout in paper and obsidian themes",
-    tech: [
-      "React 19",
-      "TypeScript",
-      "Tailwind v4",
-      "Motion",
-      "Web Audio API",
-    ],
-    year: "2026",
-    nodePosition: [1.15, -1.25, -0.45],
-    color: "#FF4D1F",
-    stats: [
-      { label: "Layout", value: "Swiss Grid" },
-      { label: "Audio", value: "Web Audio" },
-      { label: "Print", value: "ATS PDF" },
-    ],
-    longDescription:
-      "Designed around clean paper-and-ink contrast, exposed hairline grids, and deliberate motion easing. Interactive index rows open structured case studies without cluttering the reading viewport.",
-    highlights: [
-      "Masked line-by-line typography reveals paired with shared-layout section indicators",
-      "Desktop magnetic spring cursor and Paper / Obsidian contrast themes",
-      "Built-in printable ATS resume modal styled cleanly via `@media print` rules",
-    ],
-    links: [
-      {
-        label: "Source",
-        url: "https://github.com/Arif13010/PORTFOLIO",
-        kind: "github",
-      },
-    ],
-  },
 ];
 
 export const SKILL_PILLARS: SkillPillar[] = [
