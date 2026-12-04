@@ -9,7 +9,7 @@ export interface ProjectLink {
   kind: "github" | "live" | "apk";
 }
 
-export type ProjectFilterGroup = "all" | "ai" | "mobile" | "web";
+export type ProjectFilterGroup = "all" | "mobile" | "web";
 
 export interface Project {
   id: string;
@@ -54,7 +54,7 @@ export interface MilestoneItem {
   period: string;
   roleOrTitle: string;
   organization: string;
-  type: "Education" | "Shipped Product" | "AI Engineering";
+  type: "Education" | "Shipped Product";
   summary: string;
   tags: string[];
 }

@@ -40,7 +40,6 @@ const FILTER_TABS: { id: ProjectFilterGroup; label: string }[] = [
   { id: "all", label: "All Work" },
   { id: "web", label: "Web & 3D" },
   { id: "mobile", label: "Android" },
-  { id: "ai", label: "AI & CLI" },
 ];
 
 const TICKER_ITEMS = [

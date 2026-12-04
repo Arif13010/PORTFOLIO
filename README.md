@@ -15,7 +15,6 @@ Personal developer portfolio built with React 19, TypeScript, Vite 6, Tailwind C
 
 - **[RigForge AI](https://github.com/Arif13010/RigForge-AI)** ([Live Demo](https://rigforge-ai.vercel.app)) — PC hardware compatibility checker and side-by-side part comparator with INR and USD pricing.
 - **[PillSync](https://github.com/Arif13010/PillSync)** ([Android APK v1.6](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk)) — Handwritten prescription reader, 7-language Indian translator, and Android reminder companion.
-- **Holmes Agent** — Local terminal AI assistant designed for fast response times on ordinary hardware.
 - **Portfolio (`@Arif13010`)** — This site.
 
 ## Local Development

@@ -5,9 +5,6 @@ import {
   MilestoneItem,
 } from "./types";
 
-// TODO: Add GitHub repo URL if/when Holmes Agent is published publicly
-export const HOLMES_REPO_URL = "";
-
 export const PROFILE = {
   name: "Syed Aafaq Arif",
   handle: "Arif13010",
@@ -172,43 +169,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: "holmes-agent",
-    title: "Holmes Agent",
-    category: "Local CLI · Python Tooling",
-    filterGroup: "ai",
-    plainSummary:
-      "A local, private AI assistant for the terminal that responds fast on ordinary computers.",
-    tagline:
-      "Local-first Python CLI assistant with fast-path query routing, memory layers, and media tooling.",
-    impactBadge: "Local CLI · 136 Tests",
-    description:
-      "Terminal coding and research agent running against local Ollama models with fast-path routing on simple prompts, structured memory layers, and programmatic video scripts.",
-    challenge:
-      "Local Ollama setups incur heavy prefill latency when large tool schemas are sent on simple conversational turns.",
-    // TODO: Add screenshot file public/projects/holmes-agent.png (1600x1000)
-    image: "/projects/holmes-agent.png",
-    imageAlt: "Holmes Agent terminal assistant session showing fast-path streaming output",
-    tech: ["Python", "Ollama", "Mem0", "Remotion", "Rich CLI", "Pytest"],
-    year: "2026",
-    nodePosition: [-1.25, -1.15, 0.45],
-    color: "#676259",
-    stats: [
-      { label: "Routing", value: "Fast-Path" },
-      { label: "Suite", value: "136 Tests" },
-      { label: "Runtime", value: "Local CLI" },
-    ],
-    longDescription:
-      "Holmes Agent is a modular local Python environment exploring low-latency Ollama tool routing, persistent user preference blocks, YouTube transcript extraction/verification workflows, and automated Remotion scene generation.",
-    highlights: [
-      "Stripped fast-path system prompt for sub-second conversational responses on CPU/local GPUs",
-      "Modular command routing for web search, YouTube transcript verification, and motion scenes",
-      "Maintained 136 automated unit tests covering prompt parsing and tool dispatch",
-    ],
-    ...(HOLMES_REPO_URL
-      ? { links: [{ label: "Source", url: HOLMES_REPO_URL, kind: "github" as const }] }
-      : {}),
-  },
-  {
     id: "spatial-portfolio",
     title: "Spatial Index Portfolio",
     category: "Web Architecture · UI",
@@ -288,7 +248,7 @@ export const SKILL_PILLARS: SkillPillar[] = [
     description:
       "Pairing Google Gemini structured outputs (`@google/genai`) with deterministic fallbacks (`tesseract.js`, rule validators) verified by automated unit tests.",
     accent: "vermilion",
-    tags: ["Gemini API", "Tesseract.js", "node:test / tsx", "Ollama (CLI)", "Python (CLI)"],
+    tags: ["Gemini API", "Tesseract.js", "node:test / tsx"],
   },
 ];
 
@@ -332,16 +292,5 @@ export const MILESTONES: MilestoneItem[] = [
     summary:
       "Shipped handwritten prescription OCR (Gemini + offline Tesseract.js), 7 Indian language translations with numeric checks, IndexedDB storage, and Capacitor Android APK builds.",
     tags: ["Capacitor 8", "Tesseract.js", "7 Languages", "v1.6 APK"],
-  },
-  {
-    id: "holmes-milestone",
-    // TODO: Add exact month-level milestone date
-    period: "2026",
-    roleOrTitle: "Holmes Agent — Local CLI Tooling",
-    organization: "Local Python Research Environment",
-    type: "AI Engineering",
-    summary:
-      "Built local Ollama fast-path prompt routing, structured memory integration, transcript verification scripts, and Remotion video tooling.",
-    tags: ["Python", "Ollama", "Remotion", "136 Tests"],
   },
 ];
