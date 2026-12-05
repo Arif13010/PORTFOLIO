@@ -20,7 +20,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 pointer-events-auto bg-[#111110]/65 backdrop-blur-xs overflow-y-auto">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 pointer-events-auto bg-[#1A1A1A]/60 overflow-y-auto">
           <div className="fixed inset-0 no-print" onClick={onClose} />
 
           <motion.div
@@ -29,16 +29,16 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             aria-modal="true"
             aria-labelledby="resume-modal-title"
             tabIndex={-1}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.19, 1, 0.22, 1] }}
-            className="print-only-sheet relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#FFFFFF] text-[#111110] border border-[#111110] shadow-2xl"
+            transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="print-only-sheet relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#FFFFFF] text-[#1A1A1A] border border-[#1A1A1A]/25"
           >
             {/* Top Toolbar (Hidden when printing) */}
-            <div className="no-print sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#F4F1EA] border-b border-[#111110]/16">
+            <div className="no-print sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#F5EFEB] border-b border-[#1A1A1A]/16">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] min-w-0">
-                <span className="h-2 w-2 bg-[#FF4D1F] shrink-0" aria-hidden="true" />
+                <span className="h-2 w-2 bg-[#B59A73] shrink-0" aria-hidden="true" />
                 <span className="truncate">
                   Resume Sheet<span className="hidden sm:inline"> · Print / Save as PDF</span>
                 </span>
@@ -48,7 +48,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#111110] hover:bg-[#FF4D1F] hover:text-[#111110] text-[#F4F1EA] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1A1A1A] hover:bg-[#B59A73] hover:text-[#1A1A1A] text-[#F5EFEB] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
                 >
                   <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Download / Print</span>

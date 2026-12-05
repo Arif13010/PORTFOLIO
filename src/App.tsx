@@ -1,17 +1,9 @@
-import { lazy, Suspense, useState, useEffect, useRef } from "react";
-import { useReducedMotion } from "motion/react";
+import { useState, useEffect, useRef } from "react";
 import { Project } from "./types";
 import { SECTIONS } from "./data";
-import { audioEngine } from "./lib/audioEngine";
 import PortfolioUI from "./components/PortfolioUI";
-import CustomCursor from "./components/CustomCursor";
-import CanvasErrorBoundary from "./components/CanvasErrorBoundary";
-import StaticSpatialFallback from "./components/StaticSpatialFallback";
-
-const SpatialScene = lazy(() => import("./components/SpatialScene"));
 
 export default function App() {
-  const prefersReducedMotion = Boolean(useReducedMotion());
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     try {
       if (typeof window !== "undefined") {
@@ -28,7 +20,6 @@ export default function App() {
   const [activeSectionIndex, setActiveSectionIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [canvasMounted, setCanvasMounted] = useState(false);
   const activeIndexRef = useRef(0);
 
   const isLight = theme === "light";
@@ -40,19 +31,9 @@ export default function App() {
       // Ignore storage write errors
     }
     document.documentElement.style.colorScheme = theme;
-    document.body.style.backgroundColor = isLight ? "#F4F1EA" : "#0D0D0C";
-    document.body.style.color = isLight ? "#111110" : "#F4F1EA";
+    document.body.style.backgroundColor = isLight ? "#F5EFEB" : "#09090B";
+    document.body.style.color = isLight ? "#1A1A1A" : "#F5EFEB";
   }, [theme, isLight]);
-
-  // Defer lazy 3D scene mounting until after first paint so text paints immediately
-  useEffect(() => {
-    const id = window.setTimeout(() => setCanvasMounted(true), 60);
-    return () => window.clearTimeout(id);
-  }, []);
-
-  useEffect(() => {
-    audioEngine.triggerPulse();
-  }, [activeSectionIndex]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -65,7 +46,6 @@ export default function App() {
           : 0;
 
       setScrollProgress(progress);
-      audioEngine.updateScrollIntensity();
     };
 
     handleScroll();
@@ -112,42 +92,19 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      audioEngine.decayIntensity();
-    }, 50);
-    return () => clearInterval(timer);
-  }, []);
-
   const toggleTheme = () => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
-  const staticFallback = <StaticSpatialFallback isLight={isLight} />;
-
   return (
     <div
-      className={`relative isolate min-h-screen w-full max-w-full overflow-x-clip transition-colors duration-300 ${
-        isLight ? "bg-[#F4F1EA] text-[#111110]" : "bg-[#0D0D0C] text-[#F4F1EA]"
+      className={`relative isolate min-h-screen w-full max-w-full overflow-x-clip transition-colors duration-200 ${
+        isLight ? "bg-[#F5EFEB] text-[#1A1A1A]" : "bg-[#09090B] text-[#F5EFEB]"
       }`}
     >
-      <CustomCursor />
+      {/* Subtle Editorial Paper/Obsidian Grain Overlay (opacity: 0.035) */}
+      <div className="no-print fixed inset-0 pointer-events-none z-0 pf-grain" aria-hidden="true" />
 
-      {canvasMounted ? (
-        <CanvasErrorBoundary fallback={staticFallback}>
-          <Suspense fallback={staticFallback}>
-            <SpatialScene
-              theme={theme}
-              activeSectionIndex={activeSectionIndex}
-              reducedMotion={prefersReducedMotion}
-            />
-          </Suspense>
-        </CanvasErrorBoundary>
-      ) : (
-        staticFallback
-      )}
-
-      {/* Main editorial Swiss layout */}
       <PortfolioUI
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -155,7 +112,7 @@ export default function App() {
         scrollProgress={scrollProgress}
         selectedProject={selectedProject}
         onCloseProject={() => setSelectedProject(null)}
-        onSelectProject={setSelectedProject}
+        onSelectProject={(project) => setSelectedProject(project)}
         isResumeOpen={isResumeOpen}
         onOpenResume={() => setIsResumeOpen(true)}
         onCloseResume={() => setIsResumeOpen(false)}

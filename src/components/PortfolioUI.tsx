@@ -8,7 +8,6 @@ import {
   FileText,
   Github,
   Mail,
-  VolumeX,
 } from "lucide-react";
 import { Project, ProjectFilterGroup, ProjectLink } from "../types";
 import {
@@ -18,7 +17,6 @@ import {
   SECTIONS,
   SKILL_PILLARS,
 } from "../data";
-import { audioEngine } from "../lib/audioEngine";
 import ProjectModal from "./ProjectModal";
 import ResumeModal from "./ResumeModal";
 import ProjectMediaFrame from "./ProjectMediaFrame";
@@ -38,21 +36,21 @@ interface PortfolioUIProps {
 
 const FILTER_TABS: { id: ProjectFilterGroup; label: string }[] = [
   { id: "all", label: "All Work" },
-  { id: "web", label: "Web & 3D" },
+  { id: "web", label: "Web Apps" },
   { id: "mobile", label: "Android" },
 ];
 
 const TICKER_ITEMS = [
   "SYED AAFAQ ARIF",
-  "B.E. CSE @ MCET HYDERABAD",
+  "B.E. CSE · MCET HYDERABAD",
   "RIGFORGE AI · 105 PARTS",
   "PILLSYNC v1.6 · ANDROID APK",
   "7 INDIAN LANGUAGES",
   "TYPESCRIPT · REACT 19 · EXPRESS",
-  "CAPACITOR 8 · THREE.JS · D3.JS",
+  "CAPACITOR 8 · D3.JS",
 ];
 
-const REVEAL_EASE = [0.19, 1, 0.22, 1] as const;
+const REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
 
 function RevealLine({
   children,
@@ -77,7 +75,7 @@ function RevealLine({
         <motion.div
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
-          transition={{ duration: 0.65, delay, ease: REVEAL_EASE }}
+          transition={{ duration: 0.55, delay, ease: REVEAL_EASE }}
           className={className}
         >
           {children}
@@ -88,10 +86,10 @@ function RevealLine({
 
   return (
     <motion.div
-      initial={{ y: 18, opacity: 0 }}
+      initial={{ y: 14, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.6, delay, ease: REVEAL_EASE }}
+      transition={{ duration: 0.5, delay, ease: REVEAL_EASE }}
       className={className}
     >
       {children}
@@ -118,7 +116,6 @@ export default function PortfolioUI({
   onCloseResume,
 }: PortfolioUIProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const [isMuted, setIsMuted] = useState(audioEngine.getMuteState());
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [projectFilter, setProjectFilter] = useState<ProjectFilterGroup>("all");
   const [hoveredProjectId, setHoveredProjectId] = useState<string>(
@@ -127,25 +124,21 @@ export default function PortfolioUI({
 
   const isLight = theme === "light";
 
-  // WCAG AA tested tokens (4.5:1+ on primary & secondary surfaces)
-  const rule = isLight ? "border-[#111110]/18" : "border-[#F4F1EA]/18";
-  const muted = isLight ? "text-[#524D45]" : "text-[#B5AEA3]";
-  const accentText = isLight ? "text-[#C2310B]" : "text-[#FF744D]";
-  const surface = isLight ? "bg-[#EBE6DC]/90" : "bg-[#161614]/90";
+  // Warm Architectural Editorial tokens (#F5EFEB / #1A1A1A / #B59A73) + Obsidian Dark (#09090B)
+  const rule = isLight ? "border-[#1A1A1A]/14" : "border-[#F5EFEB]/14";
+  const bodyInk = isLight ? "text-[#1A1A1A]/72" : "text-[#F5EFEB]/74";
+  const muted = isLight ? "text-[#1A1A1A]/56" : "text-[#F5EFEB]/56";
+  const accentText = isLight ? "text-[#7A613E]" : "text-[#B59A73]";
+  const surface = isLight ? "bg-[#ECE5DD]" : "bg-[#121214]";
   const headerBg = isLight
-    ? "bg-[#F4F1EA]/95 border-[#111110]/16"
-    : "bg-[#0D0D0C]/95 border-[#F4F1EA]/16";
+    ? "bg-[#F5EFEB] border-[#1A1A1A]/14"
+    : "bg-[#09090B] border-[#F5EFEB]/14";
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
-  };
-
-  const toggleMute = () => {
-    const nextMuteState = audioEngine.toggleMute();
-    setIsMuted(nextMuteState);
   };
 
   const handleCopyEmail = async () => {
@@ -170,41 +163,40 @@ export default function PortfolioUI({
 
   return (
     <div
-      className={`relative z-10 w-full max-w-full overflow-x-clip font-sans pointer-events-none ${
-        isLight ? "text-[#111110]" : "text-[#F4F1EA]"
+      className={`relative z-10 w-full max-w-full overflow-x-clip font-sans ${
+        isLight ? "text-[#1A1A1A]" : "text-[#F5EFEB]"
       }`}
     >
       {/* First focusable element: Skip to main content */}
       <a
         href="#main-content"
-        className="no-print pointer-events-auto sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#FF4D1F] focus:text-[#111110] focus:font-mono focus:text-xs focus:font-semibold focus:uppercase"
+        className="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#B59A73] focus:text-[#1A1A1A] focus:font-mono focus:text-xs focus:font-semibold focus:uppercase"
       >
         Skip to content
       </a>
 
-      {/* Decorative Top Scroll Progress Rule */}
+      {/* Top Scroll Progress Rule */}
       <div className="no-print fixed top-0 left-0 w-full h-[2px] z-[60]" aria-hidden="true">
         <div
-          className="h-full bg-[#FF4D1F] transition-[width] duration-100"
+          className="h-full bg-[#B59A73] transition-[width] duration-100"
           style={{ width: `${Math.round(scrollProgress * 100)}%` }}
         />
       </div>
 
       {/* Global Header */}
       <header
-        className={`no-print fixed top-0 left-0 w-full z-50 pointer-events-auto border-b backdrop-blur-md transition-colors duration-300 ${headerBg}`}
+        className={`no-print fixed top-0 left-0 w-full z-50 border-b transition-colors duration-200 ${headerBg}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={() => scrollToSection("about")}
             aria-label="Scroll to top of page"
-            data-cursor="TOP"
-            className="flex items-center gap-2 cursor-pointer text-left group min-w-0"
+            className="flex items-center gap-2.5 cursor-pointer text-left group min-w-0"
           >
             <span
               aria-hidden="true"
-              className="inline-block w-2.5 h-2.5 bg-[#FF4D1F] shrink-0 transition-transform duration-300 group-hover:rotate-45"
+              className="inline-block w-2 h-2 bg-[#B59A73] shrink-0"
             />
             <span className="font-mono text-xs uppercase tracking-[0.06em] font-semibold whitespace-nowrap truncate">
               {PROFILE.name}
@@ -233,11 +225,11 @@ export default function PortfolioUI({
                   {active && (
                     <motion.div
                       layoutId={prefersReducedMotion ? undefined : "navIndexRule"}
-                      className="absolute bottom-0 left-0 w-full h-[2px] bg-[#FF4D1F]"
+                      className="absolute bottom-0 left-0 w-full h-[2px] bg-[#B59A73]"
                       transition={
                         prefersReducedMotion
                           ? { duration: 0 }
-                          : { type: "spring", stiffness: 420, damping: 34 }
+                          : { duration: 0.25, ease: REVEAL_EASE }
                       }
                     />
                   )}
@@ -252,11 +244,10 @@ export default function PortfolioUI({
               type="button"
               onClick={onOpenResume}
               aria-label="Open printable resume"
-              data-cursor="PDF"
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 border font-mono text-xs font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer ${
                 isLight
-                  ? "border-[#111110] bg-[#111110] text-[#F4F1EA] hover:bg-[#FF4D1F] hover:text-[#111110] hover:border-[#FF4D1F]"
-                  : "border-[#F4F1EA] bg-[#F4F1EA] text-[#111110] hover:bg-[#FF4D1F] hover:border-[#FF4D1F]"
+                  ? "border-[#1A1A1A] bg-[#1A1A1A] text-[#F5EFEB] hover:bg-[#B59A73] hover:text-[#1A1A1A] hover:border-[#B59A73]"
+                  : "border-[#B59A73] bg-[#B59A73] text-[#1A1A1A] hover:bg-[#c7ad87]"
               }`}
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -266,38 +257,11 @@ export default function PortfolioUI({
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={isLight ? "Switch to Obsidian dark theme" : "Switch to Paper light theme"}
+              aria-label={isLight ? "Switch to dark theme" : "Switch to paper light theme"}
               aria-pressed={!isLight}
-              data-cursor="MODE"
-              className={`px-2.5 py-1.5 border font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer ${rule} hover:border-[#FF4D1F]`}
+              className={`px-2.5 py-1.5 border font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer ${rule} hover:border-[#B59A73]`}
             >
               {isLight ? "DARK" : "LIGHT"}
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={isMuted ? "Turn ambient sound on" : "Turn ambient sound off"}
-              aria-pressed={!isMuted}
-              data-cursor="SFX"
-              className={`hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 border font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer ${rule} hover:border-[#FF4D1F]`}
-            >
-              {isMuted ? (
-                <>
-                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Sound: Off</span>
-                </>
-              ) : (
-                <>
-                  <span className="flex items-end gap-[1.5px] h-3.5 w-2.5" aria-hidden="true">
-                    <span className="w-[1.5px] bg-[#FF4D1F] sound-bar-1" />
-                    <span className="w-[1.5px] bg-[#FF4D1F] sound-bar-2" />
-                    <span className="w-[1.5px] bg-[#FF4D1F] sound-bar-3" />
-                    <span className="w-[1.5px] bg-[#FF4D1F] sound-bar-4" />
-                  </span>
-                  <span className={accentText}>Sound: On</span>
-                </>
-              )}
             </button>
           </div>
         </div>
@@ -306,7 +270,7 @@ export default function PortfolioUI({
       {/* Mobile & Tablet Bottom Nav */}
       <nav
         aria-label="Mobile section navigation"
-        className={`no-print fixed bottom-0 left-0 w-full z-50 lg:hidden flex items-center justify-around border-t backdrop-blur-md py-2 px-1 pointer-events-auto ${headerBg}`}
+        className={`no-print fixed bottom-0 left-0 w-full z-50 lg:hidden flex items-center justify-around border-t py-2 px-1 ${headerBg}`}
       >
         {SECTIONS.map((sec, idx) => (
           <button
@@ -327,13 +291,12 @@ export default function PortfolioUI({
         <section
           id="about"
           aria-labelledby="about-heading"
-          className="w-full min-h-screen flex flex-col justify-between pt-20 pb-8"
+          className="w-full min-h-[88vh] flex flex-col justify-between pt-20 pb-8"
         >
           <div className="max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-12 sm:my-auto py-4 sm:py-8">
-            {/* Coordinate & Status Eyebrow (Visible above the fold on mobile & desktop) */}
-            <div className={`flex flex-wrap items-center justify-between gap-3 pb-5 border-b pointer-events-auto mb-6 sm:mb-10 ${rule}`}>
+            <div className={`flex flex-wrap items-center justify-between gap-3 pb-5 border-b mb-8 sm:mb-10 ${rule}`}>
               <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] font-semibold">
-                <span className="h-2.5 w-2.5 bg-[#FF4D1F] shrink-0" aria-hidden="true" />
+                <span className="h-2 w-2 bg-[#B59A73] shrink-0" aria-hidden="true" />
                 <span>{PROFILE.statusText}</span>
               </div>
               <div className={`font-mono text-xs uppercase tracking-[0.06em] ${muted}`}>
@@ -341,47 +304,37 @@ export default function PortfolioUI({
               </div>
             </div>
 
-            {/* Single Page-Level H1 Display Headline */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-              <div className="lg:col-span-9 space-y-6 sm:space-y-8 pointer-events-auto">
+              <div className="lg:col-span-9 space-y-6 sm:space-y-8">
                 <h1
                   id="about-heading"
-                  className="text-[clamp(2.25rem,7.2vw,6.8rem)] font-bold tracking-[-0.04em] leading-[0.95]"
+                  className="text-[clamp(2.25rem,6.8vw,6.2rem)] font-bold tracking-[-0.035em] leading-[0.98]"
                 >
                   <RevealLine immediate reducedMotion={prefersReducedMotion}>
                     Software built
                   </RevealLine>
-                  <RevealLine immediate delay={0.08} reducedMotion={prefersReducedMotion}>
+                  <RevealLine immediate delay={0.07} reducedMotion={prefersReducedMotion}>
                     <span className={`font-serif italic font-normal pr-2 ${accentText}`}>
                       from first principles,
                     </span>
                   </RevealLine>
-                  <RevealLine immediate delay={0.16} reducedMotion={prefersReducedMotion}>
+                  <RevealLine immediate delay={0.14} reducedMotion={prefersReducedMotion}>
                     shipped in TypeScript.
                   </RevealLine>
                 </h1>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start pt-1">
-                  <motion.p
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.6,
-                      delay: prefersReducedMotion ? 0 : 0.24,
-                      ease: REVEAL_EASE,
-                    }}
-                    className={`sm:col-span-7 text-sm sm:text-base leading-relaxed ${muted}`}
-                  >
+                  <p className={`sm:col-span-7 text-sm sm:text-base leading-relaxed ${bodyInk}`}>
                     I&apos;m{" "}
-                    <strong className={isLight ? "text-[#111110]" : "text-[#F4F1EA]"}>
+                    <strong className={isLight ? "text-[#1A1A1A]" : "text-[#F5EFEB]"}>
                       {PROFILE.name}
                     </strong>{" "}
-                    — {PROFILE.role}. Check out{" "}
+                    — {PROFILE.role}. Live releases:{" "}
                     <a
                       href="https://rigforge-ai.vercel.app"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline decoration-[#FF4D1F] underline-offset-4 hover:text-[#FF4D1F] transition-colors"
+                      className="underline decoration-[#B59A73] underline-offset-4 hover:opacity-75 transition-opacity"
                     >
                       RigForge AI
                     </a>{" "}
@@ -390,28 +343,17 @@ export default function PortfolioUI({
                       href={PROFILE.pillsyncApkUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline decoration-[#FF4D1F] underline-offset-4 hover:text-[#FF4D1F] transition-colors"
+                      className="whitespace-nowrap underline decoration-[#B59A73] underline-offset-4 hover:opacity-75 transition-opacity"
                     >
                       PillSync v1.6
-                    </a>
-                    .
-                  </motion.p>
+                    </a>.
+                  </p>
 
-                  <motion.div
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.6,
-                      delay: prefersReducedMotion ? 0 : 0.3,
-                      ease: REVEAL_EASE,
-                    }}
-                    className="sm:col-span-5 flex flex-wrap gap-2.5 sm:justify-end"
-                  >
+                  <div className="sm:col-span-5 flex flex-wrap gap-2.5 sm:justify-end">
                     <button
                       type="button"
                       onClick={() => scrollToSection("projects")}
-                      data-cursor="INDEX ↓"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF4D1F] hover:bg-[#ff653d] text-[#111110] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#B59A73] hover:bg-[#c5ab85] text-[#1A1A1A] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
                     >
                       <span>View Selected Work</span>
                     </button>
@@ -419,36 +361,26 @@ export default function PortfolioUI({
                       href={PROFILE.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      data-cursor="GITHUB"
                       className={`inline-flex items-center gap-2 px-4 py-2.5 border font-mono text-xs uppercase tracking-[0.08em] transition-colors ${rule} ${
                         isLight
-                          ? "hover:bg-[#111110] hover:text-[#F4F1EA]"
-                          : "hover:bg-[#F4F1EA] hover:text-[#111110]"
+                          ? "hover:bg-[#1A1A1A] hover:text-[#F5EFEB]"
+                          : "hover:bg-[#F5EFEB] hover:text-[#1A1A1A]"
                       }`}
                     >
                       <Github className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>@{PROFILE.handle}</span>
                     </a>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
 
               {/* Architectural Ledger Spec Column */}
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.6,
-                  delay: prefersReducedMotion ? 0 : 0.28,
-                  ease: REVEAL_EASE,
-                }}
-                className={`lg:col-span-3 border pointer-events-auto ${rule} ${surface} backdrop-blur-sm`}
-              >
+              <div className={`lg:col-span-3 border ${rule} ${surface}`}>
                 <div className={`px-4 py-2.5 border-b font-mono text-xs uppercase tracking-[0.08em] flex justify-between ${rule}`}>
                   <span>DOSSIER</span>
                   <span className={`font-semibold ${accentText}`}>2026</span>
                 </div>
-                <div className={`divide-y text-xs ${isLight ? "divide-[#111110]/14" : "divide-[#F4F1EA]/14"}`}>
+                <div className={`divide-y text-xs ${isLight ? "divide-[#1A1A1A]/12" : "divide-[#F5EFEB]/12"}`}>
                   <div className="px-4 py-2.5 flex justify-between gap-2">
                     <span className={`font-mono text-xs uppercase ${muted}`}>Degree</span>
                     <span className="font-medium text-right">B.E. CSE</span>
@@ -474,16 +406,14 @@ export default function PortfolioUI({
                     </a>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
 
           {/* Velocity Ticker Ribbon */}
           <div
             aria-hidden="true"
-            className={`w-full max-w-full min-w-0 border-y py-2.5 overflow-hidden pointer-events-auto ${rule} ${
-              isLight ? "bg-[#EBE6DC]/80" : "bg-[#141412]/85"
-            }`}
+            className={`w-full max-w-full min-w-0 border-y py-2.5 overflow-hidden ${rule} ${surface}`}
           >
             <div className="marquee-track font-mono text-xs uppercase tracking-[0.12em]">
               {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
@@ -500,9 +430,9 @@ export default function PortfolioUI({
         <section
           id="projects"
           aria-labelledby="projects-heading"
-          className="w-full py-20 sm:py-28 px-5 sm:px-8 lg:px-12"
+          className="w-full py-20 sm:py-24 px-5 sm:px-8 lg:px-12"
         >
-          <div className="max-w-7xl mx-auto space-y-10 pointer-events-auto">
+          <div className="max-w-7xl mx-auto space-y-10">
             <div className={`flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b ${rule}`}>
               <div className="space-y-2">
                 <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
@@ -511,7 +441,7 @@ export default function PortfolioUI({
                 <RevealLine reducedMotion={prefersReducedMotion}>
                   <h2
                     id="projects-heading"
-                    className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.95]"
+                    className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98]"
                   >
                     Shipped{" "}
                     <span className="font-serif italic font-normal">Systems</span>
@@ -519,7 +449,6 @@ export default function PortfolioUI({
                 </RevealLine>
               </div>
 
-              {/* Filter Tabs */}
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by category">
                 {FILTER_TABS.map((tab) => {
                   const active = projectFilter === tab.id;
@@ -531,7 +460,7 @@ export default function PortfolioUI({
                       aria-pressed={active}
                       className={`px-3 py-1.5 border font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                         active
-                          ? "border-[#FF4D1F] bg-[#FF4D1F] text-[#111110]"
+                          ? "border-[#B59A73] bg-[#B59A73] text-[#1A1A1A]"
                           : `${rule} ${muted} hover:text-current`
                       }`}
                     >
@@ -543,40 +472,28 @@ export default function PortfolioUI({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Interactive Project Index Rows (real <button> elements inside <ul>) */}
               <ul
                 className={`lg:col-span-8 divide-y border-y ${
                   isLight
-                    ? "divide-[#111110]/16 border-[#111110]/16"
-                    : "divide-[#F4F1EA]/16 border-[#F4F1EA]/16"
+                    ? "divide-[#1A1A1A]/14 border-[#1A1A1A]/14"
+                    : "divide-[#F5EFEB]/14 border-[#F5EFEB]/14"
                 }`}
               >
                 {filteredProjects.map((project, idx) => {
                   const isActiveRow = activePreview.id === project.id;
                   return (
                     <li key={project.id}>
-                      <motion.button
+                      <button
                         type="button"
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{
-                          duration: prefersReducedMotion ? 0 : 0.4,
-                          delay: prefersReducedMotion ? 0 : idx * 0.05,
-                          ease: REVEAL_EASE,
-                        }}
                         onMouseEnter={() => setHoveredProjectId(project.id)}
                         onFocus={() => setHoveredProjectId(project.id)}
                         onClick={() => onSelectProject(project)}
-                        data-cursor="CASE STUDY"
-                        className={`w-full text-left group py-6 sm:py-7 px-3 sm:px-4 cursor-pointer transition-colors duration-200 ${
+                        className={`w-full text-left group py-6 sm:py-7 px-3 sm:px-4 cursor-pointer transition-colors duration-150 ${
                           isActiveRow
-                            ? isLight
-                              ? "bg-[#EBE6DC]/80"
-                              : "bg-[#1A1A17]/90"
+                            ? surface
                             : isLight
-                            ? "hover:bg-[#EBE6DC]/60"
-                            : "hover:bg-[#161614]/80"
+                            ? "hover:bg-[#ECE5DD]/65"
+                            : "hover:bg-[#121214]/70"
                         }`}
                       >
                         <div className="grid grid-cols-12 gap-3 items-baseline">
@@ -585,16 +502,10 @@ export default function PortfolioUI({
                           </span>
 
                           <div className="col-span-10 sm:col-span-6">
-                            <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-1.5">
+                            <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] transition-transform duration-200 group-hover:translate-x-1">
                               {project.title}
-                              <span
-                                aria-hidden="true"
-                                className={`font-serif italic font-normal opacity-0 group-hover:opacity-100 transition-opacity ml-2 ${accentText}`}
-                              >
-                                ↗
-                              </span>
                             </h3>
-                            <p className="text-xs sm:text-sm mt-1.5 font-medium leading-relaxed">
+                            <p className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${bodyInk}`}>
                               {project.plainSummary}
                             </p>
                             <p className={`text-xs mt-1 leading-relaxed ${muted}`}>
@@ -612,34 +523,34 @@ export default function PortfolioUI({
                           </div>
 
                           <div className="col-span-6 sm:col-span-2 flex justify-end items-center gap-2 pt-2 sm:pt-0">
-                            <span className="font-mono text-xs uppercase tracking-[0.06em] border px-2.5 py-1 border-current/25 group-hover:border-[#FF4D1F] transition-colors">
+                            <span className={`font-mono text-xs uppercase tracking-[0.06em] border px-2.5 py-1 ${rule} group-hover:border-[#B59A73] transition-colors`}>
                               Inspect
                             </span>
                           </div>
                         </div>
-                      </motion.button>
+                      </button>
                     </li>
                   );
                 })}
               </ul>
 
-              {/* Sticky Architectural Preview Frame */}
-              <div className="lg:col-span-4 lg:sticky lg:top-24">
+              {/* Sticky Architectural Preview Sheet */}
+              <div className="lg:col-span-4 lg:sticky lg:top-20">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePreview.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                     transition={{
-                      duration: prefersReducedMotion ? 0 : 0.22,
+                      duration: prefersReducedMotion ? 0 : 0.2,
                       ease: REVEAL_EASE,
                     }}
-                    className={`border p-6 space-y-5 ${rule} ${surface} backdrop-blur-sm`}
+                    className={`border p-6 space-y-5 ${rule} ${surface}`}
                   >
                     <div className={`flex items-center justify-between border-b pb-3 font-mono text-xs uppercase tracking-[0.08em] ${rule}`}>
                       <span className={`font-semibold ${accentText}`}>Preview Sheet</span>
-                      <span>{activePreview.year}</span>
+                      <span className={muted}>{activePreview.year}</span>
                     </div>
 
                     <ProjectMediaFrame project={activePreview} isLight={isLight} />
@@ -648,11 +559,8 @@ export default function PortfolioUI({
                       <h4 className="text-2xl font-bold tracking-tight">
                         {activePreview.title}
                       </h4>
-                      <p className="text-xs sm:text-sm font-medium leading-relaxed">
+                      <p className={`text-xs sm:text-sm leading-relaxed ${bodyInk}`}>
                         {activePreview.plainSummary}
-                      </p>
-                      <p className={`text-xs leading-relaxed ${muted}`}>
-                        {activePreview.tagline}
                       </p>
                     </div>
 
@@ -662,7 +570,7 @@ export default function PortfolioUI({
                           key={st.label}
                           className={`p-2.5 ${idx < 2 ? `border-r ${rule}` : ""}`}
                         >
-                          <span className={`font-mono text-xs uppercase block ${muted}`}>
+                          <span className={`font-mono text-[11px] uppercase block ${muted}`}>
                             {st.label}
                           </span>
                           <span className="font-mono text-xs font-semibold mt-0.5 block">
@@ -687,8 +595,7 @@ export default function PortfolioUI({
                       <button
                         type="button"
                         onClick={() => onSelectProject(activePreview)}
-                        data-cursor="READ MORE"
-                        className="px-3.5 py-2 bg-[#FF4D1F] hover:bg-[#ff653d] text-[#111110] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
+                        className="px-3.5 py-2 bg-[#B59A73] hover:bg-[#c5ab85] text-[#1A1A1A] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
                       >
                         Read Architecture
                       </button>
@@ -698,8 +605,7 @@ export default function PortfolioUI({
                           href={lk.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          data-cursor="EXTERNAL"
-                          className={`inline-flex items-center gap-1.5 px-3 py-2 border font-mono text-xs uppercase tracking-[0.06em] transition-colors ${rule} hover:border-[#FF4D1F]`}
+                          className={`inline-flex items-center gap-1.5 px-3 py-2 border font-mono text-xs uppercase tracking-[0.06em] transition-colors ${rule} hover:border-[#B59A73]`}
                         >
                           <ProjectLinkIcon kind={lk.kind} />
                           <span>{lk.label}</span>
@@ -713,67 +619,64 @@ export default function PortfolioUI({
           </div>
         </section>
 
-        {/* SECTION 03: EXPOSED SWISS GRID CAPABILITIES */}
+        {/* SECTION 03: ASYMMETRIC CAPABILITIES LEDGER (4 / 8 SPLIT) */}
         <section
           id="tech"
           aria-labelledby="tech-heading"
-          className="w-full py-20 sm:py-28 px-5 sm:px-8 lg:px-12"
+          className="w-full py-20 sm:py-24 px-5 sm:px-8 lg:px-12"
         >
-          <div className="max-w-7xl mx-auto space-y-10 pointer-events-auto">
-            <div className={`flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b ${rule}`}>
-              <div className="space-y-2">
-                <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
-                  03 / Capabilities
-                </span>
-                <RevealLine reducedMotion={prefersReducedMotion}>
-                  <h2
-                    id="tech-heading"
-                    className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.95]"
-                  >
-                    Verified{" "}
-                    <span className="font-serif italic font-normal">Tooling</span>
-                  </h2>
-                </RevealLine>
-              </div>
-              <p className={`text-xs sm:text-sm max-w-md ${muted}`}>
-                Every framework and runtime listed below comes directly from shipped codebases on GitHub.
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+              <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
+                03 / Capabilities
+              </span>
+              <RevealLine reducedMotion={prefersReducedMotion}>
+                <h2
+                  id="tech-heading"
+                  className="text-4xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.0]"
+                >
+                  Verified{" "}
+                  <span className="font-serif italic font-normal">Tooling</span>
+                </h2>
+              </RevealLine>
+              <p className={`text-sm leading-relaxed ${bodyInk}`}>
+                Every runtime, validation rule, and packaging target listed here comes directly from shipped codebases on GitHub.
               </p>
             </div>
 
-            <div className={`grid grid-cols-1 md:grid-cols-2 border-t border-l ${rule}`}>
-              {SKILL_PILLARS.map((pillar, idx) => (
-                <motion.div
+            <div
+              className={`lg:col-span-8 divide-y border-y ${
+                isLight
+                  ? "divide-[#1A1A1A]/14 border-[#1A1A1A]/14"
+                  : "divide-[#F5EFEB]/14 border-[#F5EFEB]/14"
+              }`}
+            >
+              {SKILL_PILLARS.map((pillar) => (
+                <div
                   key={pillar.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0 : 0.4,
-                    delay: prefersReducedMotion ? 0 : idx * 0.06,
-                    ease: REVEAL_EASE,
-                  }}
-                  className={`p-6 sm:p-8 border-r border-b space-y-5 transition-colors ${rule} ${surface} backdrop-blur-sm`}
+                  className="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg sm:text-xl font-bold tracking-tight">
+                  <div className="sm:col-span-5">
+                    <h3 className="text-base sm:text-lg font-bold tracking-tight">
                       {pillar.title}
                     </h3>
-                    <span className="w-2.5 h-2.5 bg-[#FF4D1F] shrink-0" aria-hidden="true" />
                   </div>
-                  <p className={`text-xs sm:text-sm leading-relaxed ${muted}`}>
-                    {pillar.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {pillar.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={`px-2.5 py-1 border font-mono text-xs ${rule}`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="sm:col-span-7 space-y-3">
+                    <p className={`text-xs sm:text-sm leading-relaxed ${bodyInk}`}>
+                      {pillar.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {pillar.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={`px-2.5 py-0.5 border font-mono text-xs ${rule} ${muted}`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -783,9 +686,9 @@ export default function PortfolioUI({
         <section
           id="milestones"
           aria-labelledby="milestones-heading"
-          className="w-full py-20 sm:py-28 px-5 sm:px-8 lg:px-12"
+          className="w-full py-20 sm:py-24 px-5 sm:px-8 lg:px-12"
         >
-          <div className="max-w-7xl mx-auto space-y-10 pointer-events-auto">
+          <div className="max-w-7xl mx-auto space-y-10">
             <div className={`pb-6 border-b ${rule} space-y-2`}>
               <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
                 04 / Education &amp; Milestones
@@ -793,7 +696,7 @@ export default function PortfolioUI({
               <RevealLine reducedMotion={prefersReducedMotion}>
                 <h2
                   id="milestones-heading"
-                  className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.95]"
+                  className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98]"
                 >
                   Academic{" "}
                   <span className="font-serif italic font-normal">&amp;</span> Release Log
@@ -804,21 +707,13 @@ export default function PortfolioUI({
             <div
               className={`divide-y border-y ${
                 isLight
-                  ? "divide-[#111110]/16 border-[#111110]/16"
-                  : "divide-[#F4F1EA]/16 border-[#F4F1EA]/16"
+                  ? "divide-[#1A1A1A]/14 border-[#1A1A1A]/14"
+                  : "divide-[#F5EFEB]/14 border-[#F5EFEB]/14"
               }`}
             >
-              {MILESTONES.map((item, idx) => (
-                <motion.div
+              {MILESTONES.map((item) => (
+                <div
                   key={item.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0 : 0.4,
-                    delay: prefersReducedMotion ? 0 : idx * 0.05,
-                    ease: REVEAL_EASE,
-                  }}
                   className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-start"
                 >
                   <div className="md:col-span-3 space-y-1">
@@ -834,7 +729,7 @@ export default function PortfolioUI({
                     <h3 className="text-lg sm:text-xl font-bold tracking-tight">
                       {item.roleOrTitle}
                     </h3>
-                    <p className="font-mono text-xs opacity-90">
+                    <p className={`font-mono text-xs ${bodyInk}`}>
                       {item.organization}
                     </p>
                     <p className={`text-xs sm:text-sm leading-relaxed pt-1 ${muted}`}>
@@ -846,13 +741,13 @@ export default function PortfolioUI({
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className={`px-2.5 py-0.5 border font-mono text-xs ${rule}`}
+                        className={`px-2.5 py-0.5 border font-mono text-xs ${rule} ${muted}`}
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -864,8 +759,8 @@ export default function PortfolioUI({
           aria-labelledby="contact-heading"
           className="w-full pt-20 pb-24 lg:pb-12 px-5 sm:px-8 lg:px-12"
         >
-          <div className="max-w-7xl mx-auto space-y-16 pointer-events-auto">
-            <div className={`border p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end ${rule} ${surface} backdrop-blur-sm`}>
+          <div className="max-w-7xl mx-auto space-y-16">
+            <div className={`border p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end ${rule} ${surface}`}>
               <div className="lg:col-span-8 space-y-6">
                 <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
                   05 / Contact
@@ -873,7 +768,7 @@ export default function PortfolioUI({
                 <RevealLine reducedMotion={prefersReducedMotion}>
                   <h2
                     id="contact-heading"
-                    className="text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[0.94]"
+                    className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98]"
                   >
                     Let&apos;s talk{" "}
                     <span className={`font-serif italic font-normal ${accentText}`}>
@@ -881,7 +776,7 @@ export default function PortfolioUI({
                     </span>
                   </h2>
                 </RevealLine>
-                <p className={`text-sm sm:text-base max-w-xl leading-relaxed ${muted}`}>
+                <p className={`text-sm sm:text-base max-w-xl leading-relaxed ${bodyInk}`}>
                   Available for software engineering internships, full-stack TypeScript work,
                   and Android or React collaborations.
                 </p>
@@ -889,8 +784,7 @@ export default function PortfolioUI({
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    data-cursor="EMAIL"
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#FF4D1F] hover:bg-[#ff653d] text-[#111110] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#B59A73] hover:bg-[#c5ab85] text-[#1A1A1A] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Send Email</span>
@@ -900,8 +794,7 @@ export default function PortfolioUI({
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label={`Copy email address ${PROFILE.email}`}
-                    data-cursor="COPY"
-                    className={`inline-flex items-center gap-2 max-w-full min-w-0 px-4 py-3 border font-mono text-xs transition-colors cursor-pointer ${rule} hover:border-[#FF4D1F]`}
+                    className={`inline-flex items-center gap-2 max-w-full min-w-0 px-4 py-3 border font-mono text-xs transition-colors cursor-pointer ${rule} hover:border-[#B59A73]`}
                   >
                     {copiedEmail ? (
                       <>
@@ -919,8 +812,7 @@ export default function PortfolioUI({
                   <button
                     type="button"
                     onClick={onOpenResume}
-                    data-cursor="PDF"
-                    className={`inline-flex items-center gap-2 px-4 py-3 border font-mono text-xs uppercase tracking-[0.08em] transition-colors cursor-pointer ${rule} hover:border-[#FF4D1F]`}
+                    className={`inline-flex items-center gap-2 px-4 py-3 border font-mono text-xs uppercase tracking-[0.08em] transition-colors cursor-pointer ${rule} hover:border-[#B59A73]`}
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Resume PDF</span>
@@ -929,11 +821,10 @@ export default function PortfolioUI({
               </div>
 
               {/* Direct Artifact & Profile Links */}
-              <div className={`lg:col-span-4 border divide-y min-w-0 ${rule} ${isLight ? "divide-[#111110]/16" : "divide-[#F4F1EA]/16"}`}>
+              <div className={`lg:col-span-4 border divide-y min-w-0 ${rule} ${isLight ? "divide-[#1A1A1A]/14" : "divide-[#F5EFEB]/14"}`}>
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  data-cursor="EMAIL"
-                  className="p-4 flex items-center justify-between gap-2 text-xs font-mono hover:text-[#FF4D1F] transition-colors"
+                  className="p-4 flex items-center justify-between gap-2 text-xs font-mono hover:opacity-75 transition-opacity"
                 >
                   <span className="truncate">01 / {PROFILE.email}</span>
                   <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -942,8 +833,7 @@ export default function PortfolioUI({
                   href="https://rigforge-ai.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="OPEN"
-                  className="p-4 flex items-center justify-between text-xs font-mono hover:text-[#FF4D1F] transition-colors"
+                  className="p-4 flex items-center justify-between text-xs font-mono hover:opacity-75 transition-opacity"
                 >
                   <span>02 / RigForge AI Live</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -952,8 +842,7 @@ export default function PortfolioUI({
                   href={PROFILE.pillsyncApkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="APK"
-                  className="p-4 flex items-center justify-between text-xs font-mono hover:text-[#FF4D1F] transition-colors"
+                  className="p-4 flex items-center justify-between text-xs font-mono hover:opacity-75 transition-opacity"
                 >
                   <span>03 / PillSync v1.6 APK</span>
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -962,8 +851,7 @@ export default function PortfolioUI({
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="GITHUB"
-                  className="p-4 flex items-center justify-between text-xs font-mono hover:text-[#FF4D1F] transition-colors"
+                  className="p-4 flex items-center justify-between text-xs font-mono hover:opacity-75 transition-opacity"
                 >
                   <span>04 / github.com/{PROFILE.handle}</span>
                   <Github className="h-3.5 w-3.5" aria-hidden="true" />

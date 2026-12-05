@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     ],
     year: "2026",
     nodePosition: [1.8, 0.75, 0.35],
-    color: "#FF4D1F",
+    color: "#B59A73",
     stats: [
       { label: "Catalog", value: "105 Parts" },
       { label: "Currencies", value: "INR / USD" },
@@ -142,7 +142,7 @@ export const PROJECTS: Project[] = [
     ],
     year: "2026",
     nodePosition: [-1.75, 0.55, -0.35],
-    color: "#111110",
+    color: "#1A1A1A",
     stats: [
       { label: "Scripts", value: "7 Languages" },
       { label: "Release", value: "v1.6 APK" },
@@ -199,7 +199,7 @@ export const SKILL_PILLARS: SkillPillar[] = [
     id: "ai",
     title: "04 / AI Integration & Testing",
     description:
-      "Pairing Google Gemini structured outputs (`@google/genai`) with deterministic fallbacks (`tesseract.js`, rule validators) verified by automated unit tests.",
+      "Pairing Google Gemini structured outputs (@google/genai) with deterministic fallbacks (tesseract.js, rule validators) verified by automated unit tests.",
     accent: "vermilion",
     tags: ["Gemini API", "Tesseract.js", "node:test / tsx"],
   },

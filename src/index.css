@@ -7,12 +7,12 @@
 }
 
 :root {
-  --paper-bg: #f4f1ea;
-  --paper-surface: #ebe6dc;
-  --paper-ink: #111110;
-  --paper-muted: #524d45;
-  --paper-rule: rgba(17, 17, 16, 0.16);
-  --accent: #ff4d1f;
+  --paper-bg: #f5efeb;
+  --paper-surface: #ece5dd;
+  --paper-ink: #1a1a1a;
+  --paper-muted: rgba(26, 26, 26, 0.58);
+  --paper-rule: rgba(26, 26, 26, 0.14);
+  --accent: #b59a73;
 }
 
 html {
@@ -25,17 +25,22 @@ body {
   font-family: var(--font-sans);
   max-width: 100%;
   overflow-x: clip;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
 }
 
 :focus-visible {
-  outline: 2px solid #ff4d1f;
+  outline: 2px solid #b59a73;
   outline-offset: 3px;
 }
 
 ::selection {
-  background-color: #ff4d1f;
-  color: #111110;
+  background-color: #b59a73;
+  color: #1a1a1a;
 }
 
 ::-webkit-scrollbar {
@@ -47,11 +52,11 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(82, 77, 69, 0.4);
+  background: rgba(26, 26, 26, 0.28);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff4d1f;
+  background: #b59a73;
 }
 
 @keyframes marqueeScroll {
@@ -66,45 +71,15 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 32s linear infinite;
+  animation: marqueeScroll 36s linear infinite;
 }
 
 .marquee-track:hover {
   animation-play-state: paused;
 }
 
-@keyframes soundWave {
-  0%,
-  100% {
-    height: 4px;
-  }
-  50% {
-    height: 13px;
-  }
-}
-
-.sound-bar-1 {
-  animation: soundWave 0.75s ease-in-out infinite;
-}
-
-.sound-bar-2 {
-  animation: soundWave 0.55s ease-in-out infinite 0.15s;
-}
-
-.sound-bar-3 {
-  animation: soundWave 0.85s ease-in-out infinite 0.3s;
-}
-
-.sound-bar-4 {
-  animation: soundWave 0.65s ease-in-out infinite 0.45s;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .sound-bar-1,
-  .sound-bar-2,
-  .sound-bar-3,
-  .sound-bar-4 {
+  .marquee-track {
     animation: none !important;
   }
   html {
@@ -115,7 +90,7 @@ body {
 @media print {
   body {
     background: #ffffff !important;
-    color: #111110 !important;
+    color: #1a1a1a !important;
   }
   .no-print {
     display: none !important;
@@ -127,7 +102,7 @@ body {
     box-shadow: none !important;
     border: none !important;
     background: #ffffff !important;
-    color: #111110 !important;
+    color: #1a1a1a !important;
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
