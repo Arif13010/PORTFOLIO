@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   Check,
@@ -9,7 +9,7 @@ import {
   Github,
   Mail,
 } from "lucide-react";
-import { Project, ProjectLink } from "../types";
+import { Project } from "../types";
 import {
   MILESTONES,
   PROFILE,
@@ -19,8 +19,7 @@ import {
 } from "../data";
 import ProjectModal from "./ProjectModal";
 import ResumeModal from "./ResumeModal";
-import ProjectMediaFrame from "./ProjectMediaFrame";
-import ShippedCardsArc from "./ShippedCardsArc";
+import ShippedSystemsShowcase from "./ShippedSystemsShowcase";
 
 interface PortfolioUIProps {
   theme: "light" | "dark";
@@ -92,12 +91,6 @@ function RevealLine({
   );
 }
 
-function ProjectLinkIcon({ kind }: { kind: ProjectLink["kind"] }) {
-  if (kind === "apk") return <Download className="h-3.5 w-3.5" aria-hidden="true" />;
-  if (kind === "github") return <Github className="h-3.5 w-3.5" aria-hidden="true" />;
-  return <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />;
-}
-
 export default function PortfolioUI({
   theme,
   onToggleTheme,
@@ -112,9 +105,6 @@ export default function PortfolioUI({
 }: PortfolioUIProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [hoveredProjectId, setHoveredProjectId] = useState<string>(
-    PROJECTS[0].id
-  );
 
   const isLight = theme === "light";
 
@@ -144,9 +134,6 @@ export default function PortfolioUI({
       window.location.href = `mailto:${PROFILE.email}`;
     }
   };
-
-  const activePreview =
-    PROJECTS.find((p) => p.id === hoveredProjectId) || PROJECTS[0];
 
   return (
     <div
@@ -439,161 +426,16 @@ export default function PortfolioUI({
               </div>
 
               <span className={`font-mono text-xs tabular-nums ${muted}`}>
-                {PROJECTS.length} public releases
+                {PROJECTS.length} public releases · 5 system views
               </span>
             </div>
 
-            <ShippedCardsArc
+            <ShippedSystemsShowcase
+              projects={PROJECTS}
               isLight={isLight}
               prefersReducedMotion={prefersReducedMotion}
-              activeProjectId={activePreview.id}
-              onActiveProjectChange={(id) => setHoveredProjectId(id)}
               onInspectProject={onSelectProject}
-              projects={PROJECTS}
             />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <ul
-                className={`lg:col-span-8 divide-y border-y ${
-                  isLight
-                    ? "divide-[#1A1A1A]/14 border-[#1A1A1A]/14"
-                    : "divide-[#F5EFEB]/14 border-[#F5EFEB]/14"
-                }`}
-              >
-                {PROJECTS.map((project, idx) => {
-                  const isActiveRow = activePreview.id === project.id;
-                  return (
-                    <li key={project.id}>
-                      <button
-                        type="button"
-                        onMouseEnter={() => setHoveredProjectId(project.id)}
-                        onFocus={() => setHoveredProjectId(project.id)}
-                        onClick={() => onSelectProject(project)}
-                        className={`w-full text-left group py-6 sm:py-7 px-3 sm:px-4 cursor-pointer transition-colors duration-150 ${
-                          isActiveRow
-                            ? surface
-                            : isLight
-                            ? "hover:bg-[#ECE5DD]/65"
-                            : "hover:bg-[#121214]/70"
-                        }`}
-                      >
-                        <div className="grid grid-cols-12 gap-3 items-baseline">
-                          <span className={`col-span-2 sm:col-span-1 font-mono text-xs font-semibold tabular-nums ${accentText}`}>
-                            0{idx + 1}
-                          </span>
-
-                          <div className="col-span-10 sm:col-span-6">
-                            <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] transition-transform duration-200 group-hover:translate-x-1">
-                              {project.title}
-                            </h3>
-                            <p className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${bodyInk}`}>
-                              {project.tagline}
-                            </p>
-                          </div>
-
-                          <div className="col-span-6 sm:col-span-3 sm:text-right pt-2 sm:pt-0">
-                            <span className={`font-mono text-xs block ${muted}`}>
-                              {project.category}
-                            </span>
-                            <span className="font-mono text-xs font-semibold mt-0.5 block tabular-nums">
-                              {project.impactBadge}
-                            </span>
-                          </div>
-
-                          <div className="col-span-6 sm:col-span-2 flex justify-end items-center gap-2 pt-2 sm:pt-0">
-                            <span className={`font-mono text-xs uppercase tracking-[0.06em] border px-2.5 py-1 ${rule} group-hover:border-[#B59A73] transition-colors`}>
-                              Inspect
-                            </span>
-                          </div>
-                        </div>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              {/* Sticky Architectural Preview Sheet (desktop) */}
-              <div className="hidden lg:block lg:col-span-4 lg:sticky lg:top-20">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activePreview.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.2,
-                      ease: REVEAL_EASE,
-                    }}
-                    className={`border p-6 space-y-5 ${rule} ${surface}`}
-                  >
-                    <div className={`flex items-center justify-between border-b pb-3 font-mono text-xs ${rule}`}>
-                      <span className={`font-semibold ${accentText}`}>Preview sheet</span>
-                      <span className={`tabular-nums ${muted}`}>{activePreview.year}</span>
-                    </div>
-
-                    <ProjectMediaFrame project={activePreview} isLight={isLight} />
-
-                    <div className="space-y-2">
-                      <h4 className="text-2xl font-semibold tracking-tight">
-                        {activePreview.title}
-                      </h4>
-                      <p className={`text-xs sm:text-sm leading-relaxed ${bodyInk}`}>
-                        {activePreview.plainSummary}
-                      </p>
-                    </div>
-
-                    <div className={`grid grid-cols-3 border ${rule}`}>
-                      {activePreview.stats.map((st, idx) => (
-                        <div
-                          key={st.label}
-                          className={`p-2.5 ${idx < 2 ? `border-r ${rule}` : ""}`}
-                        >
-                          <span className={`font-mono text-xs block ${muted}`}>
-                            {st.label}
-                          </span>
-                          <span className="font-mono text-xs font-semibold mt-0.5 block tabular-nums">
-                            {st.value}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {activePreview.tech.slice(0, 5).map((tag) => (
-                        <span
-                          key={tag}
-                          className={`px-2 py-0.5 border font-mono text-xs ${rule}`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(activePreview)}
-                        className="px-3.5 py-2 bg-[#B59A73] hover:bg-[#c5ab85] text-[#1A1A1A] font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
-                      >
-                        Read Architecture
-                      </button>
-                      {activePreview.links?.map((lk) => (
-                        <a
-                          key={lk.url}
-                          href={lk.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 px-3 py-2 border font-mono text-xs uppercase tracking-[0.06em] transition-colors ${rule} hover:border-[#B59A73]`}
-                        >
-                          <ProjectLinkIcon kind={lk.kind} />
-                          <span>{lk.label}</span>
-                        </a>
-                      ))}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
           </div>
         </section>
 
