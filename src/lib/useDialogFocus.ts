@@ -52,7 +52,7 @@ export function useDialogFocus(
       const container = containerRef.current;
       if (!container) return;
 
-      const focusables = Array.from(
+      const focusables = Array.from<HTMLElement>(
         container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
       ).filter((el) => el.offsetParent !== null);
 

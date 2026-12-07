@@ -10,9 +10,10 @@
   --paper-bg: #f5efeb;
   --paper-surface: #ece5dd;
   --paper-ink: #1a1a1a;
-  --paper-muted: rgba(26, 26, 26, 0.58);
+  --paper-muted: rgba(26, 26, 26, 0.65);
   --paper-rule: rgba(26, 26, 26, 0.14);
   --accent: #b59a73;
+  --scrollbar-thumb: rgba(26, 26, 26, 0.28);
 }
 
 html {
@@ -52,7 +53,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(26, 26, 26, 0.28);
+  background: var(--scrollbar-thumb);
 }
 
 ::-webkit-scrollbar-thumb:hover {

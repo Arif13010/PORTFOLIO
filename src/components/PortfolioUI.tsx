@@ -9,7 +9,7 @@ import {
   Github,
   Mail,
 } from "lucide-react";
-import { Project, ProjectFilterGroup, ProjectLink } from "../types";
+import { Project, ProjectLink } from "../types";
 import {
   MILESTONES,
   PROFILE,
@@ -33,12 +33,6 @@ interface PortfolioUIProps {
   onOpenResume: () => void;
   onCloseResume: () => void;
 }
-
-const FILTER_TABS: { id: ProjectFilterGroup; label: string }[] = [
-  { id: "all", label: "All Work" },
-  { id: "web", label: "Web Apps" },
-  { id: "mobile", label: "Android" },
-];
 
 const TICKER_ITEMS = [
   "SYED AAFAQ ARIF",
@@ -117,7 +111,6 @@ export default function PortfolioUI({
 }: PortfolioUIProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [projectFilter, setProjectFilter] = useState<ProjectFilterGroup>("all");
   const [hoveredProjectId, setHoveredProjectId] = useState<string>(
     PROJECTS[0].id
   );
@@ -126,8 +119,8 @@ export default function PortfolioUI({
 
   // Warm Architectural Editorial tokens (#F5EFEB / #1A1A1A / #B59A73) + Obsidian Dark (#09090B)
   const rule = isLight ? "border-[#1A1A1A]/14" : "border-[#F5EFEB]/14";
-  const bodyInk = isLight ? "text-[#1A1A1A]/72" : "text-[#F5EFEB]/74";
-  const muted = isLight ? "text-[#1A1A1A]/56" : "text-[#F5EFEB]/56";
+  const bodyInk = isLight ? "text-[#1A1A1A]/75" : "text-[#F5EFEB]/76";
+  const muted = isLight ? "text-[#1A1A1A]/65" : "text-[#F5EFEB]/62";
   const accentText = isLight ? "text-[#7A613E]" : "text-[#B59A73]";
   const surface = isLight ? "bg-[#ECE5DD]" : "bg-[#121214]";
   const headerBg = isLight
@@ -151,15 +144,8 @@ export default function PortfolioUI({
     }
   };
 
-  const filteredProjects =
-    projectFilter === "all"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.filterGroup === projectFilter);
-
   const activePreview =
-    filteredProjects.find((p) => p.id === hoveredProjectId) ||
-    filteredProjects[0] ||
-    PROJECTS[0];
+    PROJECTS.find((p) => p.id === hoveredProjectId) || PROJECTS[0];
 
   return (
     <div
@@ -295,11 +281,11 @@ export default function PortfolioUI({
         >
           <div className="max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-12 sm:my-auto py-4 sm:py-8">
             <div className={`flex flex-wrap items-center justify-between gap-3 pb-5 border-b mb-8 sm:mb-10 ${rule}`}>
-              <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] font-semibold">
+              <div className="flex items-center gap-2.5 font-mono text-xs font-semibold">
                 <span className="h-2 w-2 bg-[#B59A73] shrink-0" aria-hidden="true" />
                 <span>{PROFILE.statusText}</span>
               </div>
-              <div className={`font-mono text-xs uppercase tracking-[0.06em] ${muted}`}>
+              <div className={`font-mono text-xs ${muted}`}>
                 {PROFILE.location}
               </div>
             </div>
@@ -308,7 +294,7 @@ export default function PortfolioUI({
               <div className="lg:col-span-9 space-y-6 sm:space-y-8">
                 <h1
                   id="about-heading"
-                  className="text-[clamp(2.25rem,6.8vw,6.2rem)] font-bold tracking-[-0.035em] leading-[0.98]"
+                  className="text-[clamp(2.25rem,6.8vw,6.2rem)] font-semibold tracking-[-0.035em] leading-[0.98]"
                 >
                   <RevealLine immediate reducedMotion={prefersReducedMotion}>
                     Software built
@@ -376,25 +362,27 @@ export default function PortfolioUI({
 
               {/* Architectural Ledger Spec Column */}
               <div className={`lg:col-span-3 border ${rule} ${surface}`}>
-                <div className={`px-4 py-2.5 border-b font-mono text-xs uppercase tracking-[0.08em] flex justify-between ${rule}`}>
-                  <span>DOSSIER</span>
-                  <span className={`font-semibold ${accentText}`}>2026</span>
+                <div className={`px-4 py-2.5 border-b font-mono text-xs flex justify-between ${rule}`}>
+                  <span>Dossier</span>
+                  <span className={`font-semibold tabular-nums ${accentText}`}>2026</span>
                 </div>
                 <div className={`divide-y text-xs ${isLight ? "divide-[#1A1A1A]/12" : "divide-[#F5EFEB]/12"}`}>
                   <div className="px-4 py-2.5 flex justify-between gap-2">
-                    <span className={`font-mono text-xs uppercase ${muted}`}>Degree</span>
-                    <span className="font-medium text-right">B.E. CSE</span>
+                    <span className={`font-mono text-xs ${muted}`}>Degree</span>
+                    <span className="font-medium text-right tabular-nums">
+                      B.E. CSE{PROFILE.graduationYear ? ` · '${PROFILE.graduationYear.slice(-2)}` : ""}
+                    </span>
                   </div>
                   <div className="px-4 py-2.5 flex justify-between gap-2">
-                    <span className={`font-mono text-xs uppercase ${muted}`}>Campus</span>
+                    <span className={`font-mono text-xs ${muted}`}>Campus</span>
                     <span className="font-medium text-right">MCET Hyderabad</span>
                   </div>
                   <div className="px-4 py-2.5 flex justify-between gap-2">
-                    <span className={`font-mono text-xs uppercase ${muted}`}>Primary</span>
+                    <span className={`font-mono text-xs ${muted}`}>Primary</span>
                     <span className="font-mono text-xs text-right">TypeScript · React</span>
                   </div>
                   <div className="px-4 py-2.5 flex justify-between items-center gap-2">
-                    <span className={`font-mono text-xs uppercase ${muted}`}>APK</span>
+                    <span className={`font-mono text-xs ${muted}`}>APK</span>
                     <a
                       href={PROFILE.pillsyncApkUrl}
                       target="_blank"
@@ -435,13 +423,13 @@ export default function PortfolioUI({
           <div className="max-w-7xl mx-auto space-y-10">
             <div className={`flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b ${rule}`}>
               <div className="space-y-2">
-                <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
+                <span className={`font-mono text-xs font-semibold block ${accentText}`}>
                   02 / Selected Work
                 </span>
                 <RevealLine reducedMotion={prefersReducedMotion}>
                   <h2
                     id="projects-heading"
-                    className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98]"
+                    className="text-4xl sm:text-6xl font-semibold tracking-[-0.035em] leading-[0.98]"
                   >
                     Shipped{" "}
                     <span className="font-serif italic font-normal">Systems</span>
@@ -449,26 +437,9 @@ export default function PortfolioUI({
                 </RevealLine>
               </div>
 
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by category">
-                {FILTER_TABS.map((tab) => {
-                  const active = projectFilter === tab.id;
-                  return (
-                    <button
-                      type="button"
-                      key={tab.id}
-                      onClick={() => setProjectFilter(tab.id)}
-                      aria-pressed={active}
-                      className={`px-3 py-1.5 border font-mono text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
-                        active
-                          ? "border-[#B59A73] bg-[#B59A73] text-[#1A1A1A]"
-                          : `${rule} ${muted} hover:text-current`
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
+              <span className={`font-mono text-xs tabular-nums ${muted}`}>
+                {PROJECTS.length} public releases
+              </span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -479,7 +450,7 @@ export default function PortfolioUI({
                     : "divide-[#F5EFEB]/14 border-[#F5EFEB]/14"
                 }`}
               >
-                {filteredProjects.map((project, idx) => {
+                {PROJECTS.map((project, idx) => {
                   const isActiveRow = activePreview.id === project.id;
                   return (
                     <li key={project.id}>
@@ -497,27 +468,24 @@ export default function PortfolioUI({
                         }`}
                       >
                         <div className="grid grid-cols-12 gap-3 items-baseline">
-                          <span className={`col-span-2 sm:col-span-1 font-mono text-xs font-semibold ${accentText}`}>
+                          <span className={`col-span-2 sm:col-span-1 font-mono text-xs font-semibold tabular-nums ${accentText}`}>
                             0{idx + 1}
                           </span>
 
                           <div className="col-span-10 sm:col-span-6">
-                            <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] transition-transform duration-200 group-hover:translate-x-1">
+                            <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] transition-transform duration-200 group-hover:translate-x-1">
                               {project.title}
                             </h3>
                             <p className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${bodyInk}`}>
-                              {project.plainSummary}
-                            </p>
-                            <p className={`text-xs mt-1 leading-relaxed ${muted}`}>
                               {project.tagline}
                             </p>
                           </div>
 
                           <div className="col-span-6 sm:col-span-3 sm:text-right pt-2 sm:pt-0">
-                            <span className={`font-mono text-xs uppercase tracking-[0.06em] block ${muted}`}>
+                            <span className={`font-mono text-xs block ${muted}`}>
                               {project.category}
                             </span>
-                            <span className="font-mono text-xs font-semibold mt-0.5 block">
+                            <span className="font-mono text-xs font-semibold mt-0.5 block tabular-nums">
                               {project.impactBadge}
                             </span>
                           </div>
@@ -534,8 +502,8 @@ export default function PortfolioUI({
                 })}
               </ul>
 
-              {/* Sticky Architectural Preview Sheet */}
-              <div className="lg:col-span-4 lg:sticky lg:top-20">
+              {/* Sticky Architectural Preview Sheet (desktop) */}
+              <div className="hidden lg:block lg:col-span-4 lg:sticky lg:top-20">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePreview.id}
@@ -548,15 +516,15 @@ export default function PortfolioUI({
                     }}
                     className={`border p-6 space-y-5 ${rule} ${surface}`}
                   >
-                    <div className={`flex items-center justify-between border-b pb-3 font-mono text-xs uppercase tracking-[0.08em] ${rule}`}>
-                      <span className={`font-semibold ${accentText}`}>Preview Sheet</span>
-                      <span className={muted}>{activePreview.year}</span>
+                    <div className={`flex items-center justify-between border-b pb-3 font-mono text-xs ${rule}`}>
+                      <span className={`font-semibold ${accentText}`}>Preview sheet</span>
+                      <span className={`tabular-nums ${muted}`}>{activePreview.year}</span>
                     </div>
 
                     <ProjectMediaFrame project={activePreview} isLight={isLight} />
 
                     <div className="space-y-2">
-                      <h4 className="text-2xl font-bold tracking-tight">
+                      <h4 className="text-2xl font-semibold tracking-tight">
                         {activePreview.title}
                       </h4>
                       <p className={`text-xs sm:text-sm leading-relaxed ${bodyInk}`}>
@@ -570,10 +538,10 @@ export default function PortfolioUI({
                           key={st.label}
                           className={`p-2.5 ${idx < 2 ? `border-r ${rule}` : ""}`}
                         >
-                          <span className={`font-mono text-[11px] uppercase block ${muted}`}>
+                          <span className={`font-mono text-xs block ${muted}`}>
                             {st.label}
                           </span>
-                          <span className="font-mono text-xs font-semibold mt-0.5 block">
+                          <span className="font-mono text-xs font-semibold mt-0.5 block tabular-nums">
                             {st.value}
                           </span>
                         </div>
@@ -627,13 +595,13 @@ export default function PortfolioUI({
         >
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
-              <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
+              <span className={`font-mono text-xs font-semibold block ${accentText}`}>
                 03 / Capabilities
               </span>
               <RevealLine reducedMotion={prefersReducedMotion}>
                 <h2
                   id="tech-heading"
-                  className="text-4xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.0]"
+                  className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.0]"
                 >
                   Verified{" "}
                   <span className="font-serif italic font-normal">Tooling</span>
@@ -657,7 +625,7 @@ export default function PortfolioUI({
                   className="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start"
                 >
                   <div className="sm:col-span-5">
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight">
+                    <h3 className="text-base sm:text-lg font-semibold tracking-tight">
                       {pillar.title}
                     </h3>
                   </div>
@@ -690,13 +658,13 @@ export default function PortfolioUI({
         >
           <div className="max-w-7xl mx-auto space-y-10">
             <div className={`pb-6 border-b ${rule} space-y-2`}>
-              <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
+              <span className={`font-mono text-xs font-semibold block ${accentText}`}>
                 04 / Education &amp; Milestones
               </span>
               <RevealLine reducedMotion={prefersReducedMotion}>
                 <h2
                   id="milestones-heading"
-                  className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98]"
+                  className="text-4xl sm:text-6xl font-semibold tracking-[-0.035em] leading-[0.98]"
                 >
                   Academic{" "}
                   <span className="font-serif italic font-normal">&amp;</span> Release Log
@@ -717,16 +685,16 @@ export default function PortfolioUI({
                   className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-start"
                 >
                   <div className="md:col-span-3 space-y-1">
-                    <span className={`font-mono text-xs font-semibold block ${accentText}`}>
+                    <span className={`font-mono text-xs font-semibold tabular-nums block ${accentText}`}>
                       {item.period}
                     </span>
-                    <span className={`font-mono text-xs uppercase tracking-[0.06em] block ${muted}`}>
+                    <span className={`font-mono text-xs block ${muted}`}>
                       {item.type}
                     </span>
                   </div>
 
                   <div className="md:col-span-6 space-y-1.5">
-                    <h3 className="text-lg sm:text-xl font-bold tracking-tight">
+                    <h3 className="text-lg sm:text-xl font-semibold tracking-tight">
                       {item.roleOrTitle}
                     </h3>
                     <p className={`font-mono text-xs ${bodyInk}`}>
@@ -762,17 +730,17 @@ export default function PortfolioUI({
           <div className="max-w-7xl mx-auto space-y-16">
             <div className={`border p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end ${rule} ${surface}`}>
               <div className="lg:col-span-8 space-y-6">
-                <span className={`font-mono text-xs font-semibold uppercase tracking-[0.08em] block ${accentText}`}>
+                <span className={`font-mono text-xs font-semibold block ${accentText}`}>
                   05 / Contact
                 </span>
                 <RevealLine reducedMotion={prefersReducedMotion}>
                   <h2
                     id="contact-heading"
-                    className="text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98]"
+                    className="text-4xl sm:text-6xl font-semibold tracking-[-0.035em] leading-[0.98]"
                   >
                     Let&apos;s talk{" "}
                     <span className={`font-serif italic font-normal ${accentText}`}>
-                      engineering.
+                      engineering
                     </span>
                   </h2>
                 </RevealLine>

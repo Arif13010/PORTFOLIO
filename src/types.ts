@@ -26,8 +26,6 @@ export interface Project {
   video?: string;
   tech: string[];
   year: string;
-  nodePosition: [number, number, number];
-  color: string;
   stats: ProjectStats[];
   longDescription: string;
   highlights: string[];
@@ -45,7 +43,6 @@ export interface SkillPillar {
   id: string;
   title: string;
   description: string;
-  accent: string;
   tags: string[];
 }
 

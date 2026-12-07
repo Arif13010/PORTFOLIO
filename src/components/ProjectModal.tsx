@@ -30,7 +30,7 @@ export default function ProjectModal({
 
   useDialogFocus(Boolean(project), dialogRef, onClose, closeBtnRef);
 
-  const muted = isLight ? "text-[#1A1A1A]/56" : "text-[#F5EFEB]/56";
+  const muted = isLight ? "text-[#1A1A1A]/65" : "text-[#F5EFEB]/62";
   const accentText = isLight ? "text-[#7A613E]" : "text-[#B59A73]";
   const rule = isLight ? "border-[#1A1A1A]/14" : "border-[#F5EFEB]/14";
 
@@ -62,11 +62,11 @@ export default function ProjectModal({
           >
             {/* Top rule strip */}
             <div className={`flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b ${rule}`}>
-              <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs uppercase tracking-[0.06em] min-w-0">
+              <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs min-w-0">
                 <span className="inline-block w-2 h-2 bg-[#B59A73] shrink-0" aria-hidden="true" />
                 <span className="truncate">{project.category}</span>
                 <span className={`${muted} hidden sm:inline`} aria-hidden="true">//</span>
-                <span className="hidden sm:inline shrink-0">{project.year}</span>
+                <span className="hidden sm:inline shrink-0 tabular-nums">{project.year}</span>
               </div>
 
               <button
@@ -74,8 +74,7 @@ export default function ProjectModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                data-cursor="CLOSE"
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 border font-mono text-xs uppercase tracking-[0.08em] transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 border font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer ${
                   isLight
                     ? "border-[#1A1A1A]/25 hover:bg-[#1A1A1A] hover:text-[#F5EFEB]"
                     : "border-[#F5EFEB]/25 hover:bg-[#F5EFEB] hover:text-[#1A1A1A]"
@@ -94,7 +93,7 @@ export default function ProjectModal({
                 <div className="space-y-2.5">
                   <h3
                     id="project-modal-title"
-                    className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[0.98]"
+                    className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[0.98]"
                   >
                     {project.title}
                   </h3>
@@ -113,9 +112,9 @@ export default function ProjectModal({
                   }`}
                 >
                   <span
-                    className={`font-mono text-xs uppercase tracking-[0.08em] font-semibold block mb-1 ${accentText}`}
+                    className={`font-mono text-xs font-semibold block mb-1 ${accentText}`}
                   >
-                    Problem Framed
+                    Problem framed
                   </span>
                   <p className="text-xs sm:text-sm leading-relaxed">
                     {project.challenge}
@@ -125,9 +124,9 @@ export default function ProjectModal({
                 {/* Architecture Execution */}
                 <div className="space-y-2">
                   <span
-                    className={`font-mono text-xs uppercase tracking-[0.08em] block ${muted}`}
+                    className={`font-mono text-xs block ${muted}`}
                   >
-                    System Overview
+                    System overview
                   </span>
                   <p className="text-sm leading-relaxed">
                     {project.longDescription}
@@ -138,9 +137,9 @@ export default function ProjectModal({
                 {project.highlights.length > 0 && (
                   <div className="space-y-2.5">
                     <span
-                      className={`font-mono text-xs uppercase tracking-[0.08em] block ${muted}`}
+                      className={`font-mono text-xs block ${muted}`}
                     >
-                      Implementation Notes
+                      Implementation notes
                     </span>
                     <ul
                       className={`divide-y border-y ${
@@ -154,7 +153,7 @@ export default function ProjectModal({
                           key={idx}
                           className="py-2.5 flex items-start gap-3 text-xs sm:text-sm leading-relaxed"
                         >
-                          <span className={`font-mono text-xs font-semibold pt-0.5 shrink-0 ${accentText}`}>
+                          <span className={`font-mono text-xs font-semibold pt-0.5 shrink-0 tabular-nums ${accentText}`}>
                             0{idx + 1}
                           </span>
                           <span>{item}</span>
@@ -174,8 +173,7 @@ export default function ProjectModal({
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          data-cursor="OPEN"
-                          className={`inline-flex items-center gap-2 px-4 py-2.5 border text-xs font-mono font-semibold uppercase tracking-[0.08em] transition-colors ${
+                          className={`inline-flex items-center gap-2 px-4 py-2.5 border text-xs font-mono font-semibold uppercase tracking-[0.06em] transition-colors ${
                             isPrimary
                               ? "bg-[#B59A73] border-[#B59A73] text-[#1A1A1A] hover:bg-[#c5ab85]"
                               : isLight
@@ -203,9 +201,9 @@ export default function ProjectModal({
                 <div className="space-y-6">
                   <div>
                     <span
-                      className={`font-mono text-xs uppercase tracking-[0.08em] block mb-3 ${muted}`}
+                      className={`font-mono text-xs block mb-3 ${muted}`}
                     >
-                      Verified Specs
+                      Verified specs
                     </span>
                     <div
                       className={`divide-y border-y ${
@@ -219,10 +217,10 @@ export default function ProjectModal({
                           key={i}
                           className="py-3 flex items-baseline justify-between gap-3"
                         >
-                          <span className={`font-mono text-xs uppercase tracking-[0.06em] ${muted}`}>
+                          <span className={`font-mono text-xs ${muted}`}>
                             {stat.label}
                           </span>
-                          <span className="font-mono text-sm font-semibold">
+                          <span className="font-mono text-sm font-semibold tabular-nums">
                             {stat.value}
                           </span>
                         </div>
@@ -232,9 +230,9 @@ export default function ProjectModal({
 
                   <div>
                     <span
-                      className={`font-mono text-xs uppercase tracking-[0.08em] block mb-2.5 ${muted}`}
+                      className={`font-mono text-xs block mb-2.5 ${muted}`}
                     >
-                      Dependencies Used
+                      Dependencies used
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {project.tech.map((tag) => (

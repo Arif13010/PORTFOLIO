@@ -31,6 +31,10 @@ export default function App() {
       // Ignore storage write errors
     }
     document.documentElement.style.colorScheme = theme;
+    document.documentElement.style.setProperty(
+      "--scrollbar-thumb",
+      isLight ? "rgba(26, 26, 26, 0.28)" : "rgba(245, 239, 235, 0.28)"
+    );
     document.body.style.backgroundColor = isLight ? "#F5EFEB" : "#09090B";
     document.body.style.color = isLight ? "#1A1A1A" : "#F5EFEB";
   }, [theme, isLight]);

@@ -13,8 +13,7 @@ export const PROFILE = {
   location: "Hyderabad, India",
   institution: "Methodist College of Engineering & Technology",
   degree: "B.E. in Computer Science & Engineering",
-  // TODO: Fill in your expected graduation year (e.g., "2028")
-  graduationYear: "",
+  graduationYear: "2028",
   email: "syedaafaqarif2021@gmail.com",
   githubUrl: "https://github.com/Arif13010",
   pillsyncApkUrl:
@@ -87,8 +86,6 @@ export const PROJECTS: Project[] = [
       "Tailwind CSS",
     ],
     year: "2026",
-    nodePosition: [1.8, 0.75, 0.35],
-    color: "#B59A73",
     stats: [
       { label: "Catalog", value: "105 Parts" },
       { label: "Currencies", value: "INR / USD" },
@@ -141,8 +138,6 @@ export const PROJECTS: Project[] = [
       "Gemini API",
     ],
     year: "2026",
-    nodePosition: [-1.75, 0.55, -0.35],
-    color: "#1A1A1A",
     stats: [
       { label: "Scripts", value: "7 Languages" },
       { label: "Release", value: "v1.6 APK" },
@@ -176,7 +171,6 @@ export const SKILL_PILLARS: SkillPillar[] = [
     title: "01 / Web & Interface Engineering",
     description:
       "Building responsive React 19 interfaces in strict TypeScript with Tailwind CSS, Vite, Three.js / R3F, D3 data charts, and jsPDF export pipelines.",
-    accent: "vermilion",
     tags: ["TypeScript", "React 19", "Tailwind CSS", "Vite", "Three.js", "D3.js"],
   },
   {
@@ -184,7 +178,6 @@ export const SKILL_PILLARS: SkillPillar[] = [
     title: "02 / Backend APIs & Persistence",
     description:
       "Writing REST endpoints in Node.js + Express, serverless Vercel handlers, browser-side IndexedDB stores, and JSON-backed domain engines.",
-    accent: "ink",
     tags: ["Node.js", "Express", "IndexedDB", "Vercel Functions", "REST APIs"],
   },
   {
@@ -192,7 +185,6 @@ export const SKILL_PILLARS: SkillPillar[] = [
     title: "03 / Android Packaging & Offline UX",
     description:
       "Packaging React web builds into signed Android release APKs with Capacitor 8, local notification scheduling, HEIC/PDF ingestion, and RTL typography.",
-    accent: "stone",
     tags: ["Capacitor 8", "Android APK", "Local Notifications", "RTL Scripts", "jsPDF"],
   },
   {
@@ -200,7 +192,6 @@ export const SKILL_PILLARS: SkillPillar[] = [
     title: "04 / AI Integration & Testing",
     description:
       "Pairing Google Gemini structured outputs (@google/genai) with deterministic fallbacks (tesseract.js, rule validators) verified by automated unit tests.",
-    accent: "vermilion",
     tags: ["Gemini API", "Tesseract.js", "node:test / tsx"],
   },
 ];
