@@ -20,6 +20,7 @@ import {
 import ProjectModal from "./ProjectModal";
 import ResumeModal from "./ResumeModal";
 import ProjectMediaFrame from "./ProjectMediaFrame";
+import ShippedCardsArc from "./ShippedCardsArc";
 
 interface PortfolioUIProps {
   theme: "light" | "dark";
@@ -441,6 +442,15 @@ export default function PortfolioUI({
                 {PROJECTS.length} public releases
               </span>
             </div>
+
+            <ShippedCardsArc
+              isLight={isLight}
+              prefersReducedMotion={prefersReducedMotion}
+              activeProjectId={activePreview.id}
+              onActiveProjectChange={(id) => setHoveredProjectId(id)}
+              onInspectProject={onSelectProject}
+              projects={PROJECTS}
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <ul
