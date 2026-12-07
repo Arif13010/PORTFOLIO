@@ -21,7 +21,7 @@ import {
 } from "../data";
 import ProjectModal from "./ProjectModal";
 import ResumeModal from "./ResumeModal";
-import ProjectMediaFrame from "./ProjectMediaFrame";
+import HelioHero from "./HelioHero";
 import ShippedSystemsShowcase from "./ShippedSystemsShowcase";
 
 interface PortfolioUIProps {
@@ -53,9 +53,9 @@ export default function PortfolioUI({
 }: PortfolioUIProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [heroProjectId, setHeroProjectId] = useState<string>(PROJECTS[0].id);
 
   const isLight = theme === "light";
+  const showStickyHeader = scrollProgress >= 0.14 || activeSectionIndex > 0;
 
   // Technical Graphite & Paper neutral ramp + Cobalt accent
   const rule = isLight ? "border-[#171717]/10" : "border-[#EDEDED]/10";
@@ -67,20 +67,14 @@ export default function PortfolioUI({
   const cardBg = isLight
     ? "bg-[#FFFFFF] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
     : "bg-[#19191B]";
-  const heroWindowBg = isLight
-    ? "bg-[#FFFFFF] shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
-    : "bg-[#19191B] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]";
   const raisedBg = isLight ? "bg-[#F4F4F5]" : "bg-[#232325]";
   const pageBg = isLight ? "bg-[#FAFAFA]" : "bg-[#141415]";
   const headerBg = isLight
-    ? "bg-[#FAFAFA]/90 border-[#171717]/10 backdrop-blur-md"
-    : "bg-[#141415]/90 border-[#EDEDED]/10 backdrop-blur-md";
+    ? "bg-[#FAFAFA]/92 border-[#171717]/10 backdrop-blur-md"
+    : "bg-[#141415]/92 border-[#EDEDED]/10 backdrop-blur-md";
   const primaryBtn = isLight
     ? "bg-[#171717] hover:bg-[#2E2E2E] text-[#FFFFFF]"
     : "bg-[#EDEDED] hover:bg-[#FFFFFF] text-[#141415] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]";
-
-  const heroProject =
-    PROJECTS.find((p) => p.id === heroProjectId) || PROJECTS[0];
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -124,9 +118,14 @@ export default function PortfolioUI({
         />
       </div>
 
-      {/* Global Header */}
+      {/* Global Sticky Header (appears cleanly once scrolled past the Helio Hero) */}
       <header
-        className={`no-print fixed top-0 left-0 w-full z-50 border-b transition-colors duration-200 ${headerBg}`}
+        aria-hidden={!showStickyHeader}
+        className={`no-print fixed top-0 left-0 w-full z-50 border-b transition-[opacity,transform,background-color] duration-200 ${headerBg} ${
+          showStickyHeader
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-3 pointer-events-none"
+        }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-3">
           <button
@@ -247,6 +246,18 @@ export default function PortfolioUI({
             {sec.label}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
+          className={`p-1.5 rounded-md cursor-pointer ${secondary}`}
+        >
+          {isLight ? (
+            <Moon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+          ) : (
+            <Sun className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+          )}
+        </button>
       </nav>
 
       <main
@@ -254,219 +265,16 @@ export default function PortfolioUI({
         tabIndex={-1}
         className="no-print w-full max-w-full overflow-x-clip outline-none"
       >
-        {/* SECTION 01: PRODUCT-LED HERO SPLIT */}
-        <section
-          id="about"
-          aria-labelledby="about-heading"
-          className="w-full pt-24 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-8 lg:px-12"
-        >
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.35,
-              ease: EASE,
-            }}
-            className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
-          >
-            {/* Left 5-col: Intro, Copy & Primary Actions */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span className="inline-flex items-center gap-2 font-medium">
-                  <span
-                    className={`h-2 w-2 rounded-full shrink-0 ${accentBg}`}
-                    aria-hidden="true"
-                  />
-                  <span>{PROFILE.statusText}</span>
-                </span>
-                <span className={muted}>·</span>
-                <span className={`font-mono ${muted}`}>{PROFILE.location}</span>
-              </div>
-
-              <div className="space-y-4">
-                <h1
-                  id="about-heading"
-                  className="text-[clamp(2rem,3.8vw,3.25rem)] font-semibold tracking-[-0.03em] leading-[1.08]"
-                >
-                  Full-stack web apps and offline Android tools, built in
-                  TypeScript
-                </h1>
-
-                <p className={`text-sm sm:text-base leading-relaxed max-w-lg ${secondary}`}>
-                  I&apos;m{" "}
-                  <span
-                    className={`font-medium ${
-                      isLight ? "text-[#171717]" : "text-[#EDEDED]"
-                    }`}
-                  >
-                    {PROFILE.name}
-                  </span>
-                  , a B.E. Computer Science student in Hyderabad. Recent
-                  releases:{" "}
-                  <a
-                    href="https://rigforge-ai.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`underline underline-offset-4 hover:opacity-80 transition-opacity ${
-                      isLight
-                        ? "decoration-[#2563EB]/50 text-[#171717]"
-                        : "decoration-[#60A5FA]/50 text-[#EDEDED]"
-                    }`}
-                  >
-                    RigForge AI
-                  </a>{" "}
-                  and{" "}
-                  <a
-                    href={PROFILE.pillsyncApkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`whitespace-nowrap underline underline-offset-4 hover:opacity-80 transition-opacity ${
-                      isLight
-                        ? "decoration-[#2563EB]/50 text-[#171717]"
-                        : "decoration-[#60A5FA]/50 text-[#EDEDED]"
-                    }`}
-                  >
-                    PillSync v1.6
-                  </a>
-                  .
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("projects")}
-                  className={`inline-flex items-center justify-center h-11 px-5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${primaryBtn}`}
-                >
-                  View selected work
-                </button>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 h-11 px-4 rounded-lg border text-sm font-medium transition-colors ${rule} ${
-                    isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-                  }`}
-                >
-                  <Github
-                    className="h-4 w-4"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  <span>@{PROFILE.handle}</span>
-                </a>
-              </div>
-
-              {/* Compact Spec Baseline */}
-              <div
-                className={`pt-5 border-t ${rule} grid grid-cols-3 gap-4 text-xs`}
-              >
-                <div>
-                  <span className={`font-mono block ${muted}`}>Degree</span>
-                  <span className="font-medium mt-0.5 block tabular-nums">
-                    B.E. CSE · &apos;28
-                  </span>
-                </div>
-                <div>
-                  <span className={`font-mono block ${muted}`}>Campus</span>
-                  <span className="font-medium mt-0.5 block">
-                    MCET Hyderabad
-                  </span>
-                </div>
-                <div>
-                  <span className={`font-mono block ${muted}`}>Releases</span>
-                  <span className="font-medium mt-0.5 block tabular-nums">
-                    {PROJECTS.length} public apps
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right 7-col: Interactive Live Product Window */}
-            <div className="lg:col-span-7">
-              <div
-                className={`rounded-2xl border overflow-hidden ${rule} ${heroWindowBg}`}
-              >
-                {/* Window Bar with Project Switcher */}
-                <div
-                  className={`px-4 py-3 border-b ${rule} flex flex-wrap items-center justify-between gap-3`}
-                >
-                  <div
-                    className={`inline-flex p-1 rounded-lg border ${rule} ${raisedBg}`}
-                    role="tablist"
-                    aria-label="Featured live release preview"
-                  >
-                    {PROJECTS.map((proj) => {
-                      const active = proj.id === heroProject.id;
-                      return (
-                        <button
-                          key={proj.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={active}
-                          onClick={() => setHeroProjectId(proj.id)}
-                          className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                            active
-                              ? isLight
-                                ? "bg-[#FFFFFF] text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
-                                : "bg-[#141415] text-[#EDEDED]"
-                              : `${muted} hover:text-current`
-                          }`}
-                        >
-                          {proj.title}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(heroProject)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${rule} ${
-                      isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-                    }`}
-                  >
-                    <span>Case study</span>
-                    <ArrowUpRight
-                      className="h-4 w-4"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-
-                {/* Live Product Frame */}
-                <div className="p-3 sm:p-4">
-                  <ProjectMediaFrame project={heroProject} isLight={isLight} />
-                </div>
-
-                {/* Product Metadata Footer */}
-                <div
-                  className={`px-4 py-2.5 border-t ${rule} ${pageBg} flex flex-wrap items-center justify-between gap-2 text-xs`}
-                >
-                  <span className={`font-mono tabular-nums ${muted}`}>
-                    {heroProject.impactBadge} · {heroProject.category}
-                  </span>
-                  {heroProject.links && heroProject.links[0] && (
-                    <a
-                      href={heroProject.links[0].url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1 font-mono font-medium hover:underline ${accentText}`}
-                    >
-                      <span>{heroProject.links[0].label}</span>
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </section>
+        {/* SECTION 01: HELIO & CO STYLE 3D REFRACTIVE GLASS & LIQUID-WIPE HERO */}
+        <HelioHero
+          theme={theme}
+          onToggleTheme={onToggleTheme}
+          onOpenResume={onOpenResume}
+          onSelectProject={onSelectProject}
+          onScrollToSection={scrollToSection}
+          projects={PROJECTS}
+          prefersReducedMotion={prefersReducedMotion}
+        />
 
         {/* SECTION 02: SELECTED WORK */}
         <section
