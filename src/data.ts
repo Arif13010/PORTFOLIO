@@ -73,9 +73,25 @@ export const PROJECTS: Project[] = [
       "Custom PC builder combining deterministic socket, RAM, clearance, and PSU validation across 105 parts with INR/USD retail links, D3 budget breakdowns, and optional Gemini recommendations.",
     challenge:
       "LLMs frequently suggest incompatible CPU sockets, mismatched DDR4/DDR5 kits, or undersized PSUs when picking PC parts from prompts alone.",
-    // TODO: Add screenshot file public/projects/rigforge-ai.png (1600x1000)
     image: "/projects/rigforge-ai.png",
-    imageAlt: "RigForge AI hardware compatibility builder and side-by-side spec comparator interface",
+    imageAlt: "RigForge AI landing hero, system ledger, and deterministic validation sequence",
+    gallery: [
+      {
+        label: "Overview",
+        src: "/projects/rigforge-ai.png",
+        alt: "RigForge AI landing hero, system ledger, and deterministic validation sequence",
+      },
+      {
+        label: "Builder Demo",
+        src: "/projects/rigforge-demo.png",
+        alt: "RigForge AI 8-slot System Builder showing verified compatibility, wattage headroom, and INR pricing",
+      },
+      {
+        label: "Catalog & Audit",
+        src: "/projects/rigforge-catalog.png",
+        alt: "RigForge AI parts catalog with compatibility filter and build health meter",
+      },
+    ],
     tech: [
       "TypeScript",
       "React 19",

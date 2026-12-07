@@ -11,6 +11,12 @@ export interface ProjectLink {
 
 export type ProjectFilterGroup = "all" | "mobile" | "web";
 
+export interface ProjectMediaItem {
+  label: string;
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -23,6 +29,7 @@ export interface Project {
   challenge: string;
   image?: string;
   imageAlt?: string;
+  gallery?: ProjectMediaItem[];
   video?: string;
   tech: string[];
   year: string;

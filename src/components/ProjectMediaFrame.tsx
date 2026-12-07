@@ -22,10 +22,12 @@ export default function ProjectMediaFrame({
 }: ProjectMediaFrameProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
 
   useEffect(() => {
     setImgFailed(false);
     setVideoFailed(false);
+    setActiveMediaIndex(0);
   }, [project.id, project.image, project.video]);
 
   const borderClass = isLight
@@ -35,6 +37,11 @@ export default function ProjectMediaFrame({
   const surfaceStep = isLight ? "bg-[#ECE5DD]" : "bg-[#121214]";
   const mutedClass = isLight ? "text-[#1A1A1A]/65" : "text-[#F5EFEB]/62";
   const accentText = isLight ? "text-[#7A613E]" : "text-[#B59A73]";
+
+  const gallery = project.gallery && project.gallery.length > 0 ? project.gallery : null;
+  const activeSlide = gallery ? gallery[activeMediaIndex] || gallery[0] : null;
+  const displaySrc = activeSlide?.src || project.image;
+  const displayAlt = activeSlide?.alt || project.imageAlt || `${project.title} screenshot`;
 
   if (project.video && !videoFailed) {
     return (
@@ -54,18 +61,46 @@ export default function ProjectMediaFrame({
     );
   }
 
-  if (project.image && !imgFailed) {
+  if (displaySrc && !imgFailed) {
     return (
-      <div className={`w-full aspect-[16/10] border overflow-hidden relative ${borderClass}`}>
-        <img
-          src={project.image}
-          alt={project.imageAlt || `${project.title} screenshot`}
-          width={1600}
-          height={1000}
-          loading="lazy"
-          onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover block"
-        />
+      <div className="space-y-2">
+        <div className={`w-full aspect-[16/10] border overflow-hidden relative ${borderClass}`}>
+          <img
+            src={displaySrc}
+            alt={displayAlt}
+            width={1600}
+            height={1000}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover object-top block"
+          />
+        </div>
+
+        {gallery && gallery.length > 1 && (
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={`${project.title} snapshots`}>
+            {gallery.map((item, idx) => {
+              const isSelected = idx === activeMediaIndex;
+              return (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => {
+                    setImgFailed(false);
+                    setActiveMediaIndex(idx);
+                  }}
+                  aria-pressed={isSelected}
+                  className={`px-2.5 py-1 border font-mono text-xs transition-colors cursor-pointer ${
+                    isSelected
+                      ? "border-[#B59A73] bg-[#B59A73] text-[#1A1A1A] font-semibold"
+                      : `${ruleClass} ${mutedClass} hover:text-current`
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     );
   }

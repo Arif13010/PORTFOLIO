@@ -1,7 +1,6 @@
-Add project screenshots to this directory using these exact filenames:
+Project snapshots stored in this directory (1600x1000, PNG):
 
-- rigforge-ai.png
-- pillsync.png
-
-Recommended resolution: 1600x1000 (16:10 aspect ratio), PNG format.
-Until these files are added, the portfolio displays a hairline-bordered placeholder with each project's initials and category.
+- rigforge-ai.png (Overview preview)
+- rigforge-demo.png (8-slot System Builder demo)
+- rigforge-catalog.png (Parts catalog & compatibility filter)
+- pillsync.png (Optional; displays a coded OCR/language preview until added)
