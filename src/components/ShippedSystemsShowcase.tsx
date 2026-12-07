@@ -75,12 +75,16 @@ export const SYSTEM_SLIDES: SystemSpecimenSlide[] = [
   },
 ];
 
-const TRANSITION_EASE = [0.16, 1, 0.3, 1] as const;
+const TRANSITION_EASE = [0.22, 1, 0.36, 1] as const;
 
 function ProjectLinkIcon({ kind }: { kind: ProjectLink["kind"] }) {
-  if (kind === "apk") return <Download className="h-3.5 w-3.5" aria-hidden="true" />;
-  if (kind === "github") return <Github className="h-3.5 w-3.5" aria-hidden="true" />;
-  return <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (kind === "apk")
+    return <Download className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />;
+  if (kind === "github")
+    return <Github className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />;
+  return (
+    <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+  );
 }
 
 interface ShippedSystemsShowcaseProps {
@@ -102,17 +106,26 @@ export default function ShippedSystemsShowcase({
   const activeProject =
     projects.find((p) => p.id === activeSlide.projectId) || projects[0];
 
-  const rule = isLight ? "border-[#1A1A1A]/14" : "border-[#F5EFEB]/14";
-  const divideRule = isLight ? "divide-[#1A1A1A]/14" : "divide-[#F5EFEB]/14";
-  const surface = isLight ? "bg-[#ECE5DD]" : "bg-[#121214]";
-  const frameBg = isLight ? "bg-[#F5EFEB]" : "bg-[#09090B]";
-  const bodyInk = isLight ? "text-[#1A1A1A]/75" : "text-[#F5EFEB]/76";
-  const muted = isLight ? "text-[#1A1A1A]/65" : "text-[#F5EFEB]/62";
-  const accentText = isLight ? "text-[#7A613E]" : "text-[#B59A73]";
+  const rule = isLight ? "border-[#171717]/10" : "border-[#EDEDED]/10";
+  const divideRule = isLight ? "divide-[#171717]/10" : "divide-[#EDEDED]/10";
+  const cardBg = isLight
+    ? "bg-[#FFFFFF] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+    : "bg-[#19191B]";
+  const raisedBg = isLight ? "bg-[#F4F4F5]" : "bg-[#232325]";
+  const frameBg = isLight ? "bg-[#FAFAFA]" : "bg-[#141415]";
+  const secondary = isLight ? "text-[#525252]" : "text-[#A1A1A6]";
+  const muted = isLight ? "text-[#737373]" : "text-[#85858B]";
+  const accentText = isLight ? "text-[#2563EB]" : "text-[#60A5FA]";
+  const accentBg = isLight ? "bg-[#2563EB]" : "bg-[#3B82F6]";
+  const primaryBtn = isLight
+    ? "bg-[#171717] hover:bg-[#2E2E2E] text-[#FFFFFF]"
+    : "bg-[#EDEDED] hover:bg-[#FFFFFF] text-[#141415] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]";
 
   const selectProject = (projectId: string) => {
     if (activeSlide.projectId === projectId) return;
-    const firstIndex = SYSTEM_SLIDES.findIndex((s) => s.projectId === projectId);
+    const firstIndex = SYSTEM_SLIDES.findIndex(
+      (s) => s.projectId === projectId
+    );
     if (firstIndex !== -1) {
       setActiveSlideIndex(firstIndex);
     }
@@ -125,10 +138,12 @@ export default function ShippedSystemsShowcase({
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      {/* Left 5-col: Project Index + Active System Brief */}
-      <div className="lg:col-span-5 space-y-5">
-        <ul className={`divide-y border ${divideRule} ${rule}`}>
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* Left 5-col: Project Selector + Active System Brief */}
+      <div className="lg:col-span-5 space-y-4">
+        <ul
+          className={`divide-y rounded-2xl border overflow-hidden ${divideRule} ${rule} ${cardBg}`}
+        >
           {projects.map((project, idx) => {
             const isSelected = activeProject.id === project.id;
             const slideCount = SYSTEM_SLIDES.filter(
@@ -149,21 +164,28 @@ export default function ShippedSystemsShowcase({
                     }
                   }}
                   aria-pressed={isSelected}
-                  className={`w-full text-left p-5 transition-colors duration-150 cursor-pointer border-l-2 ${
+                  className={`relative w-full text-left p-5 transition-colors duration-150 cursor-pointer ${
                     isSelected
-                      ? `${surface} border-l-[#B59A73]`
-                      : `border-l-transparent ${
-                          isLight
-                            ? "hover:bg-[#ECE5DD]/55"
-                            : "hover:bg-[#121214]/65"
-                        }`
+                      ? raisedBg
+                      : isLight
+                      ? "hover:bg-[#F4F4F5]/60"
+                      : "hover:bg-[#232325]/60"
                   }`}
                 >
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-r ${accentBg}`}
+                    />
+                  )}
+
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                       <div className="flex items-center gap-2 min-w-0">
                         <span
-                          className={`font-mono text-xs font-semibold tabular-nums ${accentText}`}
+                          className={`font-mono text-xs font-medium tabular-nums ${
+                            isSelected ? accentText : muted
+                          }`}
                         >
                           0{idx + 1}
                         </span>
@@ -171,21 +193,23 @@ export default function ShippedSystemsShowcase({
                           {project.category}
                         </span>
                       </div>
-                      <span className="font-mono text-xs font-semibold tabular-nums shrink-0">
+                      <span className="font-mono text-xs font-medium tabular-nums shrink-0">
                         {project.impactBadge}
                       </span>
                     </div>
 
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em]">
+                      <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em]">
                         {project.title}
                       </h3>
-                      <span className={`font-mono text-xs tabular-nums shrink-0 ${muted}`}>
+                      <span
+                        className={`font-mono text-xs tabular-nums shrink-0 ${muted}`}
+                      >
                         {slideCount} views
                       </span>
                     </div>
 
-                    <p className={`text-xs sm:text-sm leading-relaxed ${bodyInk}`}>
+                    <p className={`text-xs sm:text-sm leading-relaxed ${secondary}`}>
                       {project.tagline}
                     </p>
                   </div>
@@ -196,21 +220,28 @@ export default function ShippedSystemsShowcase({
         </ul>
 
         {/* Active System Brief */}
-        <div className={`border ${rule} ${surface} p-5 sm:p-6 space-y-4`}>
-          <div className={`flex items-center justify-between pb-3 border-b font-mono text-xs ${rule}`}>
-            <span className={`font-semibold ${accentText}`}>
+        <div className={`rounded-2xl border ${rule} ${cardBg} p-5 sm:p-6 space-y-4`}>
+          <div
+            className={`flex items-center justify-between pb-3 border-b font-mono text-xs ${rule}`}
+          >
+            <span className={`font-medium ${accentText}`}>
               System brief · {activeProject.title}
             </span>
             <span className={`tabular-nums ${muted}`}>{activeProject.year}</span>
           </div>
 
-          <p className={`text-sm leading-relaxed ${bodyInk}`}>
+          <p className={`text-sm leading-relaxed ${secondary}`}>
             {activeProject.plainSummary}
           </p>
 
-          <div className={`grid grid-cols-1 sm:grid-cols-3 border divide-y sm:divide-y-0 sm:divide-x ${rule} ${divideRule}`}>
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-3 rounded-xl border overflow-hidden divide-y sm:divide-y-0 sm:divide-x ${rule} ${divideRule} ${frameBg}`}
+          >
             {activeProject.stats.map((st) => (
-              <div key={st.label} className="p-2.5 sm:p-3 flex items-center justify-between sm:block gap-2">
+              <div
+                key={st.label}
+                className="p-3 flex items-center justify-between sm:block gap-2"
+              >
                 <span className={`font-mono text-xs block ${muted}`}>
                   {st.label}
                 </span>
@@ -225,7 +256,7 @@ export default function ShippedSystemsShowcase({
             {activeProject.tech.slice(0, 6).map((tag) => (
               <span
                 key={tag}
-                className={`px-2 py-0.5 border font-mono text-xs ${rule} ${muted}`}
+                className={`px-2.5 py-1 rounded-md border font-mono text-xs ${rule} ${raisedBg} ${secondary}`}
               >
                 {tag}
               </span>
@@ -236,9 +267,9 @@ export default function ShippedSystemsShowcase({
             <button
               type="button"
               onClick={() => onInspectProject(activeProject)}
-              className="px-3.5 py-2 bg-[#B59A73] hover:bg-[#c5ab85] text-[#1A1A1A] font-mono text-xs font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer"
+              className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${primaryBtn}`}
             >
-              Read Case Study
+              Read case study
             </button>
             {activeProject.links?.map((lk) => (
               <a
@@ -246,7 +277,9 @@ export default function ShippedSystemsShowcase({
                 href={lk.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 px-3 py-2 border font-mono text-xs uppercase tracking-[0.06em] transition-colors ${rule} hover:border-[#B59A73]`}
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${rule} ${
+                  isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
+                }`}
               >
                 <ProjectLinkIcon kind={lk.kind} />
                 <span>{lk.label}</span>
@@ -258,7 +291,7 @@ export default function ShippedSystemsShowcase({
 
       {/* Right 7-col: Orthogonal Specimen Frame & 5-Slide Contact Sheet */}
       <div
-        className={`lg:col-span-7 border ${rule} ${surface}`}
+        className={`lg:col-span-7 rounded-2xl border overflow-hidden ${rule} ${cardBg}`}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
             e.preventDefault();
@@ -274,11 +307,15 @@ export default function ShippedSystemsShowcase({
           className={`px-4 sm:px-5 py-3 border-b ${rule} flex flex-wrap items-center justify-between gap-3`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="h-2 w-2 bg-[#B59A73] shrink-0" aria-hidden="true" />
-            <span className="font-mono text-xs font-semibold tabular-nums truncate">
-              {activeSlide.indexLabel} / 0{SYSTEM_SLIDES.length} — {activeSlide.title}
+            <span
+              className={`h-2 w-2 rounded-full shrink-0 ${accentBg}`}
+              aria-hidden="true"
+            />
+            <span className="font-mono text-xs font-medium tabular-nums truncate">
+              {activeSlide.indexLabel} / 0{SYSTEM_SLIDES.length} —{" "}
+              {activeSlide.title}
             </span>
-            <span className={`hidden sm:inline font-mono text-xs truncate ${muted}`}>
+            <span className={`hidden sm:inline text-xs truncate ${muted}`}>
               · {activeSlide.subtitle}
             </span>
           </div>
@@ -288,25 +325,31 @@ export default function ShippedSystemsShowcase({
               type="button"
               onClick={() => stepSlide(-1)}
               aria-label="Previous system view"
-              className={`h-8 w-8 border ${rule} flex items-center justify-center transition-colors cursor-pointer hover:border-[#B59A73]`}
+              className={`h-8 w-8 rounded-lg border ${rule} flex items-center justify-center transition-colors cursor-pointer ${
+                isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
+              }`}
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => stepSlide(1)}
               aria-label="Next system view"
-              className={`h-8 w-8 border ${rule} flex items-center justify-center transition-colors cursor-pointer hover:border-[#B59A73]`}
+              className={`h-8 w-8 rounded-lg border ${rule} flex items-center justify-center transition-colors cursor-pointer ${
+                isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
+              }`}
             >
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => onInspectProject(activeProject)}
-              className={`ml-1 inline-flex items-center gap-1.5 px-3 h-8 border ${rule} hover:border-[#B59A73] font-mono text-xs font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer`}
+              className={`ml-1 inline-flex items-center gap-1.5 px-3 h-8 rounded-lg border ${rule} text-xs font-medium transition-colors cursor-pointer ${
+                isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
+              }`}
             >
               <span>Inspect</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -317,8 +360,8 @@ export default function ShippedSystemsShowcase({
             className={`${
               activeSlide.kind === "image"
                 ? "aspect-[16/10]"
-                : "min-h-[236px] sm:min-h-0 sm:aspect-[16/10]"
-            } w-full border ${rule} ${frameBg} overflow-hidden relative`}
+                : "min-h-[240px] sm:min-h-0 sm:aspect-[16/10]"
+            } w-full rounded-xl border ${rule} ${frameBg} overflow-hidden relative`}
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -327,7 +370,7 @@ export default function ShippedSystemsShowcase({
                 animate={{ opacity: 1 }}
                 exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
                 transition={{
-                  duration: prefersReducedMotion ? 0 : 0.18,
+                  duration: prefersReducedMotion ? 0 : 0.16,
                   ease: TRANSITION_EASE,
                 }}
                 className="w-full h-full"
@@ -342,21 +385,19 @@ export default function ShippedSystemsShowcase({
                     className="w-full h-full object-cover object-top block"
                   />
                 ) : activeSlide.kind === "pillsync-ocr" ? (
-                  <div className="w-full h-full p-3.5 sm:p-7 flex flex-col justify-between gap-3">
+                  <div className="w-full h-full p-4 sm:p-6 flex flex-col justify-between gap-3">
                     <div
-                      className={`flex flex-wrap items-center justify-between gap-2 pb-2 border-b font-mono text-xs ${rule}`}
+                      className={`flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b font-mono text-xs ${rule}`}
                     >
-                      <span className={muted}>
-                        Rx Vision · Blur check
-                      </span>
-                      <span className={`font-semibold tabular-nums ${accentText}`}>
+                      <span className={muted}>Rx Vision · Blur check</span>
+                      <span className={`font-medium tabular-nums ${accentText}`}>
                         Numeric lock · 100%
                       </span>
                     </div>
 
-                    <div className="space-y-2 my-auto font-mono text-xs">
+                    <div className="space-y-2.5 my-auto font-mono text-xs">
                       <div
-                        className={`p-2.5 sm:p-3 border ${rule} ${surface} flex items-center justify-between gap-3 tabular-nums`}
+                        className={`p-3 rounded-lg border ${rule} ${cardBg} flex items-center justify-between gap-3 tabular-nums`}
                       >
                         <div className="min-w-0">
                           <span className="font-semibold block truncate">
@@ -372,7 +413,7 @@ export default function ShippedSystemsShowcase({
                       </div>
 
                       <div
-                        className={`hidden sm:flex p-3 border ${rule} items-center justify-between gap-3 tabular-nums`}
+                        className={`hidden sm:flex p-3 rounded-lg border ${rule} items-center justify-between gap-3 tabular-nums`}
                       >
                         <div className="min-w-0">
                           <span className="font-semibold block truncate">
@@ -387,14 +428,14 @@ export default function ShippedSystemsShowcase({
                     </div>
 
                     <div
-                      className={`pt-2 border-t ${rule} flex flex-wrap items-center justify-between gap-2`}
+                      className={`pt-2.5 border-t ${rule} flex flex-wrap items-center justify-between gap-2`}
                     >
                       <div className="flex flex-wrap gap-1.5 font-mono text-xs">
                         {["EN", "HI", "UR (RTL)", "TE", "BN", "MR", "TA"].map(
                           (lang) => (
                             <span
                               key={lang}
-                              className={`px-1.5 sm:px-2 py-0.5 border ${rule} ${muted}`}
+                              className={`px-2 py-0.5 rounded-md border ${rule} ${raisedBg} ${secondary}`}
                             >
                               {lang}
                             </span>
@@ -407,33 +448,33 @@ export default function ShippedSystemsShowcase({
                     </div>
                   </div>
                 ) : (
-                  <div className="w-full h-full p-3.5 sm:p-7 flex flex-col justify-between gap-3">
+                  <div className="w-full h-full p-4 sm:p-6 flex flex-col justify-between gap-3">
                     <div
-                      className={`flex items-center justify-between pb-2 border-b font-mono text-xs ${rule}`}
+                      className={`flex items-center justify-between pb-2.5 border-b font-mono text-xs ${rule}`}
                     >
                       <span className={muted}>Offline Android Runtime</span>
-                      <span className={`font-semibold tabular-nums ${accentText}`}>
+                      <span className={`font-medium tabular-nums ${accentText}`}>
                         v1.6 Signed APK
                       </span>
                     </div>
 
-                    <div className="space-y-2 my-auto font-mono text-xs">
+                    <div className="space-y-2.5 my-auto font-mono text-xs">
                       <div
-                        className={`px-2.5 sm:px-3 py-2 border ${rule} ${surface} flex items-center justify-between gap-3`}
+                        className={`px-3 py-2.5 rounded-lg border ${rule} ${cardBg} flex items-center justify-between gap-3`}
                       >
                         <span>IndexedDB Store</span>
-                        <span className={`font-semibold ${accentText}`}>
+                        <span className={`font-medium ${accentText}`}>
                           Offline-first
                         </span>
                       </div>
                       <div
-                        className={`px-2.5 sm:px-3 py-2 border ${rule} flex items-center justify-between gap-3 tabular-nums`}
+                        className={`px-3 py-2.5 rounded-lg border ${rule} flex items-center justify-between gap-3 tabular-nums`}
                       >
                         <span>Capacitor 8 Alarms</span>
                         <span className={muted}>08:00 · 20:00</span>
                       </div>
                       <div
-                        className={`hidden sm:flex px-3 py-2.5 border ${rule} items-center justify-between gap-3`}
+                        className={`hidden sm:flex px-3 py-2.5 rounded-lg border ${rule} items-center justify-between gap-3`}
                       >
                         <span>Document Ingestion</span>
                         <span className={muted}>Camera · HEIC · PDF</span>
@@ -441,7 +482,7 @@ export default function ShippedSystemsShowcase({
                     </div>
 
                     <div
-                      className={`pt-2 border-t font-mono text-xs flex items-center justify-between ${rule} ${muted}`}
+                      className={`pt-2.5 border-t font-mono text-xs flex items-center justify-between ${rule} ${muted}`}
                     >
                       <span>com.pillsync.app</span>
                       <span>HEIC · PDF</span>
@@ -453,7 +494,7 @@ export default function ShippedSystemsShowcase({
           </div>
         </div>
 
-        {/* Bottom 5-Cell Hairline Contact Sheet Selector */}
+        {/* Bottom 5-Cell Contact Sheet Selector */}
         <div
           className={`grid grid-cols-2 sm:grid-cols-5 border-t ${rule} ${divideRule} sm:divide-x`}
           role="tablist"
@@ -472,26 +513,30 @@ export default function ShippedSystemsShowcase({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActiveSlideIndex(idx)}
-                className={`p-3 text-left transition-colors cursor-pointer border-t-2 ${mobileBorders} ${
+                className={`relative p-3 text-left transition-colors cursor-pointer ${mobileBorders} ${
                   selected
-                    ? `${frameBg} border-t-[#B59A73]`
-                    : `border-t-transparent ${
-                        isLight
-                          ? "hover:bg-[#F5EFEB]/55"
-                          : "hover:bg-[#09090B]/60"
-                      }`
+                    ? raisedBg
+                    : isLight
+                    ? "hover:bg-[#F4F4F5]/55"
+                    : "hover:bg-[#232325]/55"
                 }`}
               >
+                {selected && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 left-0 right-0 h-[2px] ${accentBg}`}
+                  />
+                )}
                 <span
                   className={`font-mono text-xs block tabular-nums ${
-                    selected ? `font-semibold ${accentText}` : muted
+                    selected ? `font-medium ${accentText}` : muted
                   }`}
                 >
                   {slide.indexLabel}
                 </span>
                 <span
-                  className={`font-mono text-xs block truncate mt-0.5 ${
-                    selected ? "font-semibold" : muted
+                  className={`text-xs block truncate mt-0.5 ${
+                    selected ? "font-medium" : secondary
                   }`}
                 >
                   {slide.shortLabel}

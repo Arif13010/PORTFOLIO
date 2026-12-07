@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
-  --paper-bg: #f5efeb;
-  --paper-surface: #ece5dd;
-  --paper-ink: #1a1a1a;
-  --paper-muted: rgba(26, 26, 26, 0.65);
-  --paper-rule: rgba(26, 26, 26, 0.14);
-  --accent: #b59a73;
-  --scrollbar-thumb: rgba(26, 26, 26, 0.28);
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --raised: #f4f4f5;
+  --ink: #171717;
+  --ink-secondary: #525252;
+  --ink-muted: #737373;
+  --rule: rgba(23, 23, 23, 0.09);
+  --accent: #2563eb;
+  --scrollbar-thumb: rgba(23, 23, 23, 0.22);
 }
 
 html {
@@ -26,22 +27,17 @@ body {
   font-family: var(--font-sans);
   max-width: 100%;
   overflow-x: clip;
-  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.pf-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.035;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :focus-visible {
-  outline: 2px solid #b59a73;
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background-color: #b59a73;
-  color: #1a1a1a;
+  background-color: #2563eb;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
@@ -54,35 +50,14 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b59a73;
-}
-
-@keyframes marqueeScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 36s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
+  background: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none !important;
-  }
   html {
     scroll-behavior: auto;
   }
@@ -91,7 +66,7 @@ body {
 @media print {
   body {
     background: #ffffff !important;
-    color: #1a1a1a !important;
+    color: #171717 !important;
   }
   .no-print {
     display: none !important;
@@ -103,7 +78,7 @@ body {
     box-shadow: none !important;
     border: none !important;
     background: #ffffff !important;
-    color: #1a1a1a !important;
+    color: #171717 !important;
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;

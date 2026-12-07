@@ -33,10 +33,14 @@ export default function App() {
     document.documentElement.style.colorScheme = theme;
     document.documentElement.style.setProperty(
       "--scrollbar-thumb",
-      isLight ? "rgba(26, 26, 26, 0.28)" : "rgba(245, 239, 235, 0.28)"
+      isLight ? "rgba(23, 23, 23, 0.22)" : "rgba(237, 237, 237, 0.22)"
     );
-    document.body.style.backgroundColor = isLight ? "#F5EFEB" : "#09090B";
-    document.body.style.color = isLight ? "#1A1A1A" : "#F5EFEB";
+    document.documentElement.style.setProperty(
+      "--accent",
+      isLight ? "#2563eb" : "#60a5fa"
+    );
+    document.body.style.backgroundColor = isLight ? "#FAFAFA" : "#141415";
+    document.body.style.color = isLight ? "#171717" : "#EDEDED";
   }, [theme, isLight]);
 
   useEffect(() => {
@@ -103,12 +107,9 @@ export default function App() {
   return (
     <div
       className={`relative isolate min-h-screen w-full max-w-full overflow-x-clip transition-colors duration-200 ${
-        isLight ? "bg-[#F5EFEB] text-[#1A1A1A]" : "bg-[#09090B] text-[#F5EFEB]"
+        isLight ? "bg-[#FAFAFA] text-[#171717]" : "bg-[#141415] text-[#EDEDED]"
       }`}
     >
-      {/* Subtle Editorial Paper/Obsidian Grain Overlay (opacity: 0.035) */}
-      <div className="no-print fixed inset-0 pointer-events-none z-0 pf-grain" aria-hidden="true" />
-
       <PortfolioUI
         theme={theme}
         onToggleTheme={toggleTheme}
