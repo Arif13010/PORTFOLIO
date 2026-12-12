@@ -141,7 +141,6 @@ export const PROJECTS: Project[] = [
       "Combines server-side Gemini Vision OCR with client-side Tesseract.js fallback, template-first regional translation, IndexedDB persistence, and native Android notifications.",
     challenge:
       "Patients and elderly caregivers struggle to interpret handwritten prescriptions or verify exact medicine dosages across Indian regional scripts.",
-    // TODO: Add screenshot file public/projects/pillsync.png (1600x1000)
     image: "/projects/pillsync.png",
     imageAlt: "PillSync Android prescription OCR scanner and 7-language dosage breakdown",
     tech: [

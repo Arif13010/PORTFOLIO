@@ -8,15 +8,15 @@
 }
 
 :root {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --raised: #f4f4f5;
-  --ink: #171717;
-  --ink-secondary: #525252;
-  --ink-muted: #737373;
-  --rule: rgba(23, 23, 23, 0.09);
-  --accent: #2563eb;
-  --scrollbar-thumb: rgba(23, 23, 23, 0.22);
+  --bg: #f4f1ea;
+  --surface: #faf8f4;
+  --raised: #eae5dc;
+  --ink: #0d0d0c;
+  --ink-secondary: #5a554e;
+  --ink-muted: #6e685f;
+  --rule: rgba(13, 13, 12, 0.1);
+  --accent: #c9340e;
+  --scrollbar-thumb: rgba(13, 13, 12, 0.22);
 }
 
 html {
@@ -38,8 +38,8 @@ body {
 }
 
 ::selection {
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: #ff4d1f;
+  color: #0d0d0c;
 }
 
 ::-webkit-scrollbar {
@@ -68,7 +68,7 @@ body {
 @media print {
   body {
     background: #ffffff !important;
-    color: #171717 !important;
+    color: #0d0d0c !important;
   }
   .no-print {
     display: none !important;

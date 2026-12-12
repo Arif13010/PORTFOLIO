@@ -13,7 +13,7 @@ export default function App() {
     } catch {
       // Ignore storage access errors
     }
-    return "light";
+    return "dark";
   });
 
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -33,14 +33,14 @@ export default function App() {
     document.documentElement.style.colorScheme = theme;
     document.documentElement.style.setProperty(
       "--scrollbar-thumb",
-      isLight ? "rgba(23, 23, 23, 0.22)" : "rgba(237, 237, 237, 0.22)"
+      isLight ? "rgba(13, 13, 12, 0.22)" : "rgba(244, 241, 234, 0.22)"
     );
     document.documentElement.style.setProperty(
       "--accent",
-      isLight ? "#2563eb" : "#60a5fa"
+      isLight ? "#C9340E" : "#FF4D1F"
     );
-    document.body.style.backgroundColor = isLight ? "#FAFAFA" : "#141415";
-    document.body.style.color = isLight ? "#171717" : "#EDEDED";
+    document.body.style.backgroundColor = isLight ? "#FAFAFA" : "#09090B";
+    document.body.style.color = isLight ? "#18181B" : "#F4F4F5";
   }, [theme, isLight]);
 
   useEffect(() => {
@@ -107,7 +107,7 @@ export default function App() {
   return (
     <div
       className={`relative isolate min-h-screen w-full max-w-full overflow-x-clip transition-colors duration-200 ${
-        isLight ? "bg-[#FAFAFA] text-[#171717]" : "bg-[#141415] text-[#EDEDED]"
+        isLight ? "bg-[#FAFAFA] text-[#18181B]" : "bg-[#09090B] text-[#F4F4F5]"
       }`}
     >
       <PortfolioUI

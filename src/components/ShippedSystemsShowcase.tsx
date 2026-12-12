@@ -61,8 +61,10 @@ export const SYSTEM_SLIDES: SystemSpecimenSlide[] = [
     indexLabel: "04",
     shortLabel: "Rx OCR",
     title: "PillSync OCR",
-    subtitle: "Gemini Vision + Tesseract.js fallback",
-    kind: "pillsync-ocr",
+    subtitle: "7-language prescription decoder & routine",
+    kind: "image",
+    image: "/projects/pillsync.png",
+    imageAlt: "PillSync prescription decoder and 7-language dosage routine dashboard",
   },
   {
     id: "pillsync-offline",
@@ -106,20 +108,20 @@ export default function ShippedSystemsShowcase({
   const activeProject =
     projects.find((p) => p.id === activeSlide.projectId) || projects[0];
 
-  const rule = isLight ? "border-[#171717]/10" : "border-[#EDEDED]/10";
-  const divideRule = isLight ? "divide-[#171717]/10" : "divide-[#EDEDED]/10";
+  const rule = isLight ? "border-[#0D0D0C]/10" : "border-[#F4F1EA]/10";
+  const divideRule = isLight ? "divide-[#0D0D0C]/10" : "divide-[#F4F1EA]/10";
   const cardBg = isLight
-    ? "bg-[#FFFFFF] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-    : "bg-[#19191B]";
-  const raisedBg = isLight ? "bg-[#F4F4F5]" : "bg-[#232325]";
-  const frameBg = isLight ? "bg-[#FAFAFA]" : "bg-[#141415]";
-  const secondary = isLight ? "text-[#525252]" : "text-[#A1A1A6]";
-  const muted = isLight ? "text-[#737373]" : "text-[#85858B]";
-  const accentText = isLight ? "text-[#2563EB]" : "text-[#60A5FA]";
-  const accentBg = isLight ? "bg-[#2563EB]" : "bg-[#3B82F6]";
+    ? "bg-[#FAF8F4] shadow-[0_1px_2px_rgba(13,13,12,0.04)]"
+    : "bg-[#161614]";
+  const raisedBg = isLight ? "bg-[#EAE5DC]" : "bg-[#21201D]";
+  const frameBg = isLight ? "bg-[#F4F1EA]" : "bg-[#0D0D0C]";
+  const secondary = isLight ? "text-[#5A554E]" : "text-[#A8A298]";
+  const muted = isLight ? "text-[#6E685F]" : "text-[#8C867C]";
+  const accentText = isLight ? "text-[#C9340E]" : "text-[#FF4D1F]";
+  const accentBg = isLight ? "bg-[#FF4D1F]" : "bg-[#FF4D1F]";
   const primaryBtn = isLight
-    ? "bg-[#171717] hover:bg-[#2E2E2E] text-[#FFFFFF]"
-    : "bg-[#EDEDED] hover:bg-[#FFFFFF] text-[#141415] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]";
+    ? "bg-[#0D0D0C] hover:bg-[#242320] text-[#F4F1EA]"
+    : "bg-[#F4F1EA] hover:bg-[#FFFFFF] text-[#0D0D0C] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]";
 
   const selectProject = (projectId: string) => {
     if (activeSlide.projectId === projectId) return;
@@ -278,7 +280,7 @@ export default function ShippedSystemsShowcase({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${rule} ${
-                  isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
+                  isLight ? "hover:bg-[#EAE5DC]" : "hover:bg-[#21201D]"
                 }`}
               >
                 <ProjectLinkIcon kind={lk.kind} />
@@ -326,7 +328,7 @@ export default function ShippedSystemsShowcase({
               onClick={() => stepSlide(-1)}
               aria-label="Previous system view"
               className={`h-8 w-8 rounded-lg border ${rule} flex items-center justify-center transition-colors cursor-pointer ${
-                isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
+                isLight ? "hover:bg-[#EAE5DC]" : "hover:bg-[#21201D]"
               }`}
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -336,7 +338,7 @@ export default function ShippedSystemsShowcase({
               onClick={() => stepSlide(1)}
               aria-label="Next system view"
               className={`h-8 w-8 rounded-lg border ${rule} flex items-center justify-center transition-colors cursor-pointer ${
-                isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
+                isLight ? "hover:bg-[#EAE5DC]" : "hover:bg-[#21201D]"
               }`}
             >
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -345,7 +347,7 @@ export default function ShippedSystemsShowcase({
               type="button"
               onClick={() => onInspectProject(activeProject)}
               className={`ml-1 inline-flex items-center gap-1.5 px-3 h-8 rounded-lg border ${rule} text-xs font-medium transition-colors cursor-pointer ${
-                isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
+                isLight ? "hover:bg-[#EAE5DC]" : "hover:bg-[#21201D]"
               }`}
             >
               <span>Inspect</span>

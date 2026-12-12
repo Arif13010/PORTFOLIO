@@ -42,7 +42,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             <div className="no-print sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#FAFAFA] border-b border-[#171717]/10">
               <div className="flex items-center gap-2 font-mono text-xs min-w-0">
                 <span
-                  className="h-2 w-2 rounded-full bg-[#2563EB] shrink-0"
+                  className="h-2 w-2 rounded-full bg-[#FF4D1F] shrink-0"
                   aria-hidden="true"
                 />
                 <span className="truncate text-[#525252]">
@@ -91,7 +91,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <span>{PROFILE.location}</span>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="hover:text-[#2563EB]"
+                    className="hover:text-[#C9340E]"
                   >
                     {PROFILE.email}
                   </a>
@@ -99,7 +99,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     href={PROFILE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#2563EB]"
+                    className="hover:text-[#C9340E]"
                   >
                     github.com/{PROFILE.handle}
                   </a>
@@ -150,7 +150,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                           <span className="text-sm font-semibold">
                             {proj.title}
                           </span>
-                          <span className="font-mono text-xs font-medium text-[#2563EB]">
+                          <span className="font-mono text-xs font-medium text-[#C9340E]">
                             {proj.impactBadge}
                           </span>
                         </div>
@@ -168,7 +168,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                             className="text-xs text-[#525252] flex items-start gap-2"
                           >
                             <span
-                              className="font-mono text-[#2563EB]"
+                              className="font-mono text-[#C9340E]"
                               aria-hidden="true"
                             >
                               -
@@ -189,7 +189,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                                 href={l.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-mono text-xs text-[#171717] hover:text-[#2563EB]"
+                                className="inline-flex items-center gap-1 font-mono text-xs text-[#171717] hover:text-[#C9340E]"
                               >
                                 <span>{l.label}</span>
                                 <ExternalLink

@@ -31,12 +31,12 @@ export default function ProjectMediaFrame({
   }, [project.id, project.image, project.video]);
 
   const borderClass = isLight
-    ? "border-[#171717]/10 bg-[#FFFFFF]"
-    : "border-[#EDEDED]/10 bg-[#141415]";
-  const ruleClass = isLight ? "border-[#171717]/10" : "border-[#EDEDED]/10";
-  const raisedSurface = isLight ? "bg-[#F4F4F5]" : "bg-[#232325]";
-  const mutedClass = isLight ? "text-[#737373]" : "text-[#85858B]";
-  const accentText = isLight ? "text-[#2563EB]" : "text-[#60A5FA]";
+    ? "border-[#0D0D0C]/10 bg-[#FAF8F4]"
+    : "border-[#F4F1EA]/10 bg-[#0D0D0C]";
+  const ruleClass = isLight ? "border-[#0D0D0C]/10" : "border-[#F4F1EA]/10";
+  const raisedSurface = isLight ? "bg-[#EAE5DC]" : "bg-[#21201D]";
+  const mutedClass = isLight ? "text-[#6E685F]" : "text-[#8C867C]";
+  const accentText = isLight ? "text-[#C9340E]" : "text-[#FF4D1F]";
 
   const gallery =
     project.gallery && project.gallery.length > 0 ? project.gallery : null;
@@ -104,8 +104,8 @@ export default function ProjectMediaFrame({
                   className={`px-3 py-1.5 rounded-lg border font-mono text-xs transition-colors cursor-pointer ${
                     isSelected
                       ? isLight
-                        ? "border-[#171717] bg-[#171717] text-[#FFFFFF] font-medium"
-                        : "border-[#EDEDED] bg-[#EDEDED] text-[#141415] font-medium"
+                        ? "border-[#0D0D0C] bg-[#0D0D0C] text-[#F4F1EA] font-medium"
+                        : "border-[#F4F1EA] bg-[#F4F1EA] text-[#0D0D0C] font-medium"
                       : `${ruleClass} ${mutedClass} hover:text-current`
                   }`}
                 >
@@ -224,7 +224,7 @@ export default function ProjectMediaFrame({
         <span className={mutedClass}>{project.category}</span>
         <span
           className={`h-2 w-2 rounded-full ${
-            isLight ? "bg-[#2563EB]" : "bg-[#3B82F6]"
+            isLight ? "bg-[#FF4D1F]" : "bg-[#FF4D1F]"
           }`}
           aria-hidden="true"
         />

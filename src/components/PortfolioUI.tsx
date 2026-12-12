@@ -1,11 +1,10 @@
-import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import { motion, useInView } from "motion/react";
 import {
   ArrowUpRight,
   Check,
   Copy,
   Download,
-  FileText,
   Github,
   Mail,
   Moon,
@@ -22,7 +21,8 @@ import {
 import ProjectModal from "./ProjectModal";
 import ResumeModal from "./ResumeModal";
 import HelioHero from "./HelioHero";
-import ShippedSystemsShowcase from "./ShippedSystemsShowcase";
+import PortfolioBackground from "./PortfolioBackground";
+import AnimatedCursor from "./AnimatedCursor";
 
 interface PortfolioUIProps {
   theme: "light" | "dark";
@@ -37,7 +37,73 @@ interface PortfolioUIProps {
   onCloseResume: () => void;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+interface SectionHeaderProps {
+  id: string;
+  title: string;
+  indexLabel?: string;
+  mutedClass: string;
+  prefersReducedMotion: boolean;
+  large?: boolean;
+}
+
+function SectionHeader({
+  id,
+  title,
+  indexLabel,
+  mutedClass,
+  prefersReducedMotion,
+  large = false,
+}: SectionHeaderProps) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rowRef, { once: true, amount: 0.1 });
+  const shown = prefersReducedMotion || inView;
+
+  return (
+    <div ref={rowRef} className="flex items-baseline justify-between gap-4">
+      <div className="overflow-hidden">
+        <motion.h2
+          id={id}
+          initial={prefersReducedMotion ? false : { y: "100%", opacity: 0 }}
+          animate={shown ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.5,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className={
+            large
+              ? "text-3xl sm:text-4xl font-medium tracking-[-0.025em]"
+              : "text-2xl sm:text-3xl font-medium tracking-[-0.02em]"
+          }
+        >
+          {title}
+          <span className="text-[#FF4D1F]">.</span>
+        </motion.h2>
+      </div>
+
+      {indexLabel && (
+        <div className="flex items-center gap-2 shrink-0">
+          <motion.svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+            initial={prefersReducedMotion ? false : { rotate: 0 }}
+            animate={shown ? { rotate: 180 } : { rotate: 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.7,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={mutedClass}
+          >
+            <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.2" />
+          </motion.svg>
+          <span className={`font-mono text-xs ${mutedClass}`}>{indexLabel}</span>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function PortfolioUI({
   theme,
@@ -51,30 +117,26 @@ export default function PortfolioUI({
   onOpenResume,
   onCloseResume,
 }: PortfolioUIProps) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const isLight = theme === "light";
-  const showStickyHeader = scrollProgress >= 0.14 || activeSectionIndex > 0;
 
-  // Technical Graphite & Paper neutral ramp + Cobalt accent
-  const rule = isLight ? "border-[#171717]/10" : "border-[#EDEDED]/10";
-  const divideRule = isLight ? "divide-[#171717]/10" : "divide-[#EDEDED]/10";
-  const secondary = isLight ? "text-[#525252]" : "text-[#A1A1A6]";
-  const muted = isLight ? "text-[#737373]" : "text-[#85858B]";
-  const accentText = isLight ? "text-[#2563EB]" : "text-[#60A5FA]";
-  const accentBg = isLight ? "bg-[#2563EB]" : "bg-[#3B82F6]";
-  const cardBg = isLight
-    ? "bg-[#FFFFFF] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-    : "bg-[#19191B]";
-  const raisedBg = isLight ? "bg-[#F4F4F5]" : "bg-[#232325]";
-  const pageBg = isLight ? "bg-[#FAFAFA]" : "bg-[#141415]";
-  const headerBg = isLight
-    ? "bg-[#FAFAFA]/92 border-[#171717]/10 backdrop-blur-md"
-    : "bg-[#141415]/92 border-[#EDEDED]/10 backdrop-blur-md";
+  // Calm Obsidian (#09090B) & Paper (#FAFAFA) ramp + subtle Vermilion (#FF4D1F) dot accent
+  const rule = isLight ? "border-[#18181B]/10" : "border-[#F4F4F5]/10";
+  const divideRule = isLight ? "divide-[#18181B]/10" : "divide-[#F4F4F5]/10";
+  const secondary = isLight ? "text-[#52525B]" : "text-[#A1A1AA]";
+  const muted = isLight ? "text-[#71717A]" : "text-[#71717A]";
+  const accentText = isLight ? "text-[#C9340E]" : "text-[#FF4D1F]";
+  const cardBg = isLight ? "bg-[#FFFFFF]" : "bg-[#111114]";
+  const navBarBg = isLight
+    ? "bg-[#FFFFFF]/80 border-[#18181B]/10"
+    : "bg-[#111114]/80 border-[#F4F4F5]/10";
   const primaryBtn = isLight
-    ? "bg-[#171717] hover:bg-[#2E2E2E] text-[#FFFFFF]"
-    : "bg-[#EDEDED] hover:bg-[#FFFFFF] text-[#141415] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]";
+    ? "bg-[#18181B] hover:bg-[#27272A] text-[#FAFAFA]"
+    : "bg-[#F4F4F5] hover:bg-[#FFFFFF] text-[#09090B]";
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -96,57 +158,51 @@ export default function PortfolioUI({
   return (
     <div
       className={`relative z-10 w-full max-w-full overflow-x-clip font-sans ${
-        isLight ? "text-[#171717]" : "text-[#EDEDED]"
+        isLight ? "text-[#18181B]" : "text-[#F4F4F5]"
       }`}
     >
+      <PortfolioBackground
+        isLight={isLight}
+        scrollProgress={scrollProgress}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+      <AnimatedCursor prefersReducedMotion={prefersReducedMotion} />
       {/* Skip to main content */}
       <a
         href="#main-content"
-        className="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#2563EB] focus:text-[#FFFFFF] focus:text-xs focus:font-medium"
+        className="no-print sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#FF4D1F] focus:text-[#09090B] focus:text-xs focus:font-medium"
       >
         Skip to content
       </a>
 
-      {/* Top Scroll Progress Rule */}
+      {/* Minimal Top Scroll Rule */}
       <div
-        className="no-print fixed top-0 left-0 w-full h-[2px] z-[60]"
+        className="no-print fixed top-0 left-0 w-full h-[1px] z-[60]"
         aria-hidden="true"
       >
         <div
-          className={`h-full transition-[width] duration-100 ${accentBg}`}
+          className="h-full bg-[#FF4D1F] transition-[width] duration-100"
           style={{ width: `${Math.round(scrollProgress * 100)}%` }}
         />
       </div>
 
-      {/* Global Sticky Header (appears cleanly once scrolled past the Helio Hero) */}
-      <header
-        aria-hidden={!showStickyHeader}
-        className={`no-print fixed top-0 left-0 w-full z-50 border-b transition-[opacity,transform,background-color] duration-200 ${headerBg} ${
-          showStickyHeader
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-3 pointer-events-none"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-3">
+      {/* Minimal Floating Navbar */}
+      <header className="no-print fixed top-4 left-0 w-full z-50 px-6 sm:px-10 pointer-events-none">
+        <div
+          className={`pointer-events-auto max-w-5xl mx-auto h-12 px-4 rounded-full border backdrop-blur-md flex items-center justify-between gap-4 ${navBarBg}`}
+        >
           <button
             type="button"
             onClick={() => scrollToSection("about")}
             aria-label="Scroll to top of page"
-            className="flex items-center gap-2.5 cursor-pointer text-left min-w-0"
+            className="text-sm font-medium tracking-[-0.01em] cursor-pointer whitespace-nowrap"
           >
-            <span
-              aria-hidden="true"
-              className={`inline-block w-2 h-2 rounded-xs shrink-0 ${accentBg}`}
-            />
-            <span className="text-sm font-semibold tracking-[-0.01em] whitespace-nowrap truncate">
-              {PROFILE.name}
-            </span>
+            Arif<span className="text-[#FF4D1F]">.</span>
           </button>
 
-          {/* Desktop Index Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-6 text-sm"
+            className="hidden md:flex items-center gap-6"
           >
             {SECTIONS.map((sec, idx) => {
               const active = activeSectionIndex === idx;
@@ -155,41 +211,17 @@ export default function PortfolioUI({
                   type="button"
                   key={sec.id}
                   onClick={() => scrollToSection(sec.id)}
-                  className={`relative py-1.5 cursor-pointer transition-colors ${
-                    active
-                      ? "font-medium"
-                      : `${secondary} hover:text-current`
+                  aria-current={active ? "page" : undefined}
+                  className={`text-xs transition-colors cursor-pointer ${
+                    active ? "font-medium text-current" : `${muted} hover:text-current`
                   }`}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <span
-                      className={`font-mono text-xs tabular-nums ${
-                        active ? accentText : muted
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <span>{sec.label}</span>
-                  </span>
-                  {active && (
-                    <motion.div
-                      layoutId={
-                        prefersReducedMotion ? undefined : "navIndexRule"
-                      }
-                      className={`absolute bottom-0 left-0 w-full h-[2px] rounded-full ${accentBg}`}
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0 }
-                          : { duration: 0.2, ease: EASE }
-                      }
-                    />
-                  )}
+                  {sec.label}
                 </button>
               );
             })}
           </nav>
 
-          {/* Utility Controls */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -198,39 +230,35 @@ export default function PortfolioUI({
                 isLight ? "Switch to dark theme" : "Switch to light theme"
               }
               aria-pressed={!isLight}
-              className={`inline-flex items-center gap-1.5 px-3 h-9 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${rule} ${
-                isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-              }`}
+              className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors cursor-pointer ${muted} hover:text-current`}
             >
               {isLight ? (
                 <Moon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               ) : (
                 <Sun className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               )}
-              <span>{isLight ? "Dark" : "Light"}</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenResume}
               aria-label="Open printable resume"
-              className={`inline-flex items-center gap-1.5 px-3.5 h-9 rounded-lg text-xs font-medium transition-colors cursor-pointer ${primaryBtn}`}
+              className={`inline-flex items-center px-3.5 h-8 rounded-full text-xs font-medium transition-colors cursor-pointer ${primaryBtn}`}
             >
-              <FileText
-                className="h-4 w-4"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-              <span>Resume</span>
+              Resume
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile & Tablet Bottom Nav */}
+      {/* Mobile Bottom Nav */}
       <nav
         aria-label="Mobile section navigation"
-        className={`no-print fixed bottom-0 left-0 w-full z-50 lg:hidden flex items-center justify-around border-t py-2 px-1 ${headerBg}`}
+        className={`no-print fixed bottom-0 left-0 w-full z-50 md:hidden flex items-center justify-around border-t py-2.5 px-2 backdrop-blur-md ${
+          isLight
+            ? "bg-[#FAFAFA]/90 border-[#18181B]/10"
+            : "bg-[#09090B]/90 border-[#F4F4F5]/10"
+        }`}
       >
         {SECTIONS.map((sec, idx) => (
           <button
@@ -238,26 +266,12 @@ export default function PortfolioUI({
             key={sec.id}
             onClick={() => scrollToSection(sec.id)}
             className={`px-2 py-1 text-xs cursor-pointer transition-colors ${
-              activeSectionIndex === idx
-                ? `font-semibold ${accentText}`
-                : secondary
+              activeSectionIndex === idx ? `font-medium ${accentText}` : muted
             }`}
           >
             {sec.label}
           </button>
         ))}
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
-          className={`p-1.5 rounded-md cursor-pointer ${secondary}`}
-        >
-          {isLight ? (
-            <Moon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-          ) : (
-            <Sun className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-          )}
-        </button>
       </nav>
 
       <main
@@ -265,109 +279,153 @@ export default function PortfolioUI({
         tabIndex={-1}
         className="no-print w-full max-w-full overflow-x-clip outline-none"
       >
-        {/* SECTION 01: HELIO & CO STYLE 3D REFRACTIVE GLASS & LIQUID-WIPE HERO */}
+        {/* SECTION 01: HERO */}
         <HelioHero
           theme={theme}
-          onToggleTheme={onToggleTheme}
           onOpenResume={onOpenResume}
-          onSelectProject={onSelectProject}
           onScrollToSection={scrollToSection}
-          projects={PROJECTS}
-          prefersReducedMotion={prefersReducedMotion}
         />
 
         {/* SECTION 02: SELECTED WORK */}
         <section
           id="projects"
           aria-labelledby="projects-heading"
-          className={`w-full py-16 sm:py-24 px-4 sm:px-8 lg:px-12 border-t ${rule}`}
+          className={`w-full py-20 sm:py-28 px-6 sm:px-10 border-t ${rule}`}
         >
-          <div className="max-w-7xl mx-auto space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div className="space-y-1.5">
-                <span className={`font-mono text-xs font-medium block ${accentText}`}>
-                  02 / Selected work
-                </span>
-                <h2
-                  id="projects-heading"
-                  className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.12]"
-                >
-                  Shipped systems
-                </h2>
-              </div>
-
-              <span className={`font-mono text-xs tabular-nums ${muted}`}>
-                {PROJECTS.length} public releases · 5 system views
-              </span>
-            </div>
-
-            <ShippedSystemsShowcase
-              projects={PROJECTS}
-              isLight={isLight}
+          <div className="max-w-5xl mx-auto space-y-10">
+            <SectionHeader
+              id="projects-heading"
+              title="Selected work"
+              indexLabel="02"
+              mutedClass={muted}
               prefersReducedMotion={prefersReducedMotion}
-              onInspectProject={onSelectProject}
             />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {PROJECTS.map((project) => {
+                const liveOrApk = project.links.find(
+                  (l) => l.kind === "live" || l.kind === "apk"
+                );
+                const githubLink = project.links.find((l) => l.kind === "github");
+
+                return (
+                  <article
+                    key={project.id}
+                    className={`rounded-2xl border overflow-hidden flex flex-col justify-between ${rule} ${cardBg}`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      aria-label={`Inspect ${project.title} case study`}
+                      className={`aspect-[16/10] w-full border-b overflow-hidden block cursor-pointer group ${rule} ${
+                        isLight ? "bg-[#F4F4F5]" : "bg-[#18181B]"
+                      }`}
+                    >
+                      <img
+                        src={project.image || "/projects/rigforge-ai.png"}
+                        alt={project.imageAlt || project.title}
+                        width={1600}
+                        height={1000}
+                        loading="lazy"
+                        className={`w-full h-full transition-transform duration-300 group-hover:scale-[1.02] ${
+                          project.id === "pillsync"
+                            ? "object-contain p-3"
+                            : "object-cover object-top"
+                        }`}
+                      />
+                    </button>
+
+                    <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                      <div className="space-y-2">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h3 className="text-lg font-medium">{project.title}</h3>
+                          <span className={`font-mono text-xs tabular-nums ${muted}`}>
+                            {project.year}
+                          </span>
+                        </div>
+                        <p className={`text-sm leading-relaxed ${secondary}`}>
+                          {project.plainSummary}
+                        </p>
+                      </div>
+
+                      <div className={`pt-4 border-t flex items-center justify-between gap-3 text-xs ${rule}`}>
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="inline-flex items-center gap-1 font-medium hover:opacity-75 transition-opacity cursor-pointer"
+                        >
+                          <span>Case study</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        </button>
+
+                        <div className={`flex items-center gap-4 ${secondary}`}>
+                          {liveOrApk && (
+                            <a
+                              href={liveOrApk.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 hover:text-current transition-colors"
+                            >
+                              {liveOrApk.kind === "apk" ? (
+                                <Download className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                              ) : (
+                                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                              )}
+                              <span>
+                                {liveOrApk.kind === "apk" ? "APK v1.6" : "Live"}
+                              </span>
+                            </a>
+                          )}
+                          {githubLink && (
+                            <a
+                              href={githubLink.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 hover:text-current transition-colors"
+                            >
+                              <Github className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                              <span>Source</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
 
-        {/* SECTION 03: CAPABILITIES (2x2 GRID) */}
+        {/* SECTION 03: CAPABILITIES */}
         <section
           id="tech"
           aria-labelledby="tech-heading"
-          className={`w-full py-16 sm:py-24 px-4 sm:px-8 lg:px-12 border-t ${rule}`}
+          className={`w-full py-20 sm:py-28 px-6 sm:px-10 border-t ${rule}`}
         >
-          <div className="max-w-7xl mx-auto space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-1.5">
-                <span className={`font-mono text-xs font-medium block ${accentText}`}>
-                  03 / Capabilities
-                </span>
-                <h2
-                  id="tech-heading"
-                  className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.12]"
-                >
-                  Engineering stack
-                </h2>
-              </div>
-              <p className={`text-sm max-w-md ${secondary}`}>
-                Every runtime, validation rule, and packaging target listed here
-                comes directly from shipped codebases on GitHub.
-              </p>
-            </div>
+          <div className="max-w-5xl mx-auto space-y-10">
+            <SectionHeader
+              id="tech-heading"
+              title="Stack"
+              indexLabel="03"
+              mutedClass={muted}
+              prefersReducedMotion={prefersReducedMotion}
+            />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {SKILL_PILLARS.map((pillar, idx) => {
+            <div className={`border-y divide-y ${rule} ${divideRule}`}>
+              {SKILL_PILLARS.map((pillar) => {
                 const cleanTitle = pillar.title.replace(/^\d+\s*\/\s*/, "");
                 return (
                   <div
                     key={pillar.id}
-                    className={`rounded-2xl border p-6 space-y-4 ${rule} ${cardBg}`}
+                    className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-base sm:text-lg font-semibold tracking-[-0.01em]">
-                        {cleanTitle}
-                      </h3>
-                      <span
-                        className={`font-mono text-xs tabular-nums ${accentText}`}
-                      >
-                        0{idx + 1}
-                      </span>
-                    </div>
-
-                    <p className={`text-sm leading-relaxed ${secondary}`}>
-                      {pillar.description}
+                    <h3 className="md:col-span-5 text-sm sm:text-base font-medium">
+                      {cleanTitle}
+                    </h3>
+                    <p className={`md:col-span-7 font-mono text-xs sm:text-sm ${secondary}`}>
+                      {pillar.tags.join(" · ")}
                     </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {pillar.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className={`px-2.5 py-1 rounded-md border font-mono text-xs ${rule} ${raisedBg} ${secondary}`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                 );
               })}
@@ -375,234 +433,142 @@ export default function PortfolioUI({
           </div>
         </section>
 
-        {/* SECTION 04: CHRONOLOGICAL TIMELINE */}
+        {/* SECTION 04: TIMELINE */}
         <section
           id="milestones"
           aria-labelledby="milestones-heading"
-          className={`w-full py-16 sm:py-24 px-4 sm:px-8 lg:px-12 border-t ${rule}`}
+          className={`w-full py-20 sm:py-28 px-6 sm:px-10 border-t ${rule}`}
         >
-          <div className="max-w-7xl mx-auto space-y-8">
-            <div className="space-y-1.5">
-              <span className={`font-mono text-xs font-medium block ${accentText}`}>
-                04 / Timeline
-              </span>
-              <h2
-                id="milestones-heading"
-                className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.12]"
-              >
-                Education &amp; releases
-              </h2>
-            </div>
+          <div className="max-w-5xl mx-auto space-y-10">
+            <SectionHeader
+              id="milestones-heading"
+              title="Timeline"
+              indexLabel="04"
+              mutedClass={muted}
+              prefersReducedMotion={prefersReducedMotion}
+            />
 
-            <div
-              className={`rounded-2xl border overflow-hidden divide-y ${rule} ${divideRule} ${cardBg}`}
-            >
+            <div className={`border-y divide-y ${rule} ${divideRule}`}>
               {MILESTONES.map((item) => (
                 <div
                   key={item.id}
-                  className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start"
+                  className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
                 >
-                  <div className="md:col-span-3 space-y-1">
-                    <span
-                      className={`font-mono text-xs font-medium tabular-nums block ${accentText}`}
-                    >
-                      {item.period}
-                    </span>
-                    <span className={`font-mono text-xs block ${muted}`}>
-                      {item.type}
-                    </span>
-                  </div>
-
-                  <div className="md:col-span-6 space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-semibold tracking-[-0.01em]">
+                  <span className={`md:col-span-3 font-mono text-xs tabular-nums ${muted}`}>
+                    {item.period}
+                  </span>
+                  <div className="md:col-span-6 space-y-0.5">
+                    <h3 className="text-sm sm:text-base font-medium">
                       {item.roleOrTitle}
                     </h3>
-                    <p className={`font-mono text-xs ${secondary}`}>
-                      {item.organization}
-                    </p>
-                    <p className={`text-sm leading-relaxed pt-1 ${muted}`}>
-                      {item.summary}
-                    </p>
+                    <p className={`text-xs ${secondary}`}>{item.organization}</p>
                   </div>
-
-                  <div className="md:col-span-3 flex flex-wrap md:justify-end gap-1.5">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={`px-2.5 py-1 rounded-md border font-mono text-xs ${rule} ${raisedBg} ${secondary}`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <span className={`md:col-span-3 md:text-right font-mono text-xs ${muted}`}>
+                    {item.type}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* SECTION 05: CONTACT & FOOTER */}
+        {/* SECTION 05: CONTACT & MINIMAL FOOTER */}
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className={`w-full pt-16 pb-24 lg:pb-12 px-4 sm:px-8 lg:px-12 border-t ${rule}`}
+          className={`w-full pt-20 sm:pt-28 pb-24 md:pb-16 px-6 sm:px-10 border-t ${rule}`}
         >
-          <div className="max-w-7xl mx-auto space-y-12">
-            <div
-              className={`rounded-2xl border p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${rule} ${cardBg}`}
-            >
-              <div className="lg:col-span-7 space-y-5">
-                <div className="space-y-1.5">
-                  <span
-                    className={`font-mono text-xs font-medium block ${accentText}`}
-                  >
-                    05 / Contact
-                  </span>
-                  <h2
-                    id="contact-heading"
-                    className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.12]"
-                  >
-                    Get in touch
-                  </h2>
-                </div>
+          <div className="max-w-5xl mx-auto space-y-20">
+            <div className="space-y-6 max-w-xl">
+              <SectionHeader
+                id="contact-heading"
+                title="Let's talk"
+                mutedClass={muted}
+                prefersReducedMotion={prefersReducedMotion}
+                large
+              />
 
-                <p className={`text-sm sm:text-base max-w-xl leading-relaxed ${secondary}`}>
-                  Available for software engineering internships, full-stack
-                  TypeScript work, and Android or React collaborations.
-                </p>
+              <p className={`text-sm sm:text-base leading-relaxed ${secondary}`}>
+                Open to software engineering internships, full-stack TypeScript
+                roles, and Android or React collaborations.
+              </p>
 
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className={`inline-flex items-center gap-2 h-11 px-5 rounded-lg text-sm font-medium transition-colors ${primaryBtn}`}
-                  >
-                    <Mail
-                      className="h-4 w-4"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <span>Send email</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label={`Copy email address ${PROFILE.email}`}
-                    className={`inline-flex items-center gap-2 max-w-full min-w-0 h-11 px-4 rounded-lg border font-mono text-xs transition-colors cursor-pointer ${rule} ${
-                      isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-                    }`}
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check
-                          className={`h-4 w-4 shrink-0 ${accentText}`}
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                        <span className={`truncate ${accentText}`}>
-                          Copied {PROFILE.email}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy
-                          className="h-4 w-4 shrink-0"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                        <span className="truncate">{PROFILE.email}</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={onOpenResume}
-                    className={`inline-flex items-center gap-2 h-11 px-4 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${rule} ${
-                      isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-                    }`}
-                  >
-                    <FileText
-                      className="h-4 w-4"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <span>Resume PDF</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Direct Artifact & Profile Links */}
-              <div
-                className={`lg:col-span-5 rounded-xl border overflow-hidden divide-y min-w-0 ${rule} ${divideRule} ${pageBg}`}
-              >
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className={`p-4 flex items-center justify-between gap-2 text-xs font-mono transition-colors ${
-                    isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-                  }`}
+                  className={`group inline-flex items-center gap-2 h-10 px-5 rounded-full text-xs sm:text-sm font-medium transition-colors ${primaryBtn}`}
                 >
-                  <span className="truncate">01 / {PROFILE.email}</span>
-                  <Mail
-                    className={`h-4 w-4 shrink-0 ${muted}`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
+                  <Mail className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  <span className="relative inline-block overflow-hidden h-5 leading-5">
+                    <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
+                      Send email
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="block transition-transform duration-300 ease-out group-hover:-translate-y-full"
+                    >
+                      Send email
+                    </span>
+                  </span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={`Copy email address ${PROFILE.email}`}
+                  className={`inline-flex items-center gap-2 h-10 px-4 rounded-full border font-mono text-xs transition-colors cursor-pointer ${rule} ${secondary} hover:text-current`}
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className={`h-3.5 w-3.5 ${accentText}`} strokeWidth={1.5} aria-hidden="true" />
+                      <span className={accentText}>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{PROFILE.email}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <footer
+              className={`pt-8 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs ${rule} ${muted}`}
+            >
+              <div>© 2026 {PROFILE.name}</div>
+              <div className="flex flex-wrap items-center gap-5">
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-current transition-colors"
+                >
+                  GitHub
                 </a>
                 <a
                   href="https://rigforge-ai.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-4 flex items-center justify-between gap-2 text-xs font-mono transition-colors ${
-                    isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-                  }`}
+                  className="hover:text-current transition-colors"
                 >
-                  <span>02 / RigForge AI Live</span>
-                  <ArrowUpRight
-                    className={`h-4 w-4 shrink-0 ${muted}`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
+                  RigForge AI
                 </a>
                 <a
                   href={PROFILE.pillsyncApkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-4 flex items-center justify-between gap-2 text-xs font-mono transition-colors ${
-                    isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-                  }`}
+                  className="hover:text-current transition-colors"
                 >
-                  <span>03 / PillSync v1.6 APK</span>
-                  <Download
-                    className={`h-4 w-4 shrink-0 ${muted}`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
+                  PillSync APK
                 </a>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-4 flex items-center justify-between gap-2 text-xs font-mono transition-colors ${
-                    isLight ? "hover:bg-[#F4F4F5]" : "hover:bg-[#232325]"
-                  }`}
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="hover:text-current transition-colors cursor-pointer"
                 >
-                  <span>04 / github.com/{PROFILE.handle}</span>
-                  <Github
-                    className={`h-4 w-4 shrink-0 ${muted}`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </div>
-
-            <footer
-              className={`pt-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs ${rule} ${muted}`}
-            >
-              <div>{PROFILE.location}</div>
-              <div>
-                © 2026 {PROFILE.name} · @{PROFILE.handle}
+                  Resume
+                </button>
               </div>
             </footer>
           </div>
