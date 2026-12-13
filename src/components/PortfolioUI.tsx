@@ -372,7 +372,7 @@ export default function PortfolioUI({
                                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                               )}
                               <span>
-                                {liveOrApk.kind === "apk" ? "APK v1.7" : "Live"}
+                                {liveOrApk.kind === "apk" ? "APK v1.8" : "Live"}
                               </span>
                             </a>
                           )}

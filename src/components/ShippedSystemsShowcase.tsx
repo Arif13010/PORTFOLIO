@@ -71,7 +71,7 @@ export const SYSTEM_SLIDES: SystemSpecimenSlide[] = [
     projectId: "pillsync",
     indexLabel: "05",
     shortLabel: "Android APK",
-    title: "PillSync v1.7 APK",
+    title: "PillSync v1.8 APK",
     subtitle: "IndexedDB store & Capacitor local alarms",
     kind: "pillsync-offline",
   },
@@ -456,7 +456,7 @@ export default function ShippedSystemsShowcase({
                     >
                       <span className={muted}>Offline Android Runtime</span>
                       <span className={`font-medium tabular-nums ${accentText}`}>
-                        v1.7 Signed APK
+                        v1.8 Signed APK
                       </span>
                     </div>
 
