@@ -209,7 +209,7 @@ export default function ProjectMediaFrame({
           className={`flex items-center justify-between pt-2.5 border-t text-xs font-mono ${ruleClass} ${mutedClass}`}
         >
           <span>Capacitor 8 Android</span>
-          <span>v1.6 APK</span>
+          <span>v1.7 APK</span>
         </div>
       </div>
     );

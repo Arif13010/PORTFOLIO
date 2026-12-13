@@ -136,7 +136,7 @@ export const PROJECTS: Project[] = [
       "Reads handwritten prescriptions from a photo and explains dosages in 7 Indian languages, with reminders on Android.",
     tagline:
       "Handwritten prescription reader, 7-language Indian translator, and offline Android reminder companion.",
-    impactBadge: "v1.6 APK · 7 Languages",
+    impactBadge: "v1.7 APK · 7 Languages",
     description:
       "Combines server-side Gemini Vision OCR with client-side Tesseract.js fallback, template-first regional translation, IndexedDB persistence, and native Android notifications.",
     challenge:
@@ -155,19 +155,19 @@ export const PROJECTS: Project[] = [
     year: "2026",
     stats: [
       { label: "Scripts", value: "7 Languages" },
-      { label: "Release", value: "v1.6 APK" },
+      { label: "Release", value: "v1.7 APK" },
       { label: "Storage", value: "IndexedDB" },
     ],
     longDescription:
-      "PillSync decodes doctor prescriptions from camera photos, gallery uploads, HEIC files, or PDFs using pre-OCR blur checks, Gemini structured extraction, and local Tesseract.js fallback. Structured dosages map deterministically into English, Hindi, Urdu (RTL), Telugu, Bengali, Marathi, and Tamil with numeric preservation checks and Capacitor local alarms on Android.",
+      "PillSync decodes doctor prescriptions from camera photos, gallery uploads, HEIC files, or PDFs using pre-OCR blur checks, Gemini structured extraction, and local Tesseract.js fallback. Structured dosages map deterministically into English, Hindi, Urdu (RTL), Telugu, Bengali, Marathi, and Tamil with numeric preservation checks, clinical adherence and refill-runway gauges, plain-English briefs, bottle supply tracking, and Capacitor local alarms on Android.",
     highlights: [
       "2-layer translation architecture separating deterministic dosage templates from free-text translation",
-      "Bidirectional number-preservation verification ensuring mg counts and schedules stay intact across languages",
-      "Offline-first IndexedDB store paired with a signed Capacitor 8 Android release APK (v1.6)",
+      "Clinical adherence ring, refill-runway gauge, 2-second glance widget, and plain-English dosage/supply briefs",
+      "Offline-first IndexedDB store paired with a signed Capacitor 8 Android release APK (v1.7)",
     ],
     links: [
       {
-        label: "Download APK (v1.6)",
+        label: "Download APK (v1.7)",
         url: "https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk",
         kind: "apk",
       },
@@ -243,13 +243,13 @@ export const MILESTONES: MilestoneItem[] = [
   },
   {
     id: "pillsync-release",
-    // TODO: Add exact release month for v1.6 APK
+    // TODO: Add exact release month for v1.7 APK
     period: "2026",
-    roleOrTitle: "PillSync v1.6 — Signed Android APK",
+    roleOrTitle: "PillSync v1.7 — Signed Android APK",
     organization: "GitHub Releases (com.pillsync.app)",
     type: "Shipped Product",
     summary:
-      "Shipped handwritten prescription OCR (Gemini + offline Tesseract.js), 7 Indian language translations with numeric checks, IndexedDB storage, and Capacitor Android APK builds.",
-    tags: ["Capacitor 8", "Tesseract.js", "7 Languages", "v1.6 APK"],
+      "Shipped handwritten prescription OCR (Gemini + offline Tesseract.js), 7 Indian language translations, clinical adherence & refill-runway gauges, bottle supply tracking, IndexedDB storage, and Capacitor Android APK builds.",
+    tags: ["Capacitor 8", "Tesseract.js", "7 Languages", "v1.7 APK"],
   },
 ];
