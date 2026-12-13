@@ -136,7 +136,7 @@ export const PROJECTS: Project[] = [
       "Reads handwritten prescriptions from a photo and explains dosages in 7 Indian languages, with reminders on Android.",
     tagline:
       "Handwritten prescription reader, 7-language Indian translator, and offline Android reminder companion.",
-    impactBadge: "v1.9 APK · 7 Languages",
+    impactBadge: "v2.0 APK · 7 Languages",
     description:
       "Combines server-side Gemini Vision OCR with client-side Tesseract.js fallback, template-first regional translation, IndexedDB persistence, and native Android notifications.",
     challenge:
@@ -155,7 +155,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     stats: [
       { label: "Scripts", value: "7 Languages" },
-      { label: "Release", value: "v1.9 APK" },
+      { label: "Release", value: "v2.0 APK" },
       { label: "Storage", value: "IndexedDB" },
     ],
     longDescription:
@@ -163,11 +163,11 @@ export const PROJECTS: Project[] = [
     highlights: [
       "2-layer translation architecture separating deterministic dosage templates from free-text translation",
       "Clinical adherence ring, refill-runway gauge, 2-second glance widget, and plain-English dosage/supply briefs",
-      "Offline-first IndexedDB store paired with a signed Capacitor 8 Android release APK & home widget (v1.9)",
+      "Offline-first IndexedDB store paired with a signed Capacitor 8 Android release APK & home widget (v2.0)",
     ],
     links: [
       {
-        label: "Download APK (v1.9)",
+        label: "Download APK (v2.0)",
         url: "https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk",
         kind: "apk",
       },
@@ -243,13 +243,13 @@ export const MILESTONES: MilestoneItem[] = [
   },
   {
     id: "pillsync-release",
-    // TODO: Add exact release month for v1.9 APK
+    // TODO: Add exact release month for v2.0 APK
     period: "2026",
-    roleOrTitle: "PillSync v1.9 — Signed Android APK",
+    roleOrTitle: "PillSync v2.0 — Signed Android APK",
     organization: "GitHub Releases (com.pillsync.app)",
     type: "Shipped Product",
     summary:
       "Shipped handwritten prescription OCR (Gemini + offline Tesseract.js), 7 Indian language translations, clinical adherence & refill-runway gauges, bottle supply tracking, IndexedDB storage, and Capacitor Android APK builds.",
-    tags: ["Capacitor 8", "Tesseract.js", "7 Languages", "v1.9 APK"],
+    tags: ["Capacitor 8", "Tesseract.js", "7 Languages", "v2.0 APK"],
   },
 ];

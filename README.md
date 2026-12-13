@@ -13,7 +13,7 @@ Personal developer portfolio built with **React 19, TypeScript, Vite 6, Tailwind
 - **Engineering Decision:** Deterministic TypeScript rule engine (`compatibilityEngine.ts`) runs *ahead* of optional Gemini recommendations across 105 parts, paired with a 4-way spec comparator (`partComparison.ts`), D3 budget charts, and dual INR/USD pricing.
 - **Verification:** Automated `node:test` unit coverage across core compatibility and comparison engines.
 
-### 2. [PillSync](https://github.com/Arif13010/PillSync) ([Android APK v1.9](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk))
+### 2. [PillSync](https://github.com/Arif13010/PillSync) ([Android APK v2.0](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk))
 - **Problem:** Patients and elderly caregivers struggle to decode handwritten prescriptions or verify exact medicine dosages across regional Indian scripts.
 - **Engineering Decision:** Hybrid OCR pipeline (Gemini Vision + client-side `Tesseract.js` fallback), 2-layer template-first translation across **7 Indian languages** (including RTL Urdu) with bidirectional number-preservation checks, clinical adherence & refill-runway gauges, bottle supply tracking, offline IndexedDB persistence, and Capacitor 8 local Android alarms.
 
