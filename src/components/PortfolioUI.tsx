@@ -21,6 +21,7 @@ import {
 import { SKINS, SPRING_TACTILE, type SkinId } from "../lib/designTokens";
 import HelioHero from "./HelioHero";
 import ProjectStages from "./ProjectStages";
+import WalkthroughSwitcher from "./WalkthroughSwitcher";
 import ProjectModal from "./ProjectModal";
 import ResumeModal from "./ResumeModal";
 import ToastShelf, { type ToastKind, type ToastMessage } from "./ToastShelf";
@@ -339,6 +340,9 @@ export default function PortfolioUI({
               onInspectProject={onSelectProject}
               onNotify={pushToast}
             />
+
+            {/* 60-SECOND WALKTHROUGH SWITCHER */}
+            <WalkthroughSwitcher />
 
             {/* SECTION 03: STACK GRID (ZERO ORPHAN WRAPS) */}
             <section
@@ -671,12 +675,55 @@ export default function PortfolioUI({
                   </div>
                 </div>
 
-                {/* Footer */}
-                <footer className="pt-8 border-t-[1.5px] border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-                  <div>
-                    {PROFILE.name} · {PROFILE.location}
+                {/* Editorial Index Footer Strip */}
+                <footer className="space-y-6">
+                  <nav
+                    aria-label="Footer index links"
+                    className="rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden grid grid-cols-2 sm:grid-cols-5"
+                  >
+                    <a
+                      href={PROFILE.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-4 sm:p-6 border-b-[1.5px] sm:border-b-0 border-r-[1.5px] border-[var(--border)] flex items-center justify-center text-xs sm:text-sm font-bold uppercase tracking-[0.04em] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
+                    >
+                      GitHub
+                    </a>
+                    <a
+                      href="https://rigforge-ai.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-4 sm:p-6 border-b-[1.5px] sm:border-b-0 sm:border-r-[1.5px] border-[var(--border)] flex items-center justify-center text-xs sm:text-sm font-bold uppercase tracking-[0.04em] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
+                    >
+                      RigForge AI
+                    </a>
+                    <a
+                      href={PROFILE.pillsyncReleaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-4 sm:p-6 border-b-[1.5px] sm:border-b-0 border-r-[1.5px] border-[var(--border)] flex items-center justify-center text-xs sm:text-sm font-bold uppercase tracking-[0.04em] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors tabular-nums"
+                    >
+                      PillSync v2.9
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onOpenResume}
+                      className="p-4 sm:p-6 border-b-[1.5px] sm:border-b-0 sm:border-r-[1.5px] border-[var(--border)] flex items-center justify-center text-xs sm:text-sm font-bold uppercase tracking-[0.04em] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer"
+                    >
+                      Resume
+                    </button>
+                    <a
+                      href={`mailto:${PROFILE.email}`}
+                      className="col-span-2 sm:col-span-1 p-4 sm:p-6 flex items-center justify-center text-xs sm:text-sm font-bold uppercase tracking-[0.04em] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
+                    >
+                      Email
+                    </a>
+                  </nav>
+
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-bold uppercase tracking-[0.04em] text-[var(--ink-muted)] tabular-nums">
+                    <div>SYED AAFAQ ARIF · HYDERABAD · 2026</div>
+                    <div>@{PROFILE.handle}</div>
                   </div>
-                  <div>© 2026 @{PROFILE.handle}</div>
                 </footer>
               </div>
             </section>
