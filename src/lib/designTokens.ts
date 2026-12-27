@@ -1,4 +1,4 @@
-export type SkinId = "industrial" | "hardware" | "blueprint";
+export type SkinId = "industrial" | "hardware";
 
 export interface SkinMeta {
   id: SkinId;
@@ -9,7 +9,6 @@ export interface SkinMeta {
 export const SKINS: readonly SkinMeta[] = [
   { id: "industrial", label: "Industrial", themeColor: "#F2EFE9" },
   { id: "hardware", label: "Hardware", themeColor: "#0C0D0C" },
-  { id: "blueprint", label: "Blueprint", themeColor: "#0A1A3A" },
 ] as const;
 
 export const SPRING_TACTILE = {

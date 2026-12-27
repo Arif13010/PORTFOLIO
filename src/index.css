@@ -34,19 +34,6 @@ html[data-skin="hardware"] {
   color-scheme: dark;
 }
 
-html[data-skin="blueprint"] {
-  --bg: #0A1A3A;
-  --surface: #11254D;
-  --ink: #F5F8FF;
-  --ink-muted: #9BB4E3;
-  --border: #2B4B8C;
-  --accent: #FFD600;
-  --on-accent: #0A1A3A;
-  --status-ok: #16A34A;
-  --status-err: #DC2626;
-  color-scheme: dark;
-}
-
 html {
   scroll-behavior: smooth;
   max-width: 100%;

@@ -163,7 +163,7 @@ export default function PortfolioUI({
             })}
           </nav>
 
-          {/* Right: Subtle 3-Skin Switcher (md+) + Resume + Mobile Menu Toggle */}
+          {/* Right: Subtle 2-Skin Switcher (md+) + Resume + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 sm:gap-4">
             <div
               role="group"

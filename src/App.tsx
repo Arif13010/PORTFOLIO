@@ -4,7 +4,7 @@ import { SECTIONS } from "./data";
 import { SKINS, type SkinId } from "./lib/designTokens";
 import PortfolioUI from "./components/PortfolioUI";
 
-const VALID_SKINS: SkinId[] = ["industrial", "hardware", "blueprint"];
+const VALID_SKINS: SkinId[] = ["industrial", "hardware"];
 
 export default function App() {
   const [skin, setSkin] = useState<SkinId>(() => {

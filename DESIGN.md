@@ -27,7 +27,7 @@
 
 ---
 
-## 4. Color Tokens & 3-Skin Switcher
+## 4. Color Tokens & 2-Skin Switcher
 Strict **1 Background + 1 Accent** active at any time, driven by CSS custom properties switched via `data-skin` on `<html>` (overriding Tailwind's default palette):
 
 ### Skin A — `industrial` (Default)
@@ -51,17 +51,6 @@ Strict **1 Background + 1 Accent** active at any time, driven by CSS custom prop
 | `--border` | `#2A2E2A` | `1.5px` structural grid lines |
 | `--accent` | `#00E676` | RigForge Precision Green (primary accent) |
 | `--on-accent` | `#0C0D0C` | Text/icons on accent |
-
-### Skin C — `blueprint`
-| Token | Value | Usage |
-| :--- | :--- | :--- |
-| `--bg` | `#0A1A3A` | Page canvas |
-| `--surface` | `#11254D` | Cards, panels, stage frames |
-| `--ink` | `#F5F8FF` | Primary text |
-| `--ink-muted` | `#9BB4E3` | Secondary/muted text |
-| `--border` | `#2B4B8C` | `1.5px` structural grid lines |
-| `--accent` | `#FFD600` | Drafting Yellow (primary accent) |
-| `--on-accent` | `#0A1A3A` | Text/icons on accent |
 
 ### Semantic Status Colors (Meaning Only, Never Decoration)
 - **Verified / Live:** `#16A34A`
@@ -103,7 +92,7 @@ Strict **1 Background + 1 Accent** active at any time, driven by CSS custom prop
   - **Skin switched:** `"Switched skin to [Skin Name]. Same grid, different attitude."`
 
 ### Priority 3: Signature Moment (Passes the Delete Test)
-- **Tactile 3-Skin Hardware Switcher:** Pinned in a **solid, opaque, zero-bleed sticky top bar** (`bg-[var(--bg)]` / `bg-[var(--surface)]`, `border-[1.5px]`, zero transparency bleed), switching the entire portfolio skin (`industrial`, `hardware`, `blueprint`) instantaneously with a `SPRING_TACTILE` active indicator.
+- **Tactile 2-Skin Hardware Switcher:** Pinned in a **solid, opaque, zero-bleed sticky top bar** (`bg-[var(--bg)]` / `bg-[var(--surface)]`, `border-[1.5px]`, zero transparency bleed), switching the entire portfolio skin (`industrial`, `hardware`) instantaneously with a `SPRING_TACTILE` active indicator.
 - **Full-Bleed Interactive Product Stages** (replacing static cards):
   - **RigForge AI Stage:** Full-bleed showcase featuring a live, 1-click interactive **Compatibility & INR/USD Check Mini-Simulator** right on the page alongside the product preview, Live link, and Source link.
   - **PillSync Stage:** Full-bleed showcase framing the mobile UI intentionally (no awkward beige matting) with a live interactive **Prescription Decode Slider / 7-Indian-Language Toggle** letting visitors preview how handwritten notes decode into Hindi, Telugu, Urdu (RTL), Tamil, Bengali, Marathi, and English dosage cards, plus APK v2.9 and Source links.
