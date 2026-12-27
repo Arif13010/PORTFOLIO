@@ -151,6 +151,23 @@ export const PROJECTS: Project[] = [
       "Patients and elderly caregivers struggle to interpret messy cursive doctor handwriting or verify exact medicine dosages across Indian regional scripts without configuring API keys.",
     image: "/projects/pillsync.png",
     imageAlt: "PillSync Android prescription OCR scanner and 7-language dosage breakdown",
+    gallery: [
+      {
+        label: "Today Home",
+        src: "/projects/pillsync.png",
+        alt: "PillSync v2.9 Today Home view with adherence ring, next dose card, and home screen widget",
+      },
+      {
+        label: "7-Script Rx",
+        src: "/projects/pillsync-prescription.png",
+        alt: "PillSync prescription detail view showing 7 Indian language tabs and structured dosing",
+      },
+      {
+        label: "Urdu RTL",
+        src: "/projects/pillsync-rtl.png",
+        alt: "PillSync RTL Urdu layout with Nastaliq typography and deterministic dosing instructions",
+      },
+    ],
     tech: [
       "TypeScript",
       "React 19",

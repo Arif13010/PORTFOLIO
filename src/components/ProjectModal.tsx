@@ -127,6 +127,21 @@ export default function ProjectModal({
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const [mediaMode, setMediaMode] = useState<"screenshot" | "flow">("screenshot");
+  const [galleryIndex, setGalleryIndex] = useState(0);
+
+  const gallery =
+    project?.gallery && project.gallery.length > 0
+      ? project.gallery
+      : project?.image
+        ? [
+            {
+              label: "Overview",
+              src: project.image,
+              alt: project.imageAlt || project.title,
+            },
+          ]
+        : [];
+  const activeMedia = gallery[galleryIndex] || gallery[0];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -134,6 +149,7 @@ export default function ProjectModal({
 
     if (project) {
       setMediaMode("screenshot");
+      setGalleryIndex(0);
       if (!dialog.open) {
         previousFocusRef.current = document.activeElement as HTMLElement | null;
         document.body.style.overflow = "hidden";
@@ -153,6 +169,21 @@ export default function ProjectModal({
       document.body.style.overflow = "";
     };
   }, [project]);
+
+  useEffect(() => {
+    if (!project || mediaMode !== "screenshot" || gallery.length < 2) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setGalleryIndex((prev) => (prev - 1 + gallery.length) % gallery.length);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setGalleryIndex((prev) => (prev + 1) % gallery.length);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [project, mediaMode, gallery.length]);
 
   const currentIndex = project
     ? Math.max(
@@ -302,12 +333,67 @@ export default function ProjectModal({
                 </div>
               </div>
 
-              {mediaMode === "screenshot" ? (
-                <div className="p-4 bg-[#0C0D0C]">
+              {mediaMode === "screenshot" && activeMedia ? (
+                <div className="p-4 bg-[#0C0D0C] space-y-3">
+                  {gallery.length > 1 && (
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div
+                        role="tablist"
+                        aria-label={`${project.title} screenshots`}
+                        className="flex flex-wrap gap-2"
+                      >
+                        {gallery.map((item, idx) => (
+                          <button
+                            key={item.src}
+                            type="button"
+                            role="tab"
+                            aria-selected={idx === galleryIndex}
+                            onClick={() => setGalleryIndex(idx)}
+                            className={`px-3 py-1 rounded-[12px] border text-xs font-bold cursor-pointer transition-colors ${
+                              idx === galleryIndex
+                                ? "border-[#FAF9F7] bg-[var(--accent)] text-[var(--on-accent)]"
+                                : "border-[#2A2E2A] bg-[#161816] text-[#929690] hover:text-[#F4F3EE]"
+                            }`}
+                          >
+                            {item.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-[#929690] tabular-nums">
+                          {galleryIndex + 1} / {gallery.length}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGalleryIndex(
+                              (prev) => (prev - 1 + gallery.length) % gallery.length
+                            )
+                          }
+                          aria-label="Previous screenshot"
+                          className="p-1 rounded-[12px] border border-[#2A2E2A] bg-[#161816] text-[#F4F3EE] hover:border-[var(--accent)] cursor-pointer transition-colors"
+                        >
+                          <ArrowLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGalleryIndex((prev) => (prev + 1) % gallery.length)
+                          }
+                          aria-label="Next screenshot"
+                          className="p-1 rounded-[12px] border border-[#2A2E2A] bg-[#161816] text-[#F4F3EE] hover:border-[var(--accent)] cursor-pointer transition-colors"
+                        >
+                          <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="aspect-[16/10] w-full rounded-[12px] overflow-hidden border border-[#2A2E2A]">
                     <img
-                      src={project.image || "/projects/rigforge-ai.webp"}
-                      alt={project.imageAlt || project.title}
+                      src={activeMedia.src}
+                      alt={activeMedia.alt}
                       width={1600}
                       height={1000}
                       className="w-full h-full object-contain object-center block"

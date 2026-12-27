@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  AlertTriangle,
   ArrowUpRight,
   CheckCircle2,
   Cpu,
@@ -13,6 +14,18 @@ import {
 import { Project } from "../types";
 import { PROFILE } from "../data";
 import { SPRING_TACTILE } from "../lib/designTokens";
+import {
+  CHASSIS_LIST,
+  CONFLICT_PRESET_SELECTION,
+  CPUS,
+  DEFAULT_VALID_SELECTION,
+  GPUS,
+  MOTHERBOARDS,
+  PSUS,
+  evaluateRigforgeBuild,
+  formatRigforgeTotal,
+  type RigforgeSelection,
+} from "../lib/rigforgeCheck";
 import type { ToastKind } from "./ToastShelf";
 
 interface ProjectStagesProps {
@@ -20,9 +33,6 @@ interface ProjectStagesProps {
   onInspectProject: (project: Project) => void;
   onNotify: (text: string, kind: ToastKind) => void;
 }
-
-const RIGFORGE_BUILD_USD = 1339;
-const USD_TO_INR_RATE = 93;
 
 const PILLSYNC_LOCALES = [
   {
@@ -365,15 +375,20 @@ export default function ProjectStages({
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   const [currency, setCurrency] = useState<"INR" | "USD">("INR");
+  const [rigSelection, setRigSelection] = useState<RigforgeSelection>(
+    DEFAULT_VALID_SELECTION
+  );
   const [rigforgeChecked, setRigforgeChecked] = useState(false);
-  const [rigforgeBroken, setRigforgeBroken] = useState(false);
   const [rigforgeView, setRigforgeView] = useState<
-    "overview" | "builder" | "rules" | "live"
+    "overview" | "builder" | "catalog" | "rules" | "live"
   >("overview");
 
   const [pillsyncView, setPillsyncView] = useState<
     "preview" | "architecture" | "rtl" | "live"
   >("preview");
+  const [pillsyncScreen, setPillsyncScreen] = useState<
+    "home" | "rx" | "rtl"
+  >("home");
   const [rxSlot, setRxSlot] = useState<"morning" | "night">("morning");
   const [rxRtl, setRxRtl] = useState(false);
   const [localeIndex, setLocaleIndex] = useState(0);
@@ -385,19 +400,29 @@ export default function ProjectStages({
     projects.find((p) => p.id === "pillsync") || projects[1] || projects[0];
 
   const activeLocale = PILLSYNC_LOCALES[localeIndex] || PILLSYNC_LOCALES[0];
+  const rigEval = evaluateRigforgeBuild(rigSelection);
+  const formattedBuildPrice = formatRigforgeTotal(rigEval, currency);
 
-  const formattedBuildPrice =
-    currency === "INR"
-      ? `₹${(RIGFORGE_BUILD_USD * USD_TO_INR_RATE).toLocaleString("en-IN")}`
-      : `$${RIGFORGE_BUILD_USD.toLocaleString("en-US")}`;
+  const updateRigPart = (key: keyof RigforgeSelection, value: string) => {
+    setRigSelection((prev) => ({ ...prev, [key]: value }));
+    setRigforgeChecked(true);
+  };
 
   const handleRunRigforgeCheck = () => {
     setRigforgeChecked(true);
-    setRigforgeView("builder");
-    onNotify(
-      "Passed cleanly. That's real TypeScript logic running in your browser, not a mockup.",
-      "success"
-    );
+    setRigforgeView("live");
+    if (rigEval.ok) {
+      onNotify(
+        "Passed cleanly. That's real TypeScript logic running in your browser, not a mockup.",
+        "success"
+      );
+    } else {
+      const failedCount = rigEval.totalChecks - rigEval.passingCount;
+      onNotify(
+        `Caught ${failedCount} hardware conflict${failedCount > 1 ? "s" : ""} live — real TypeScript rule engine in your browser.`,
+        "error"
+      );
+    }
   };
 
   const handleSelectLocale = (idx: number) => {
@@ -466,6 +491,14 @@ export default function ProjectStages({
                 </button>
                 <button
                   type="button"
+                  onClick={() => setRigforgeView("catalog")}
+                  aria-pressed={rigforgeView === "catalog"}
+                  className={tabClass(rigforgeView === "catalog")}
+                >
+                  Catalog
+                </button>
+                <button
+                  type="button"
                   onClick={() => setRigforgeView("rules")}
                   aria-pressed={rigforgeView === "rules"}
                   className={tabClass(rigforgeView === "rules")}
@@ -493,14 +526,21 @@ export default function ProjectStages({
                     </div>
                     <button
                       type="button"
-                      onClick={() => setRigforgeBroken((prev) => !prev)}
+                      onClick={() => {
+                        setRigSelection(
+                          rigEval.ok
+                            ? CONFLICT_PRESET_SELECTION
+                            : DEFAULT_VALID_SELECTION
+                        );
+                        setRigforgeChecked(true);
+                      }}
                       className={`px-3 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer transition-colors ${
-                        rigforgeBroken
-                          ? "bg-[var(--status-ok)] text-[#FAF9F7]"
-                          : "bg-[var(--accent)] text-[var(--on-accent)]"
+                        rigEval.ok
+                          ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                          : "bg-[var(--status-ok)] text-[#FAF9F7]"
                       }`}
                     >
-                      {rigforgeBroken ? "Fix it" : "Break it"}
+                      {rigEval.ok ? "Load Conflict Preset" : "Restore Valid Build"}
                     </button>
                   </div>
 
@@ -509,85 +549,44 @@ export default function ProjectStages({
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span
                         className={`text-lg font-bold tabular-nums ${
-                          rigforgeBroken
-                            ? "text-[var(--status-err)]"
-                            : "text-[var(--status-ok)]"
+                          rigEval.ok
+                            ? "text-[var(--status-ok)]"
+                            : "text-[var(--status-err)]"
                         }`}
                       >
-                        {rigforgeBroken
-                          ? "0 / 3 Checks Passing — Blocked"
-                          : "3 / 3 Checks Passing — Ready"}
+                        {rigEval.passingCount} / {rigEval.totalChecks} Checks{" "}
+                        {rigEval.ok ? "Passing — Ready" : "Passing — Blocked"}
                       </span>
                       <span className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-                        {rigforgeBroken
-                          ? "Est. ~690W / 650W PSU"
-                          : "Est. ~460W / 850W PSU"}
+                        Peak {rigEval.requiredTransientW} W · {formattedBuildPrice}
                       </span>
                     </div>
 
                     <div className="rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] divide-y-[1.5px] divide-[var(--border)] overflow-hidden">
-                      {(rigforgeBroken
-                        ? [
-                            {
-                              slot: "AM5 Socket",
-                              spec: "Ryzen 7 7800X3D vs B550 (AM4)",
-                              status: "CONFLICT",
-                            },
-                            {
-                              slot: "DDR5 Memory",
-                              spec: "32GB DDR5-6000 vs DDR4 DIMM slots",
-                              status: "CONFLICT",
-                            },
-                            {
-                              slot: "PSU Headroom",
-                              spec: "RTX 4090 (450W) on 650W Bronze PSU",
-                              status: "UNDERSIZED",
-                            },
-                          ]
-                        : [
-                            {
-                              slot: "AM5 Socket",
-                              spec: "Ryzen 7 7800X3D matched to B650 (AM5)",
-                              status: "PASS",
-                            },
-                            {
-                              slot: "DDR5 Memory",
-                              spec: "32GB DDR5-6000 matched to DDR5 slots",
-                              status: "PASS",
-                            },
-                            {
-                              slot: "PSU Headroom",
-                              spec: "RTX 4070 Super (220W) on 850W Gold PSU",
-                              status: "PASS",
-                            },
-                          ]
-                      ).map((row) => {
-                        const ok = row.status === "PASS";
-                        return (
-                          <div
-                            key={row.slot}
-                            className="p-4 flex items-center justify-between gap-4 text-xs"
-                          >
-                            <div className="space-y-1 min-w-0">
-                              <div className="font-bold text-[var(--ink)]">
-                                {row.slot}
-                              </div>
-                              <div className="text-[var(--ink-muted)] tabular-nums truncate">
-                                {row.spec}
-                              </div>
+                      {Object.values(rigEval.checks).map((row) => (
+                        <div
+                          key={row.id}
+                          className="p-4 flex items-center justify-between gap-4 text-xs"
+                        >
+                          <div className="space-y-1 min-w-0">
+                            <div className="font-bold text-[var(--ink)]">
+                              {row.label}
                             </div>
-                            <span
-                              className={`font-bold uppercase tracking-[0.04em] tabular-nums shrink-0 ${
-                                ok
-                                  ? "text-[var(--status-ok)]"
-                                  : "text-[var(--status-err)]"
-                              }`}
-                            >
-                              {row.status}
-                            </span>
+                            <div className="text-[var(--ink-muted)] tabular-nums truncate">
+                              {row.detail}
+                            </div>
                           </div>
-                        );
-                      })}
+                          <span
+                            className={`font-bold uppercase tracking-[0.04em] tabular-nums shrink-0 ${
+                              row.ok
+                                ? "text-[var(--status-ok)]"
+                                : "text-[var(--status-err)]"
+                            }`}
+                          >
+                            {row.ok ? "PASS" : "FAIL"}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -604,12 +603,16 @@ export default function ProjectStages({
                     src={
                       rigforgeView === "builder"
                         ? "/projects/rigforge-demo.webp"
-                        : "/projects/rigforge-ai.webp"
+                        : rigforgeView === "catalog"
+                          ? "/projects/rigforge-catalog.webp"
+                          : "/projects/rigforge-ai.webp"
                     }
                     alt={
                       rigforgeView === "builder"
                         ? "RigForge AI 8-slot System Builder showing verified compatibility"
-                        : rigforge.imageAlt || rigforge.title
+                        : rigforgeView === "catalog"
+                          ? "RigForge AI parts catalog with compatibility filter and build health meter"
+                          : rigforge.imageAlt || rigforge.title
                     }
                     width={1600}
                     height={1000}
@@ -677,9 +680,106 @@ export default function ProjectStages({
                   </div>
                 </div>
 
+                {/* Selectable Parts */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <label className="space-y-1">
+                    <span className="block font-medium text-[var(--ink-muted)]">
+                      CPU
+                    </span>
+                    <select
+                      aria-label="Select CPU"
+                      value={rigSelection.cpuId}
+                      onChange={(e) => updateRigPart("cpuId", e.target.value)}
+                      className="w-full px-2 py-2 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] font-medium tabular-nums"
+                    >
+                      {CPUS.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block font-medium text-[var(--ink-muted)]">
+                      Motherboard
+                    </span>
+                    <select
+                      aria-label="Select Motherboard"
+                      value={rigSelection.motherboardId}
+                      onChange={(e) =>
+                        updateRigPart("motherboardId", e.target.value)
+                      }
+                      className="w-full px-2 py-2 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] font-medium tabular-nums"
+                    >
+                      {MOTHERBOARDS.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block font-medium text-[var(--ink-muted)]">
+                      GPU
+                    </span>
+                    <select
+                      aria-label="Select GPU"
+                      value={rigSelection.gpuId}
+                      onChange={(e) => updateRigPart("gpuId", e.target.value)}
+                      className="w-full px-2 py-2 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] font-medium tabular-nums"
+                    >
+                      {GPUS.map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {g.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="space-y-1">
+                    <span className="block font-medium text-[var(--ink-muted)]">
+                      Chassis
+                    </span>
+                    <select
+                      aria-label="Select Chassis"
+                      value={rigSelection.chassisId}
+                      onChange={(e) =>
+                        updateRigPart("chassisId", e.target.value)
+                      }
+                      className="w-full px-2 py-2 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] font-medium tabular-nums"
+                    >
+                      {CHASSIS_LIST.map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          {ch.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="sm:col-span-2 space-y-1">
+                    <span className="block font-medium text-[var(--ink-muted)]">
+                      Power Supply (PSU)
+                    </span>
+                    <select
+                      aria-label="Select Power Supply"
+                      value={rigSelection.psuId}
+                      onChange={(e) => updateRigPart("psuId", e.target.value)}
+                      className="w-full px-2 py-2 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] font-medium tabular-nums"
+                    >
+                      {PSUS.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
                 <div className="flex items-baseline justify-between gap-2 pt-2 border-t-[1.5px] border-[var(--border)]">
                   <span className="text-xs font-medium text-[var(--ink-muted)]">
-                    Sample AM5 Build Total
+                    Computed Build Total ({rigEval.requiredTransientW} W peak)
                   </span>
                   <span className="text-lg font-bold tabular-nums text-[var(--ink)]">
                     {formattedBuildPrice}
@@ -692,12 +792,13 @@ export default function ProjectStages({
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--accent)] text-[var(--on-accent)] text-xs sm:text-sm font-bold cursor-pointer transition-transform active:scale-[0.98]"
                 >
                   <Play className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Run GPU / Chassis Clearance Check</span>
+                  <span>Run Live Compatibility Check</span>
                 </button>
 
                 <AnimatePresence initial={false}>
                   {rigforgeChecked && (
                     <motion.div
+                      key={`${rigEval.ok}-${rigEval.passingCount}`}
                       initial={
                         prefersReducedMotion
                           ? false
@@ -707,18 +808,62 @@ export default function ProjectStages({
                       transition={
                         prefersReducedMotion ? { duration: 0 } : SPRING_TACTILE
                       }
-                      className="p-3 rounded-[12px] border-[1.5px] border-[#16A34A] bg-[var(--surface)] flex items-start gap-2"
+                      className={`p-3 rounded-[12px] border-[1.5px] bg-[var(--surface)] space-y-2 ${
+                        rigEval.ok
+                          ? "border-[var(--status-ok)]"
+                          : "border-[var(--status-err)]"
+                      }`}
                     >
-                      <CheckCircle2
-                        className="w-4 h-4 shrink-0 text-[#16A34A] mt-0.5"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                      <div className="text-xs leading-snug tabular-nums">
-                        <span className="font-bold text-[#16A34A]">PASS</span>{" "}
-                        <span className="text-[var(--ink)]">
-                          — 305 mm GPU fits 330 mm ATX chassis (+25 mm margin, 750 W PSU verified).
+                      <div className="flex items-center justify-between gap-2 text-xs font-bold tabular-nums">
+                        <span
+                          className={`inline-flex items-center gap-2 ${
+                            rigEval.ok
+                              ? "text-[var(--status-ok)]"
+                              : "text-[var(--status-err)]"
+                          }`}
+                        >
+                          {rigEval.ok ? (
+                            <CheckCircle2
+                              className="w-4 h-4 shrink-0"
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <AlertTriangle
+                              className="w-4 h-4 shrink-0"
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>
+                            {rigEval.ok ? "ALL RULES PASS" : "BUILD BLOCKED"}
+                          </span>
                         </span>
+                        <span className="text-[var(--ink-muted)]">
+                          {rigEval.passingCount}/{rigEval.totalChecks} checks
+                        </span>
+                      </div>
+
+                      <div className="space-y-1 text-xs tabular-nums">
+                        {Object.values(rigEval.checks).map((check) => (
+                          <div
+                            key={check.id}
+                            className="flex items-start justify-between gap-2"
+                          >
+                            <span className="text-[var(--ink)]">
+                              {check.detail}
+                            </span>
+                            <span
+                              className={`font-bold shrink-0 ${
+                                check.ok
+                                  ? "text-[var(--status-ok)]"
+                                  : "text-[var(--status-err)]"
+                              }`}
+                            >
+                              {check.ok ? "PASS" : "FAIL"}
+                            </span>
+                          </div>
+                        ))}
                       </div>
                     </motion.div>
                   )}
@@ -1109,13 +1254,49 @@ export default function ProjectStages({
 
             {pillsyncView === "preview" && (
               <div className="p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center flex-1">
-                {/* Clean Phone Screenshot */}
-                <div className="sm:col-span-5 flex justify-center">
+                {/* Clean Phone Screenshot with Screen Selector */}
+                <div className="sm:col-span-5 flex flex-col items-center gap-3">
+                  <div className="flex flex-wrap justify-center gap-1">
+                    {(
+                      [
+                        { id: "home", label: "Today" },
+                        { id: "rx", label: "7-Lang Rx" },
+                        { id: "rtl", label: "Urdu RTL" },
+                      ] as const
+                    ).map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setPillsyncScreen(item.id)}
+                        aria-pressed={pillsyncScreen === item.id}
+                        className={`px-2 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer transition-colors ${
+                          pillsyncScreen === item.id
+                            ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                            : "bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+
                   <div className="w-full max-w-[205px] rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] p-2">
                     <div className="aspect-[390/844] w-full rounded-[12px] overflow-hidden bg-[#0C0D0C]">
                       <img
-                        src="/projects/pillsync.png"
-                        alt={pillsync.imageAlt || pillsync.title}
+                        src={
+                          pillsyncScreen === "rx"
+                            ? "/projects/pillsync-prescription.png"
+                            : pillsyncScreen === "rtl"
+                              ? "/projects/pillsync-rtl.png"
+                              : "/projects/pillsync.png"
+                        }
+                        alt={
+                          pillsyncScreen === "rx"
+                            ? "PillSync 7-language prescription detail view"
+                            : pillsyncScreen === "rtl"
+                              ? "PillSync Urdu RTL prescription layout"
+                              : pillsync.imageAlt || pillsync.title
+                        }
                         width={390}
                         height={844}
                         loading="lazy"
@@ -1148,34 +1329,51 @@ export default function ProjectStages({
                 <div className="text-xs font-bold uppercase tracking-[0.04em] text-[var(--ink-muted)]">
                   2-Layer Template &amp; RTL Verification
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] space-y-2">
-                    <div className="text-xs font-bold text-[var(--accent)]">
-                      LTR · Template Lock (EN / HI / TE / TA / BN / MR)
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div className="sm:col-span-5 flex justify-center">
+                    <div className="w-full max-w-[170px] rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] p-2">
+                      <div className="aspect-[390/844] w-full rounded-[12px] overflow-hidden bg-[#0C0D0C]">
+                        <img
+                          src="/projects/pillsync-rtl.png"
+                          alt="PillSync RTL Urdu screen capture"
+                          width={390}
+                          height={844}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top block"
+                        />
+                      </div>
                     </div>
-                    <div className="text-sm font-bold text-[var(--ink)]">
-                      Amoxicillin 500 mg
-                    </div>
-                    <p className="text-xs text-[var(--ink-muted)] tabular-nums">
-                      1 - 0 - 1 · After meals · 5 days — mg counts and schedules
-                      validated deterministically before rendering.
-                    </p>
                   </div>
 
-                  <div
-                    dir="rtl"
-                    className="p-4 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] space-y-2"
-                  >
-                    <div className="text-xs font-bold text-[var(--accent)]">
-                      RTL · Urdu Script Lock
+                  <div className="sm:col-span-7 space-y-4">
+                    <div className="p-4 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] space-y-2">
+                      <div className="text-xs font-bold text-[var(--accent)]">
+                        LTR · Template Lock (EN / HI / TE / TA / BN / MR)
+                      </div>
+                      <div className="text-sm font-bold text-[var(--ink)]">
+                        Amoxicillin 500 mg
+                      </div>
+                      <p className="text-xs text-[var(--ink-muted)] tabular-nums">
+                        1 - 0 - 1 · After meals · 5 days — mg counts and
+                        schedules validated deterministically before rendering.
+                      </p>
                     </div>
-                    <div className="text-sm font-bold text-[var(--ink)]">
-                      اموکسیسلین 500 mg
+
+                    <div
+                      dir="rtl"
+                      className="p-4 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] space-y-2"
+                    >
+                      <div className="text-xs font-bold text-[var(--accent)]">
+                        RTL · Urdu Script Lock
+                      </div>
+                      <div className="text-sm font-bold text-[var(--ink)]">
+                        اموکسیسلین 500 mg
+                      </div>
+                      <p className="text-xs text-[var(--ink-muted)] tabular-nums">
+                        1 - 0 - 1 · کھانے کے بعد · 5 دن — علامات کم ہونے کے
+                        باوجود 5 دن کا مکمل کورس پورا کریں۔
+                      </p>
                     </div>
-                    <p className="text-xs text-[var(--ink-muted)] tabular-nums">
-                      1 - 0 - 1 · کھانے کے بعد · 5 دن — علامات کم ہونے کے
-                      باوجود 5 دن کا مکمل کورس پورا کریں۔
-                    </p>
                   </div>
                 </div>
               </div>
