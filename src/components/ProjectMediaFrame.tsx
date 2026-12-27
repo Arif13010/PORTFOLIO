@@ -176,7 +176,7 @@ export default function ProjectMediaFrame({
         >
           <span className={mutedClass}>Prescription OCR</span>
           <span className={`font-medium ${accentText}`}>
-            Gemini + Tesseract.js
+            Gemini 3 Proxy Chain
           </span>
         </div>
 
@@ -209,7 +209,7 @@ export default function ProjectMediaFrame({
           className={`flex items-center justify-between pt-2.5 border-t text-xs font-mono ${ruleClass} ${mutedClass}`}
         >
           <span>Capacitor 8 Android</span>
-          <span>v2.0 APK</span>
+          <span>v2.9 APK</span>
         </div>
       </div>
     );

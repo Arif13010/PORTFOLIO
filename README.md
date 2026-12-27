@@ -10,12 +10,12 @@ Personal developer portfolio built with **React 19, TypeScript, Vite 6, Tailwind
 
 ### 1. [RigForge AI](https://github.com/Arif13010/RigForge-AI) ([Live Demo](https://rigforge-ai.vercel.app))
 - **Problem:** LLMs alone frequently hallucinate incompatible CPU sockets, mismatched DDR4/DDR5 kits, or undersized PSUs.
-- **Engineering Decision:** Deterministic TypeScript rule engine (`compatibilityEngine.ts`) runs *ahead* of optional Gemini recommendations across 105 parts, paired with a 4-way spec comparator (`partComparison.ts`), D3 budget charts, and dual INR/USD pricing.
-- **Verification:** Automated `node:test` unit coverage across core compatibility and comparison engines.
+- **Engineering Decision:** Deterministic TypeScript rule engine (`compatibilityEngine.ts`) and slot-by-slot AI build auditor run *ahead* of optional Gemini recommendations across 105 parts, paired with a 4-way spec comparator (`partComparison.ts`), D3 budget charts, live-synced USD/INR pricing across Amazon, Flipkart, and Newegg, and Buyhatke-style price history verdicts.
+- **Verification:** 11 automated `node:test` unit checks across catalog, currency, compatibility, comparator, retailers, and red-flag auditing.
 
-### 2. [PillSync](https://github.com/Arif13010/PillSync) ([Android APK v2.0](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk))
-- **Problem:** Patients and elderly caregivers struggle to decode handwritten prescriptions or verify exact medicine dosages across regional Indian scripts.
-- **Engineering Decision:** Hybrid OCR pipeline (Gemini Vision + client-side `Tesseract.js` fallback), 2-layer template-first translation across **7 Indian languages** (including RTL Urdu) with bidirectional number-preservation checks, clinical adherence & refill-runway gauges, bottle supply tracking, offline IndexedDB persistence, and Capacitor 8 local Android alarms.
+### 2. [PillSync](https://github.com/Arif13010/PillSync) ([Android APK v2.9](https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk))
+- **Problem:** Patients and elderly caregivers struggle to decode messy cursive prescriptions or verify exact medicine dosages across regional Indian scripts without configuring API keys.
+- **Engineering Decision:** Zero-key stateless Cloudflare Worker proxy (`pillsync-proxy`, per-IP rate limiting, `Cache-Control: no-store`) fronting an accuracy-verified Gemini 3 two-pass OCR chain (`gemini-3-flash-preview` → `gemini-3.5-flash-lite` → `gemini-3.8-flash`, 18s failover), interactive crop & Readability Gate, line-crop verification strips, deterministic translation across **7 Indian languages** (including RTL Urdu), DPDP-compliant WebCrypto storage, encrypted `.pillsync.json` backups, 15 unit test suites, and Capacitor 8 local Android alarms + home widget.
 
 ![PillSync Preview](public/projects/pillsync.png)
 

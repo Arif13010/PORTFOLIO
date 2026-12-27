@@ -65,12 +65,12 @@ export const PROJECTS: Project[] = [
     category: "Full-Stack Web · PC Configurator",
     filterGroup: "web",
     plainSummary:
-      "Checks whether the PC parts you pick actually work together, then compares them side by side with prices in INR and USD.",
+      "Checks whether PC parts actually work together, tracks Amazon/Flipkart/Newegg price history, and compares builds in INR and USD.",
     tagline:
-      "Deterministic PC hardware compatibility engine, 4-way Smartprix-style comparator & INR/USD catalog.",
-    impactBadge: "105 Parts · 7 Unit Tests",
+      "Deterministic PC compatibility engine, 4-way spec matrix, live USD/INR FX sync & price history intelligence.",
+    impactBadge: "105 Parts · 11 Unit Tests",
     description:
-      "Custom PC builder combining deterministic socket, RAM, clearance, and PSU validation across 105 parts with INR/USD retail links, D3 budget breakdowns, and optional Gemini recommendations.",
+      "Custom PC builder combining deterministic socket, RAM, clearance, and PSU validation across 105 parts with live-synced INR/USD pricing (Amazon, Flipkart, Newegg), Buyhatke-style price history, D3 budget breakdowns, and slot-by-slot AI build auditing.",
     challenge:
       "LLMs frequently suggest incompatible CPU sockets, mismatched DDR4/DDR5 kits, or undersized PSUs when picking PC parts from prompts alone.",
     image: "/projects/rigforge-ai.png",
@@ -104,15 +104,15 @@ export const PROJECTS: Project[] = [
     year: "2026",
     stats: [
       { label: "Catalog", value: "105 Parts" },
-      { label: "Currencies", value: "INR / USD" },
-      { label: "Validation", value: "Deterministic" },
+      { label: "Retailers", value: "3 Marketplaces" },
+      { label: "Unit Tests", value: "11 Passing" },
     ],
     longDescription:
-      "RigForge AI places deterministic TypeScript rule checking ahead of LLM reasoning. It validates CPU sockets, memory generation, GPU length against chassis clearance, cooler height/TDP, and transient PSU wattage across 105 parts, while providing 4-way Smartprix-style spec comparisons, D3 budget allocation charts, and printable PDF build sheets.",
+      "RigForge AI places deterministic TypeScript rule checking ahead of LLM reasoning. It validates CPU sockets, memory generation, GPU length against chassis clearance, cooler height/TDP, and transient PSU wattage across 105 parts, pairing a 4-way spec comparator, live-synced USD/INR pricing across Amazon, Flipkart, and Newegg with 30D/90D/1Y price history verdicts, D3 budget charts, shareable permalink builds, and Reddit Markdown/PDF export.",
     highlights: [
-      "Deterministic rule engine (`compatibilityEngine.ts`) catching hardware blockers offline before rendering suggestions",
-      "Side-by-side 4-part spec comparator (`partComparison.ts`) highlighting category winners and quantified advantages",
-      "Dual INR/USD pricing (`USD_TO_INR_RATE = 93`) with automated `node:test` unit coverage across core engines",
+      "Deterministic rule engine (`compatibilityEngine.ts`) and slot-by-slot AI build auditor catching real red flags (ATX 3.0 PSU, cooler/airflow, BIOS, RAM balance)",
+      "Live runtime USD/INR FX auto-sync across Amazon, Flipkart & Newegg with Buyhatke-style 30D/90D/1Y price history and Buy Now/Fair/Wait verdicts",
+      "4-way spec comparator (`partComparison.ts`), Auto-Fill Empty Slots, `?build=` permalinks, and 11 automated `node:test` unit checks",
     ],
     links: [
       {
@@ -130,44 +130,44 @@ export const PROJECTS: Project[] = [
   {
     id: "pillsync",
     title: "PillSync",
-    category: "Android & Web · OCR Companion",
+    category: "Android & Web · Rx OCR Companion",
     filterGroup: "mobile",
     plainSummary:
-      "Reads handwritten prescriptions from a photo and explains dosages in 7 Indian languages, with reminders on Android.",
+      "Reads handwritten prescriptions from a photo with zero API key setup and explains dosages in 7 Indian languages, with Android reminders.",
     tagline:
-      "Handwritten prescription reader, 7-language Indian translator, and offline Android reminder companion.",
-    impactBadge: "v2.0 APK · 7 Languages",
+      "Zero-key Cloudflare Worker OCR proxy, two-pass Gemini 3 handwriting reader, 7-language translator & Android reminder app.",
+    impactBadge: "v2.9 APK · 7 Languages",
     description:
-      "Combines server-side Gemini Vision OCR with client-side Tesseract.js fallback, template-first regional translation, IndexedDB persistence, and native Android notifications.",
+      "Combines a stateless rate-limited Cloudflare Worker proxy (`pillsync-proxy`) with an accuracy-verified Gemini 3 two-pass OCR chain, blue-ink crop preprocessing, deterministic prescription normalization, WebCrypto-encrypted storage, and native Capacitor 8 Android alarms.",
     challenge:
-      "Patients and elderly caregivers struggle to interpret handwritten prescriptions or verify exact medicine dosages across Indian regional scripts.",
+      "Patients and elderly caregivers struggle to interpret messy cursive doctor handwriting or verify exact medicine dosages across Indian regional scripts without configuring API keys.",
     image: "/projects/pillsync.png",
     imageAlt: "PillSync Android prescription OCR scanner and 7-language dosage breakdown",
     tech: [
       "TypeScript",
       "React 19",
-      "Express",
+      "Cloudflare Workers",
       "Capacitor 8",
-      "Tesseract.js",
+      "Gemini 3 API",
       "IndexedDB",
-      "Gemini API",
+      "WebCrypto",
     ],
     year: "2026",
     stats: [
+      { label: "Release", value: "v2.9 APK" },
       { label: "Scripts", value: "7 Languages" },
-      { label: "Release", value: "v2.0 APK" },
-      { label: "Storage", value: "IndexedDB" },
+      { label: "Test Suites", value: "15 Passing" },
     ],
     longDescription:
-      "PillSync decodes doctor prescriptions from camera photos, gallery uploads, HEIC files, or PDFs using pre-OCR blur checks, Gemini structured extraction, and local Tesseract.js fallback. Structured dosages map deterministically into English, Hindi, Urdu (RTL), Telugu, Bengali, Marathi, and Tamil with numeric preservation checks, clinical adherence and refill-runway gauges, plain-English briefs, bottle supply tracking, and Capacitor local alarms on Android.",
+      "PillSync decodes doctor prescriptions from camera photos, gallery uploads, HEIC files, or PDFs using edge-to-edge cropping, blue-ink contrast enhancement, and a Readability Gate before calling a stateless, DPDP-compliant Cloudflare Worker proxy (`pillsync-proxy`). Its accuracy-verified Gemini 3 chain (`gemini-3-flash-preview` -> `gemini-3.5-flash-lite` -> `gemini-3.8-flash` with 18s failover) extracts verbatim lines and `box_2d` crops, normalizes 22 dosage forms and Indian medical shorthand, translates deterministically into 7 Indian languages (incl. RTL Urdu), and stores records with lazy-decrypted WebCrypto + Capacitor 8 Android reminders and a home-screen Mark Taken widget.",
     highlights: [
-      "2-layer translation architecture separating deterministic dosage templates from free-text translation",
-      "Clinical adherence ring, refill-runway gauge, 2-second glance widget, and plain-English dosage/supply briefs",
-      "Offline-first IndexedDB store paired with a signed Capacitor 8 Android release APK & home widget (v2.0)",
+      "Zero-key stateless Cloudflare Worker proxy (`pillsync-proxy`) with per-IP rate limiting, `Cache-Control: no-store`, and 18s Gemini 3 failover verified for zero blank-image hallucinations",
+      "Interactive crop & Readability Gate plus line-crop verification strips (`<85%` confidence), Indian shorthand normalization (22 dosage forms), and duplicate-ingredient guard",
+      "DPDP Act 2023 WebCrypto storage, encrypted `.pillsync.json` backups, 30-day doctor adherence/CSV/PDF exports, 15 unit test suites, and signed Capacitor 8 Android APK (v2.9)",
     ],
     links: [
       {
-        label: "Download APK (v2.0)",
+        label: "Download APK (v2.9)",
         url: "https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk",
         kind: "apk",
       },
@@ -185,36 +185,55 @@ export const SKILL_PILLARS: SkillPillar[] = [
     id: "frontend",
     title: "01 / Web & Interface Engineering",
     description:
-      "Building responsive React 19 interfaces in strict TypeScript with Tailwind CSS, Vite, Three.js / R3F, D3 data charts, and jsPDF export pipelines.",
+      "Building responsive React 19 interfaces in strict TypeScript with Tailwind CSS, Vite, Three.js, D3 data charts, and jsPDF export pipelines.",
     tags: ["TypeScript", "React 19", "Tailwind CSS", "Vite", "Three.js", "D3.js"],
   },
   {
     id: "backend",
-    title: "02 / Backend APIs & Persistence",
+    title: "02 / Backend APIs, Edge & Persistence",
     description:
-      "Writing REST endpoints in Node.js + Express, serverless Vercel handlers, browser-side IndexedDB stores, and JSON-backed domain engines.",
-    tags: ["Node.js", "Express", "IndexedDB", "Vercel Functions", "REST APIs"],
+      "Writing REST endpoints in Node.js + Express, stateless Cloudflare Worker proxies, Vercel functions, WebCrypto-encrypted IndexedDB stores, and JSON-backed domain engines.",
+    tags: ["Node.js", "Express", "Cloudflare Workers", "IndexedDB", "WebCrypto"],
   },
   {
     id: "mobile",
     title: "03 / Android Packaging & Offline UX",
     description:
-      "Packaging React web builds into signed Android release APKs with Capacitor 8, local notification scheduling, HEIC/PDF ingestion, and RTL typography.",
+      "Packaging React web builds into signed Android release APKs with Capacitor 8, home-screen Chronometer widgets, local notifications, HEIC/PDF ingestion, and RTL typography.",
     tags: ["Capacitor 8", "Android APK", "Local Notifications", "RTL Scripts", "jsPDF"],
   },
   {
     id: "ai",
-    title: "04 / AI Integration & Testing",
+    title: "04 / AI Integration & Verification",
     description:
-      "Pairing Google Gemini structured outputs (@google/genai) with deterministic fallbacks (tesseract.js, rule validators) verified by automated unit tests.",
-    tags: ["Gemini API", "Tesseract.js", "node:test / tsx"],
+      "Pairing accuracy-verified Gemini 3 structured outputs (`@google/genai`) with deterministic validators, failover chains, and automated unit test suites.",
+    tags: ["Gemini 3 API", "Structured Outputs", "Rule Engines", "node:test / tsx"],
   },
 ];
 
 export const MILESTONES: MilestoneItem[] = [
   {
+    id: "pillsync-release",
+    period: "Dec 2026",
+    roleOrTitle: "PillSync v2.9 — Zero-Key Android APK",
+    organization: "GitHub Releases (com.pillsync.app)",
+    type: "Shipped Product",
+    summary:
+      "Upgraded from v2.0 to v2.9: shipped the zero-key Cloudflare Worker OCR proxy, hallucination-verified Gemini 3 failover chain (18s timeout), interactive crop & Readability Gate, WebCrypto backups, 15 test suites, and signed Capacitor 8 APK.",
+    tags: ["Capacitor 8", "Cloudflare Workers", "Gemini 3", "v2.9 APK"],
+  },
+  {
+    id: "rigforge-milestone",
+    period: "Dec 2026",
+    roleOrTitle: "RigForge AI — Price Intelligence & Audit Update",
+    organization: "Vercel + GitHub Public Release",
+    type: "Shipped Product",
+    summary:
+      "Expanded the 105-part PC configurator with live USD/INR FX sync across Amazon, Flipkart, and Newegg, Buyhatke-style price history verdicts, slot-by-slot AI red-flag auditing, and 11 passing unit tests.",
+    tags: ["React 19", "Express", "D3.js", "11 Tests"],
+  },
+  {
     id: "mcet",
-    // TODO: Add month-level start/expected graduation dates when finalized
     period: PROFILE.graduationYear
       ? `2024 – ${PROFILE.graduationYear}`
       : "2024 – PRESENT",
@@ -229,27 +248,5 @@ export const MILESTONES: MilestoneItem[] = [
       "MCET",
       ...(PROFILE.graduationYear ? [`Class of ${PROFILE.graduationYear}`] : []),
     ],
-  },
-  {
-    id: "rigforge-milestone",
-    // TODO: Add exact release month (e.g., "Nov 2026")
-    period: "2026",
-    roleOrTitle: "RigForge AI — Web App & Unit Suite",
-    organization: "Vercel + GitHub Public Release",
-    type: "Shipped Product",
-    summary:
-      "Built a 105-part PC configurator with deterministic socket/clearance/PSU checks, Smartprix-style 4-way comparison, INR/USD currency support, and passing unit tests.",
-    tags: ["React 19", "Express", "D3.js", "105 Parts"],
-  },
-  {
-    id: "pillsync-release",
-    // TODO: Add exact release month for v2.0 APK
-    period: "2026",
-    roleOrTitle: "PillSync v2.0 — Signed Android APK",
-    organization: "GitHub Releases (com.pillsync.app)",
-    type: "Shipped Product",
-    summary:
-      "Shipped handwritten prescription OCR (Gemini + offline Tesseract.js), 7 Indian language translations, clinical adherence & refill-runway gauges, bottle supply tracking, IndexedDB storage, and Capacitor Android APK builds.",
-    tags: ["Capacitor 8", "Tesseract.js", "7 Languages", "v2.0 APK"],
   },
 ];

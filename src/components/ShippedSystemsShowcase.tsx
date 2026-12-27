@@ -71,8 +71,8 @@ export const SYSTEM_SLIDES: SystemSpecimenSlide[] = [
     projectId: "pillsync",
     indexLabel: "05",
     shortLabel: "Android APK",
-    title: "PillSync v2.0 APK",
-    subtitle: "IndexedDB store & Capacitor local alarms",
+    title: "PillSync v2.9 APK",
+    subtitle: "Zero-key Worker proxy & Capacitor alarms",
     kind: "pillsync-offline",
   },
 ];
@@ -422,7 +422,7 @@ export default function ShippedSystemsShowcase({
                             Metformin 500 mg
                           </span>
                           <span className={`block truncate ${muted}`}>
-                            Gemini Vision + Tesseract.js fallback
+                            Zero-key Gemini 3 chain · 18s failover
                           </span>
                         </div>
                         <span className={`shrink-0 ${muted}`}>1 - 0 - 1</span>
@@ -456,7 +456,7 @@ export default function ShippedSystemsShowcase({
                     >
                       <span className={muted}>Offline Android Runtime</span>
                       <span className={`font-medium tabular-nums ${accentText}`}>
-                        v2.0 Signed APK
+                        v2.9 Signed APK
                       </span>
                     </div>
 
