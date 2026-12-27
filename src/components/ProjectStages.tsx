@@ -851,7 +851,7 @@ export default function ProjectStages({
                 {/* Clean Phone Screenshot */}
                 <div className="sm:col-span-5 flex justify-center">
                   <div className="w-full max-w-[205px] rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] p-2">
-                    <div className="aspect-[9/19] w-full rounded-[12px] overflow-hidden bg-[#0C0D0C]">
+                    <div className="aspect-[390/844] w-full rounded-[12px] overflow-hidden bg-[#0C0D0C]">
                       <img
                         src="/projects/pillsync.png"
                         alt={pillsync.imageAlt || pillsync.title}
