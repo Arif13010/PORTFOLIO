@@ -16,11 +16,12 @@ export const PROFILE = {
   graduationYear: "2028",
   email: "syedaafaqarif2021@gmail.com",
   githubUrl: "https://github.com/Arif13010",
-  rigforgeLiveUrl: "https://rigforge-ai.vercel.app",
+  // TODO: Add your LinkedIn profile URL (e.g. "https://www.linkedin.com/in/your-handle")
+  linkedinUrl: "",
   pillsyncReleaseUrl: "https://github.com/Arif13010/PillSync/releases/latest",
   pillsyncApkUrl:
     "https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk",
-  statusText: "Open to SWE & Full-Stack Internships · Hyderabad or Remote",
+  statusText: "Open to SWE & Full-Stack Internships · 2026",
 };
 
 export const SECTIONS: ActiveSection[] = [
@@ -110,7 +111,11 @@ export const PROJECTS: Project[] = [
       { label: "Unit Tests", value: "11 Passing" },
     ],
     longDescription:
-      "RigForge AI places deterministic TypeScript rule checking ahead of LLM reasoning. It validates CPU sockets, memory generation, GPU length against chassis clearance, cooler height/TDP, and transient PSU wattage across 105 parts, pairing a 4-way spec comparator, live-synced USD/INR pricing across Amazon, Flipkart, and Newegg with 30D/90D/1Y price history verdicts, D3 budget charts, shareable permalink builds, and Reddit Markdown/PDF export.",
+      "RigForge AI places deterministic TypeScript rule checking ahead of LLM reasoning. It validates CPU sockets, memory generation, GPU length against chassis clearance, cooler height/TDP, and transient PSU wattage across 105 parts, pairing a 4-way spec matrix, live-synced USD/INR pricing across Amazon, Flipkart, and Newegg with 30D/90D/1Y price history verdicts, D3 budget charts, shareable permalink builds, and PDF export.",
+    tradeOffs:
+      "Chose a curated 105-SKU local JSON catalog over live web scraping so compatibility rules execute deterministically offline with zero rate limits or stale price parsing.",
+    verification:
+      "11 automated node:test unit suites covering CPU/motherboard socket matching, DDR4/DDR5 constraints, GPU/cooler clearance, transient PSU headroom, and 4-way comparator deltas.",
     highlights: [
       "Deterministic rule engine (`compatibilityEngine.ts`) and slot-by-slot AI build auditor catching real red flags (ATX 3.0 PSU, cooler/airflow, BIOS, RAM balance)",
       "Live runtime USD/INR FX auto-sync across Amazon, Flipkart & Newegg with Buyhatke-style 30D/90D/1Y price history and Buy Now/Fair/Wait verdicts",
@@ -161,7 +166,11 @@ export const PROJECTS: Project[] = [
       { label: "Test Suites", value: "15 Passing" },
     ],
     longDescription:
-      "PillSync decodes doctor prescriptions from camera photos, gallery uploads, HEIC files, or PDFs using edge-to-edge cropping, blue-ink contrast enhancement, and a Readability Gate before calling a stateless, DPDP-compliant Cloudflare Worker proxy (`pillsync-proxy`). Its accuracy-verified Gemini 3 chain (`gemini-3-flash-preview` -> `gemini-3.5-flash-lite` -> `gemini-3.8-flash` with 18s failover) extracts verbatim lines and `box_2d` crops, normalizes 22 dosage forms and Indian medical shorthand, translates deterministically into 7 Indian languages (incl. RTL Urdu), and stores records with lazy-decrypted WebCrypto + Capacitor 8 Android reminders and a home-screen Mark Taken widget.",
+      "PillSync decodes doctor prescriptions from camera photos, gallery uploads, HEIC files, or PDFs using edge-to-edge cropping, blue-ink contrast enhancement, and a Readability Gate before calling a stateless, DPDP-compliant Cloudflare Worker proxy (`pillsync-proxy`). Its accuracy-verified Gemini 3 chain (`gemini-3-flash-preview` -> `gemini-3.5-flash-lite` -> `gemini-3.8-flash` with 18s failover) extracts verbatim lines and `box_2d` crops, normalizes 22 dosage forms and Indian medical shorthand, translates deterministically into 7 Indian languages (incl. RTL Urdu), and stores records with WebCrypto + Capacitor 8 Android reminders.",
+    tradeOffs:
+      "Separated deterministic dosage templates from free-text LLM translation and stored schedules in client-side WebCrypto IndexedDB instead of a cloud database so patient data stays private and alarms fire offline.",
+    verification:
+      "15 automated unit test suites covering translation, form-inference, reminder-scheduler, and local-OCR via tsx, plus signed Capacitor 8 Android APK (v2.9) tested on device.",
     highlights: [
       "Zero-key stateless Cloudflare Worker proxy (`pillsync-proxy`) with per-IP rate limiting, `Cache-Control: no-store`, and 18s Gemini 3 failover verified for zero blank-image hallucinations",
       "Interactive crop & Readability Gate plus line-crop verification strips (`<85%` confidence), Indian shorthand normalization (22 dosage forms), and duplicate-ingredient guard",
@@ -186,34 +195,34 @@ export const SKILL_PILLARS: SkillPillar[] = [
   {
     id: "frontend",
     title: "01 / Web & Interface Engineering",
+    usedIn: "Used in: RigForge AI & PillSync",
     description:
-      "Building responsive React 19 interfaces in strict TypeScript with Tailwind CSS, Vite, Three.js, D3 data charts, and jsPDF export pipelines.",
+      "Building responsive React 19 interfaces in strict TypeScript with Tailwind CSS, Vite, Three.js / R3F, and D3 data visualizations.",
     tags: ["TypeScript", "React 19", "Tailwind CSS", "Vite", "Three.js", "D3.js"],
-    usedIn: "RigForge AI · PillSync",
   },
   {
     id: "backend",
     title: "02 / Backend APIs, Edge & Persistence",
+    usedIn: "Used in: RigForge AI & PillSync",
     description:
       "Writing REST endpoints in Node.js + Express, stateless Cloudflare Worker proxies, Vercel functions, WebCrypto-encrypted IndexedDB stores, and JSON-backed domain engines.",
     tags: ["Node.js", "Express", "Cloudflare Workers", "IndexedDB", "WebCrypto"],
-    usedIn: "RigForge AI · PillSync",
   },
   {
     id: "mobile",
     title: "03 / Android Packaging & Offline UX",
+    usedIn: "Used in: PillSync",
     description:
-      "Packaging React web builds into signed Android release APKs with Capacitor 8, home-screen Chronometer widgets, local notifications, HEIC/PDF ingestion, and RTL typography.",
+      "Packaging React web builds into signed Android release APKs with Capacitor 8, home-screen Chronometer widgets, local notification scheduling, HEIC/PDF ingestion, jsPDF exports, and RTL typography.",
     tags: ["Capacitor 8", "Android APK", "Local Notifications", "RTL Scripts", "jsPDF"],
-    usedIn: "PillSync",
   },
   {
     id: "ai",
     title: "04 / AI Integration & Verification",
+    usedIn: "Used in: RigForge AI & PillSync",
     description:
       "Pairing accuracy-verified Gemini 3 structured outputs (`@google/genai`) with deterministic validators, failover chains, and automated unit test suites.",
     tags: ["Gemini 3 API", "Structured Outputs", "Rule Engines", "node:test / tsx"],
-    usedIn: "RigForge AI · PillSync",
   },
 ];
 
@@ -226,33 +235,26 @@ export const MILESTONES: MilestoneItem[] = [
     type: "Shipped Product",
     summary:
       "Upgraded from v2.0 to v2.9: shipped the zero-key Cloudflare Worker OCR proxy, hallucination-verified Gemini 3 failover chain (18s timeout), interactive crop & Readability Gate, WebCrypto backups, 15 test suites, and signed Capacitor 8 APK.",
-    tags: ["Capacitor 8", "Cloudflare Workers", "Gemini 3", "v2.9 APK"],
+    tags: ["v2.0 → v2.9", "Cloudflare Workers", "RTL Urdu", "Signed APK"],
   },
   {
     id: "rigforge-milestone",
     period: "Dec 2026",
-    roleOrTitle: "RigForge AI — Price Intelligence & Audit Update",
+    roleOrTitle: "RigForge AI — Full-Stack PC Configurator",
     organization: "Vercel + GitHub Public Release",
     type: "Shipped Product",
     summary:
-      "Expanded the 105-part PC configurator with live USD/INR FX sync across Amazon, Flipkart, and Newegg, Buyhatke-style price history verdicts, slot-by-slot AI red-flag auditing, and 11 passing unit tests.",
-    tags: ["React 19", "Express", "D3.js", "11 Tests"],
+      "Expanded the 105-part PC configurator with live USD/INR FX sync across Amazon, Flipkart, and Newegg, price history verdicts, slot-by-slot AI red-flag auditing, and 11 unit tests covering socket, clearance, and PSU rules.",
+    tags: ["105 SKUs", "11 Unit Tests", "4-Way Matrix", "INR / USD"],
   },
   {
     id: "mcet",
-    period: PROFILE.graduationYear
-      ? `2024 – ${PROFILE.graduationYear}`
-      : "2024 – PRESENT",
-    roleOrTitle: "B.E. in Computer Science & Engineering",
+    period: "2024 – Present (Expected 2028)",
+    roleOrTitle: "B.E. CSE — Computer Science & Engineering",
     organization: "Methodist College of Engineering & Technology · Hyderabad",
     type: "Education",
     summary:
-      "Undergraduate CSE coursework focused on data structures, algorithms, software architecture, and practical application engineering.",
-    tags: [
-      "DSA",
-      "DBMS",
-      "OS",
-      "Software Architecture",
-    ],
+      "Undergraduate CSE coursework focused on core systems foundations, software architecture, and shipping production-tested applications alongside academics.",
+    tags: ["DSA", "DBMS", "OS", "Software Engineering"],
   },
 ];

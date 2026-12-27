@@ -35,6 +35,8 @@ export interface Project {
   year: string;
   stats: ProjectStats[];
   longDescription: string;
+  tradeOffs?: string;
+  verification?: string;
   highlights: string[];
   links?: ProjectLink[];
 }
@@ -49,9 +51,9 @@ export interface ActiveSection {
 export interface SkillPillar {
   id: string;
   title: string;
+  usedIn: string;
   description: string;
   tags: string[];
-  usedIn?: string;
 }
 
 export interface MilestoneItem {

@@ -1,127 +1,126 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Project } from "./types";
 import { SECTIONS } from "./data";
+import { SKINS, type SkinId } from "./lib/designTokens";
 import PortfolioUI from "./components/PortfolioUI";
 
+const VALID_SKINS: SkinId[] = ["industrial", "hardware", "blueprint"];
+
 export default function App() {
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
+  const [skin, setSkin] = useState<SkinId>(() => {
     try {
-      if (typeof window !== "undefined") {
-        const saved = window.localStorage.getItem("portfolio-theme");
-        if (saved === "light" || saved === "dark") return saved;
+      const saved = window.localStorage.getItem("portfolio-skin");
+      if (saved && VALID_SKINS.includes(saved as SkinId)) {
+        return saved as SkinId;
       }
     } catch {
-      // Ignore storage access errors
+      // Ignore storage read errors
     }
-    return "dark";
+    return "industrial";
   });
 
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSectionIndex, setActiveSectionIndex] = useState(0);
+  const [activeSectionId, setActiveSectionId] = useState<string>("about");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const activeIndexRef = useRef(0);
+  const [isNotFound, setIsNotFound] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const p = window.location.pathname;
+    return p !== "/" && p !== "/index.html";
+  });
 
-  const isLight = theme === "light";
+  const activeSectionRef = useRef<string>("about");
 
   useEffect(() => {
+    document.documentElement.setAttribute("data-skin", skin);
+    const meta = SKINS.find((s) => s.id === skin);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta && meta) {
+      themeMeta.setAttribute("content", meta.themeColor);
+    }
     try {
-      window.localStorage.setItem("portfolio-theme", theme);
+      window.localStorage.setItem("portfolio-skin", skin);
     } catch {
       // Ignore storage write errors
     }
-    document.documentElement.style.colorScheme = theme;
-    document.documentElement.style.setProperty(
-      "--scrollbar-thumb",
-      isLight ? "rgba(13, 13, 12, 0.22)" : "rgba(244, 241, 234, 0.22)"
-    );
-    document.documentElement.style.setProperty(
-      "--accent",
-      isLight ? "#C9340E" : "#FF4D1F"
-    );
-    document.body.style.backgroundColor = isLight ? "#FAFAFA" : "#09090B";
-    document.body.style.color = isLight ? "#18181B" : "#F4F4F5";
-  }, [theme, isLight]);
+  }, [skin]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight;
-      const winHeight = window.innerHeight;
-      const progress =
-        docHeight > winHeight
-          ? Math.min(1, Math.max(0, scrollY / (docHeight - winHeight)))
-          : 0;
+    if (isNotFound) return;
 
-      setScrollProgress(progress);
-    };
+    const sectionIds = SECTIONS.map((s) => s.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const sectionElements = SECTIONS.map((s) =>
-      document.getElementById(s.id)
-    ).filter((el): el is HTMLElement => el !== null);
-    if (sectionElements.length === 0) return;
+    const ratios = new Map<string, number>();
 
     const observer = new IntersectionObserver(
       (entries) => {
-        let bestEntry: IntersectionObserverEntry | null = null;
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            if (
-              !bestEntry ||
-              entry.intersectionRatio > bestEntry.intersectionRatio
-            ) {
-              bestEntry = entry;
-            }
+          ratios.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0
+          );
+        }
+
+        // If scrolled to the very bottom, lock Contact as active
+        const atBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 48;
+        if (atBottom && activeSectionRef.current !== "contact") {
+          activeSectionRef.current = "contact";
+          setActiveSectionId("contact");
+          return;
+        }
+
+        let bestId = activeSectionRef.current;
+        let bestRatio = 0;
+        for (const id of sectionIds) {
+          const r = ratios.get(id) ?? 0;
+          if (r > bestRatio) {
+            bestRatio = r;
+            bestId = id;
           }
         }
-        if (bestEntry) {
-          const idx = SECTIONS.findIndex(
-            (s) => s.id === bestEntry?.target.id
-          );
-          if (idx !== -1 && idx !== activeIndexRef.current) {
-            activeIndexRef.current = idx;
-            setActiveSectionIndex(idx);
-          }
+        if (bestRatio > 0 && bestId !== activeSectionRef.current) {
+          activeSectionRef.current = bestId;
+          setActiveSectionId(bestId);
         }
       },
       {
-        rootMargin: "-20% 0px -20% 0px",
-        threshold: [0.15, 0.35, 0.6],
+        rootMargin: "-15% 0px -25% 0px",
+        threshold: [0, 0.15, 0.3, 0.5, 0.75],
       }
     );
 
-    sectionElements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isNotFound]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  const handleResetRoute = () => {
+    try {
+      window.history.pushState({}, "", "/");
+    } catch {
+      // Ignore history errors
+    }
+    setIsNotFound(false);
+    setActiveSectionId("about");
   };
 
   return (
-    <div
-      className={`relative isolate min-h-screen w-full max-w-full overflow-x-clip transition-colors duration-200 ${
-        isLight ? "bg-[#FAFAFA] text-[#18181B]" : "bg-[#09090B] text-[#F4F4F5]"
-      }`}
-    >
-      <PortfolioUI
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        activeSectionIndex={activeSectionIndex}
-        scrollProgress={scrollProgress}
-        selectedProject={selectedProject}
-        onCloseProject={() => setSelectedProject(null)}
-        onSelectProject={(project) => setSelectedProject(project)}
-        isResumeOpen={isResumeOpen}
-        onOpenResume={() => setIsResumeOpen(true)}
-        onCloseResume={() => setIsResumeOpen(false)}
-      />
-    </div>
+    <PortfolioUI
+      skin={skin}
+      onSelectSkin={setSkin}
+      activeSectionId={activeSectionId}
+      selectedProject={selectedProject}
+      onCloseProject={() => setSelectedProject(null)}
+      onSelectProject={(project) => setSelectedProject(project)}
+      isResumeOpen={isResumeOpen}
+      onOpenResume={() => setIsResumeOpen(true)}
+      onCloseResume={() => setIsResumeOpen(false)}
+      isNotFound={isNotFound}
+      onResetRoute={handleResetRoute}
+    />
   );
 }
