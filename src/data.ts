@@ -1,4 +1,5 @@
 import {
+  CoreModuleItem,
   Project,
   ActiveSection,
   SkillPillar,
@@ -256,5 +257,37 @@ export const MILESTONES: MilestoneItem[] = [
     summary:
       "Undergraduate CSE coursework focused on core systems foundations, software architecture, and shipping production-tested applications alongside academics.",
     tags: ["DSA", "DBMS", "OS", "Software Engineering"],
+  },
+];
+
+export const CORE_MODULES: CoreModuleItem[] = [
+  {
+    id: "compatibility-engine",
+    name: "compatibilityEngine.ts",
+    repo: "RigForge AI",
+    summary: "Deterministic socket, DDR, clearance, and PSU rule engine.",
+    url: "https://github.com/Arif13010/RigForge-AI/blob/main/src/utils/compatibilityEngine.ts",
+  },
+  {
+    id: "part-comparison",
+    name: "partComparison.ts",
+    repo: "RigForge AI",
+    summary: "4-way spec matrix with USD/INR FX sync and price history verdicts.",
+    url: "https://github.com/Arif13010/RigForge-AI/blob/main/src/utils/partComparison.ts",
+  },
+  {
+    id: "pillsync-proxy",
+    name: "pillsync-proxy",
+    repo: "PillSync",
+    summary:
+      "Stateless zero-key Cloudflare Worker with per-IP rate limit and 18s Gemini 3 failover.",
+    url: "https://github.com/Arif13010/PillSync/blob/main/worker/src/index.ts",
+  },
+  {
+    id: "encrypted-backup",
+    name: "Encrypted .pillsync.json",
+    repo: "PillSync",
+    summary: "DPDP-compliant WebCrypto backup stored locally in IndexedDB.",
+    url: "https://github.com/Arif13010/PillSync/blob/main/src/services/crypto.ts",
   },
 ];

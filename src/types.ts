@@ -65,3 +65,11 @@ export interface MilestoneItem {
   summary: string;
   tags: string[];
 }
+
+export interface CoreModuleItem {
+  id: string;
+  name: string;
+  repo: string;
+  summary: string;
+  url: string;
+}

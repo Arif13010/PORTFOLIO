@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Project } from "../types";
 import {
+  CORE_MODULES,
   MILESTONES,
   PROFILE,
   PROJECTS,
@@ -408,6 +409,69 @@ export default function PortfolioUI({
                       </div>
                     );
                   })}
+                </div>
+              </div>
+            </section>
+
+            {/* CORE MODULES / SANDBOX LEDGER */}
+            <section
+              id="modules"
+              aria-labelledby="modules-heading"
+              className="scroll-mt-20 w-full py-16 sm:py-24 px-4 sm:px-8 border-b-[1.5px] border-[var(--border)]"
+            >
+              <div className="max-w-7xl mx-auto space-y-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <h2
+                    id="modules-heading"
+                    className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-[var(--ink)]"
+                  >
+                    Core modules / Sandbox
+                  </h2>
+                  <span className="text-sm font-medium text-[var(--ink-muted)] tabular-nums">
+                    Direct Source Links · GitHub
+                  </span>
+                </div>
+
+                <div className="rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] divide-y-[1.5px] divide-[var(--border)] overflow-hidden">
+                  {CORE_MODULES.map((mod, idx) => (
+                    <a
+                      key={mod.id}
+                      href={mod.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center hover:bg-[var(--bg)] transition-colors"
+                    >
+                      <div className="md:col-span-4 flex items-baseline gap-4 min-w-0">
+                        <span className="text-xs font-bold text-[var(--accent)] tabular-nums shrink-0">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-base font-bold text-[var(--ink)] truncate">
+                          {mod.name}
+                        </span>
+                      </div>
+
+                      <div className="md:col-span-2">
+                        <span className="inline-block whitespace-nowrap px-2 py-1 rounded-[12px] border border-[var(--ink-muted)]/30 bg-[var(--bg)]/60 text-xs font-medium text-[var(--ink-muted)]">
+                          {mod.repo}
+                        </span>
+                      </div>
+
+                      <p className="md:col-span-5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                        {mod.summary}
+                      </p>
+
+                      <div className="md:col-span-1 flex md:justify-end">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                          <span className="md:sr-only">View source</span>
+                          <ArrowUpRight
+                            className="w-4 h-4 shrink-0"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </a>
+                  ))}
                 </div>
               </div>
             </section>
