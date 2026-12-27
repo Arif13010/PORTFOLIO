@@ -625,12 +625,12 @@ export default function ProjectStages({
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-                <span>Full-Stack Web · PC Configurator</span>
+                <span>RigForge AI · Full-Stack Web</span>
                 <span>{rigforge.year}</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[var(--ink)]">
-                {rigforge.title}
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--ink)]">
+                Catching incompatible PC builds before a prompt guesses wrong
               </h3>
 
               <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-muted)]">
@@ -726,6 +726,32 @@ export default function ProjectStages({
               </div>
             </div>
 
+            {/* 3-Cell Verified Metric Strip */}
+            <div className="grid grid-cols-3 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] divide-x-[1.5px] divide-[var(--border)] overflow-hidden tabular-nums">
+              <div className="p-2 sm:p-4">
+                <div className="text-base sm:text-lg font-bold text-[var(--ink)]">
+                  105
+                </div>
+                <div className="text-xs text-[var(--ink-muted)]">Parts</div>
+              </div>
+              <div className="p-2 sm:p-4">
+                <div className="text-base sm:text-lg font-bold text-[var(--ink)]">
+                  3
+                </div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  Marketplaces
+                </div>
+              </div>
+              <div className="p-2 sm:p-4">
+                <div className="text-base sm:text-lg font-bold text-[var(--ink)]">
+                  11
+                </div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  Passing Tests
+                </div>
+              </div>
+            </div>
+
             {/* Stage 01 Links */}
             <div className="flex flex-wrap items-center gap-2 pt-4 border-t-[1.5px] border-[var(--border)]">
               <button
@@ -767,12 +793,12 @@ export default function ProjectStages({
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 order-2 lg:order-1">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-                <span>Android &amp; Web · Rx OCR Companion</span>
+                <span>PillSync · Android &amp; Web</span>
                 <span>{pillsync.year}</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[var(--ink)]">
-                {pillsync.title}
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[var(--ink)]">
+                Decoding handwritten prescriptions across seven Indian scripts
               </h3>
 
               <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-muted)]">
@@ -885,6 +911,30 @@ export default function ProjectStages({
                     </>
                   )}
                 </motion.div>
+              </div>
+            </div>
+
+            {/* 3-Cell Verified Metric Strip */}
+            <div className="grid grid-cols-3 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] divide-x-[1.5px] divide-[var(--border)] overflow-hidden tabular-nums">
+              <div className="p-2 sm:p-4">
+                <div className="text-base sm:text-lg font-bold text-[var(--ink)]">
+                  v2.9
+                </div>
+                <div className="text-xs text-[var(--ink-muted)]">APK</div>
+              </div>
+              <div className="p-2 sm:p-4">
+                <div className="text-base sm:text-lg font-bold text-[var(--ink)]">
+                  7
+                </div>
+                <div className="text-xs text-[var(--ink-muted)]">Languages</div>
+              </div>
+              <div className="p-2 sm:p-4">
+                <div className="text-base sm:text-lg font-bold text-[var(--ink)]">
+                  15
+                </div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  Test Suites
+                </div>
               </div>
             </div>
 
