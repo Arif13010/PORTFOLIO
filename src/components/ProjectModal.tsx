@@ -4,18 +4,23 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Check,
+  Copy,
   Download,
   Github,
   X,
 } from "lucide-react";
 import { Project, ProjectLink } from "../types";
 import { SPRING_TACTILE } from "../lib/designTokens";
+import { buildShareableProjectUrl } from "../lib/deepLinks";
+import type { ToastKind } from "./ToastShelf";
 
 interface ProjectModalProps {
   project: Project | null;
   projects: Project[];
   onSelectProject: (project: Project) => void;
   onClose: () => void;
+  onNotify?: (text: string, kind: ToastKind) => void;
 }
 
 function getActionLabel(link: ProjectLink): string {
@@ -121,6 +126,7 @@ export default function ProjectModal({
   projects,
   onSelectProject,
   onClose,
+  onNotify,
 }: ProjectModalProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -128,6 +134,7 @@ export default function ProjectModal({
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const [mediaMode, setMediaMode] = useState<"screenshot" | "flow">("screenshot");
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const gallery =
     project?.gallery && project.gallery.length > 0
@@ -150,6 +157,7 @@ export default function ProjectModal({
     if (project) {
       setMediaMode("screenshot");
       setGalleryIndex(0);
+      setCopiedLink(false);
       if (!dialog.open) {
         previousFocusRef.current = document.activeElement as HTMLElement | null;
         document.body.style.overflow = "hidden";
@@ -206,6 +214,25 @@ export default function ProjectModal({
       project.highlights.length > 0
   );
 
+  const handleCopyProjectLink = async () => {
+    if (!project) return;
+    const url = buildShareableProjectUrl(window.location.origin, project.id);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedLink(true);
+      onNotify?.(
+        `Copied direct link to ${project.title} — share it right to this case study.`,
+        "success"
+      );
+      window.setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      onNotify?.(
+        "Clipboard blocked here — the browser URL bar already holds this case study link.",
+        "error"
+      );
+    }
+  };
+
   return (
     <dialog
       ref={dialogRef}
@@ -217,7 +244,7 @@ export default function ProjectModal({
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      className="case-study-dialog m-auto w-[calc(100%-24px)] sm:w-full max-w-3xl max-h-[90vh] p-0 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] shadow-none overflow-y-auto"
+      className="case-study-dialog m-auto w-[calc(100%-24px)] sm:w-full max-w-3xl max-h-[90vh] p-0 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] shadow-none overflow-y-auto"
     >
       {project && (
         <motion.div
@@ -229,15 +256,15 @@ export default function ProjectModal({
           transition={prefersReducedMotion ? { duration: 0 } : SPRING_TACTILE}
           className="flex flex-col"
         >
-          {/* Sticky Header Bar with Prev / Next Stepper & Close */}
-          <div className="sticky top-0 z-10 px-6 py-4 bg-[var(--surface)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
+          {/* Sticky Header Bar with Prev / Next Stepper, Copy Link & Close */}
+          <div className="sticky top-0 z-10 px-6 py-4 bg-[var(--surface)] border-b-[1.5px] border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => stepProject(-1)}
                 disabled={totalProjects < 2}
                 aria-label="Previous project case study"
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer disabled:opacity-40"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer disabled:opacity-40"
               >
                 <ArrowLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Prev</span>
@@ -252,23 +279,39 @@ export default function ProjectModal({
                 onClick={() => stepProject(1)}
                 disabled={totalProjects < 2}
                 aria-label="Next project case study"
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer disabled:opacity-40"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer disabled:opacity-40"
               >
                 <span>Next</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
-            <button
-              ref={closeBtnRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close case study"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer"
-            >
-              <span>Esc</span>
-              <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopyProjectLink}
+                aria-label={`Copy direct link to ${project.title}`}
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer"
+              >
+                {copiedLink ? (
+                  <Check className="w-4 h-4 text-[var(--status-ok)]" strokeWidth={1.75} aria-hidden="true" />
+                ) : (
+                  <Copy className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                )}
+                <span>{copiedLink ? "Copied!" : "Copy Link"}</span>
+              </button>
+
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={onClose}
+                aria-label="Close case study"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer"
+              >
+                <span>Esc</span>
+                <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
           {/* Modal Body */}

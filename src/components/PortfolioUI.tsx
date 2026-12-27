@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   FileText,
   Mail,
   Menu,
+  Search,
   X,
 } from "lucide-react";
 import { Project } from "../types";
@@ -25,6 +26,7 @@ import ProjectStages from "./ProjectStages";
 import WalkthroughSwitcher from "./WalkthroughSwitcher";
 import ProjectModal from "./ProjectModal";
 import ResumeModal from "./ResumeModal";
+import CommandPalette from "./CommandPalette";
 import ToastShelf, { type ToastKind, type ToastMessage } from "./ToastShelf";
 
 interface PortfolioUIProps {
@@ -59,7 +61,44 @@ export default function PortfolioUI({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  useEffect(() => {
+    const handleGlobalKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inEditable = Boolean(
+        target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT" ||
+            target.isContentEditable)
+      );
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+        return;
+      }
+
+      if (
+        e.key === "/" &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !inEditable &&
+        !selectedProject &&
+        !isResumeOpen &&
+        !commandOpen
+      ) {
+        e.preventDefault();
+        setCommandOpen(true);
+      }
+    };
+
+    window.addEventListener("keydown", handleGlobalKey);
+    return () => window.removeEventListener("keydown", handleGlobalKey);
+  }, [selectedProject, isResumeOpen, commandOpen]);
 
   const pushToast = (text: string, kind: ToastKind = "success") => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -203,6 +242,16 @@ export default function PortfolioUI({
                 );
               })}
             </div>
+
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              aria-label="Open quick jump menu (Ctrl+K)"
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] text-xs font-bold cursor-pointer hover:bg-[var(--bg)] transition-colors tabular-nums"
+            >
+              <Search className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              <span className="hidden lg:inline">Ctrl+K</span>
+            </button>
 
             <button
               type="button"
@@ -805,8 +854,24 @@ export default function PortfolioUI({
         projects={PROJECTS}
         onSelectProject={onSelectProject}
         onClose={onCloseProject}
+        onNotify={pushToast}
       />
       <ResumeModal isOpen={isResumeOpen} onClose={onCloseResume} />
+      <CommandPalette
+        isOpen={commandOpen}
+        skin={skin}
+        onClose={() => setCommandOpen(false)}
+        onJumpToSection={scrollToSection}
+        onInspectProjectById={(projectId) => {
+          const found = PROJECTS.find((p) => p.id === projectId);
+          if (found) onSelectProject(found);
+        }}
+        onOpenResume={onOpenResume}
+        onCopyEmail={handleCopyEmail}
+        onToggleSkin={() =>
+          handleSkinChange(skin === "industrial" ? "hardware" : "industrial")
+        }
+      />
     </div>
   );
 }

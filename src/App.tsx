@@ -1,12 +1,36 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Project } from "./types";
-import { SECTIONS } from "./data";
+import { PROJECTS, SECTIONS } from "./data";
 import { SKINS, type SkinId } from "./lib/designTokens";
+import { buildDeepLinkSearch, parseDeepLink } from "./lib/deepLinks";
 import PortfolioUI from "./components/PortfolioUI";
 
 const VALID_SKINS: SkinId[] = ["industrial", "hardware"];
 
+function getInitialRouteState() {
+  if (typeof window === "undefined") {
+    return {
+      isNotFound: false,
+      project: null as Project | null,
+      resumeOpen: false,
+    };
+  }
+  const p = window.location.pathname;
+  const isNotFound = p !== "/" && p !== "/index.html";
+  if (isNotFound) {
+    return { isNotFound: true, project: null, resumeOpen: false };
+  }
+  const parsed = parseDeepLink(window.location.search, window.location.hash);
+  const project = parsed.projectId
+    ? PROJECTS.find((item) => item.id === parsed.projectId) || null
+    : null;
+  const resumeOpen = !project && parsed.resumeOpen;
+  return { isNotFound: false, project, resumeOpen };
+}
+
 export default function App() {
+  const initialRoute = useRef(getInitialRouteState());
+
   const [skin, setSkin] = useState<SkinId>(() => {
     try {
       const saved = window.localStorage.getItem("portfolio-skin");
@@ -20,15 +44,67 @@ export default function App() {
   });
 
   const [activeSectionId, setActiveSectionId] = useState<string>("about");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [isNotFound, setIsNotFound] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const p = window.location.pathname;
-    return p !== "/" && p !== "/index.html";
-  });
+  const [selectedProject, setSelectedProject] = useState<Project | null>(
+    initialRoute.current.project
+  );
+  const [isResumeOpen, setIsResumeOpen] = useState<boolean>(
+    initialRoute.current.resumeOpen
+  );
+  const [isNotFound, setIsNotFound] = useState<boolean>(
+    initialRoute.current.isNotFound
+  );
 
   const activeSectionRef = useRef<string>("about");
+
+  const syncHistory = useCallback(
+    (project: Project | null, resumeOpen: boolean) => {
+      if (typeof window === "undefined") return;
+      const nextSearch = buildDeepLinkSearch({
+        projectId: project?.id ?? null,
+        resumeOpen,
+      });
+      const targetUrl = `${window.location.pathname}${nextSearch}`;
+      const currentUrl = `${window.location.pathname}${window.location.search}`;
+      if (currentUrl !== targetUrl) {
+        try {
+          window.history.pushState(
+            { projectId: project?.id ?? null, resumeOpen },
+            "",
+            targetUrl
+          );
+        } catch {
+          // Ignore history push errors in restricted contexts
+        }
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    const handleRouteSync = () => {
+      const p = window.location.pathname;
+      if (p !== "/" && p !== "/index.html") {
+        setIsNotFound(true);
+        setSelectedProject(null);
+        setIsResumeOpen(false);
+        return;
+      }
+      setIsNotFound(false);
+      const parsed = parseDeepLink(window.location.search, window.location.hash);
+      const project = parsed.projectId
+        ? PROJECTS.find((item) => item.id === parsed.projectId) || null
+        : null;
+      setSelectedProject(project);
+      setIsResumeOpen(!project && parsed.resumeOpen);
+    };
+
+    window.addEventListener("popstate", handleRouteSync);
+    window.addEventListener("hashchange", handleRouteSync);
+    return () => {
+      window.removeEventListener("popstate", handleRouteSync);
+      window.removeEventListener("hashchange", handleRouteSync);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-skin", skin);
@@ -64,7 +140,6 @@ export default function App() {
           );
         }
 
-        // If scrolled to the very bottom, lock Contact as active
         const atBottom =
           window.innerHeight + window.scrollY >=
           document.documentElement.scrollHeight - 48;
@@ -98,6 +173,33 @@ export default function App() {
     return () => observer.disconnect();
   }, [isNotFound]);
 
+  const handleSelectProject = useCallback(
+    (project: Project) => {
+      setIsNotFound(false);
+      setIsResumeOpen(false);
+      setSelectedProject(project);
+      syncHistory(project, false);
+    },
+    [syncHistory]
+  );
+
+  const handleCloseProject = useCallback(() => {
+    setSelectedProject(null);
+    syncHistory(null, false);
+  }, [syncHistory]);
+
+  const handleOpenResume = useCallback(() => {
+    setIsNotFound(false);
+    setSelectedProject(null);
+    setIsResumeOpen(true);
+    syncHistory(null, true);
+  }, [syncHistory]);
+
+  const handleCloseResume = useCallback(() => {
+    setIsResumeOpen(false);
+    syncHistory(selectedProject, false);
+  }, [selectedProject, syncHistory]);
+
   const handleResetRoute = () => {
     try {
       window.history.pushState({}, "", "/");
@@ -105,6 +207,8 @@ export default function App() {
       // Ignore history errors
     }
     setIsNotFound(false);
+    setSelectedProject(null);
+    setIsResumeOpen(false);
     setActiveSectionId("about");
   };
 
@@ -114,11 +218,11 @@ export default function App() {
       onSelectSkin={setSkin}
       activeSectionId={activeSectionId}
       selectedProject={selectedProject}
-      onCloseProject={() => setSelectedProject(null)}
-      onSelectProject={(project) => setSelectedProject(project)}
+      onCloseProject={handleCloseProject}
+      onSelectProject={handleSelectProject}
       isResumeOpen={isResumeOpen}
-      onOpenResume={() => setIsResumeOpen(true)}
-      onCloseResume={() => setIsResumeOpen(false)}
+      onOpenResume={handleOpenResume}
+      onCloseResume={handleCloseResume}
       isNotFound={isNotFound}
       onResetRoute={handleResetRoute}
     />
