@@ -10,7 +10,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           'motion-vendor': ['motion', 'lucide-react'],
-          'three-vendor': ['three'],
         },
       },
     },

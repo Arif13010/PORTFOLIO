@@ -672,7 +672,7 @@ export default function PortfolioUI({
                       </span>
                     </a>
 
-                    {PROFILE.linkedinUrl ? (
+                    {PROFILE.linkedinUrl && (
                       <a
                         href={PROFILE.linkedinUrl}
                         target="_blank"
@@ -689,27 +689,6 @@ export default function PortfolioUI({
                           />
                         </span>
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          pushToast(
-                            "LinkedIn link is being updated — email syedaafaqarif2021@gmail.com anytime.",
-                            "skin"
-                          )
-                        }
-                        className="w-full p-4 flex items-center justify-between gap-4 text-sm font-medium text-left hover:bg-[var(--surface)] transition-colors cursor-pointer"
-                      >
-                        <span>LinkedIn</span>
-                        <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-muted)]">
-                          <span>Add URL in data.ts</span>
-                          <ArrowUpRight
-                            className="w-4 h-4 shrink-0"
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        </span>
-                      </button>
                     )}
 
                     <button
