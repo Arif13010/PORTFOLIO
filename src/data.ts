@@ -221,7 +221,7 @@ export const SKILL_PILLARS: SkillPillar[] = [
     title: "04 / AI Integration & Verification",
     usedIn: "Used in: RigForge AI & PillSync",
     description:
-      "Pairing accuracy-verified Gemini 3 structured outputs (`@google/genai`) with deterministic validators, failover chains, and automated unit test suites.",
+      "Pairing accuracy-verified Gemini 3 structured outputs (@google/genai) with deterministic validators, failover chains, and automated unit test suites.",
     tags: ["Gemini 3 API", "Structured Outputs", "Rule Engines", "node:test / tsx"],
   },
 ];

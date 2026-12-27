@@ -25,9 +25,9 @@ const FOCUS_ENTRIES = [
   {
     id: "pillsync",
     tabLabel: "02 · PillSync v2.9",
-    subtitle: "Zero-key Android OCR & 7-language dosage app",
+    subtitle: "Offline-first Android OCR & 7-language dosage app",
     logLine:
-      "Routing a two-pass Gemini 3 failover chain through a stateless Cloudflare Worker proxy, with RTL Urdu & 6 Indian scripts, WebCrypto backups, and Capacitor 8 alarms.",
+      "Pairing zero-key Gemini 3 OCR failover with WebCrypto IndexedDB, RTL Urdu & 6 Indian scripts, and Capacitor 8 dose alarms.",
   },
 ] as const;
 

@@ -850,13 +850,13 @@ export default function ProjectStages({
               <div className="p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center flex-1">
                 {/* Clean Phone Screenshot */}
                 <div className="sm:col-span-5 flex justify-center">
-                  <div className="w-full max-w-[240px] rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] p-2">
-                    <div className="aspect-[4/5] w-full rounded-[12px] overflow-hidden bg-[#0C0D0C]">
+                  <div className="w-full max-w-[205px] rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] p-2">
+                    <div className="aspect-[9/19] w-full rounded-[12px] overflow-hidden bg-[#0C0D0C]">
                       <img
                         src="/projects/pillsync.png"
                         alt={pillsync.imageAlt || pillsync.title}
-                        width={1280}
-                        height={800}
+                        width={390}
+                        height={844}
                         loading="lazy"
                         className="w-full h-full object-cover object-top block"
                       />
