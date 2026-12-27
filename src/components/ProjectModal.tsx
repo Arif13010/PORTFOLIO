@@ -304,6 +304,7 @@ export default function ProjectModal({
               <button
                 ref={closeBtnRef}
                 type="button"
+                autoFocus
                 onClick={onClose}
                 aria-label="Close case study"
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors cursor-pointer"

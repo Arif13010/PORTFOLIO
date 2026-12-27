@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   Copy,
@@ -227,50 +227,54 @@ export default function CommandPalette({
     );
   }, [actions, query]);
 
+  const safeActiveIndex =
+    filtered.length > 0 ? Math.min(activeIndex, filtered.length - 1) : 0;
+
   useEffect(() => {
-    if (activeIndex >= filtered.length) {
-      setActiveIndex(0);
+    if (activeIndex !== safeActiveIndex) {
+      setActiveIndex(safeActiveIndex);
     }
-  }, [filtered.length, activeIndex]);
+  }, [activeIndex, safeActiveIndex]);
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (filtered.length === 0) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((prev) => (prev + 1) % filtered.length);
+      e.stopPropagation();
+      setActiveIndex((safeActiveIndex + 1) % filtered.length);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+      e.stopPropagation();
+      setActiveIndex((safeActiveIndex - 1 + filtered.length) % filtered.length);
     } else if (e.key === "Enter") {
       e.preventDefault();
-      filtered[activeIndex]?.onSelect();
+      e.stopPropagation();
+      const target = filtered[safeActiveIndex];
+      if (target) {
+        window.setTimeout(() => target.onSelect(), 0);
+      }
     }
   };
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="no-print fixed inset-0 z-[85] flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60">
-          <div className="fixed inset-0" onClick={onClose} />
+  if (!isOpen) return null;
 
-          <motion.div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Quick jump command palette"
-            tabIndex={-1}
-            initial={
-              prefersReducedMotion ? false : { opacity: 0, y: -12, scale: 0.98 }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: -8, scale: 0.98 }
-            }
-            transition={prefersReducedMotion ? { duration: 0 } : SPRING_TACTILE}
-            className="relative w-full max-w-xl rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] overflow-hidden"
-          >
+  return (
+    <div className="no-print fixed inset-0 z-[85] flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60">
+      <div className="fixed inset-0" onClick={onClose} />
+
+      <motion.div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Quick jump command palette"
+        tabIndex={-1}
+        initial={
+          prefersReducedMotion ? false : { opacity: 0, y: -12, scale: 0.98 }
+        }
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={prefersReducedMotion ? { duration: 0 } : SPRING_TACTILE}
+        className="relative w-full max-w-xl rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] overflow-hidden"
+      >
             {/* Search Input Header */}
             <div className="px-4 py-3 bg-[var(--surface)] border-b-[1.5px] border-[var(--border)] flex items-center gap-3">
               <Search
@@ -313,7 +317,7 @@ export default function CommandPalette({
                 </div>
               ) : (
                 filtered.map((item, idx) => {
-                  const active = idx === activeIndex;
+                  const active = idx === safeActiveIndex;
                   return (
                     <button
                       key={item.id}
@@ -322,7 +326,7 @@ export default function CommandPalette({
                       aria-selected={active}
                       onMouseEnter={() => setActiveIndex(idx)}
                       onClick={item.onSelect}
-                      className={`w-full px-4 py-3 flex items-center justify-between gap-4 text-left text-sm cursor-pointer transition-colors ${
+                      className={`w-full px-4 py-3 flex items-center justify-between gap-4 text-left text-sm cursor-pointer ${
                         active
                           ? "bg-[var(--accent)] text-[var(--on-accent)] font-bold"
                           : "bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface)]"
@@ -353,8 +357,6 @@ export default function CommandPalette({
               <span>Esc to close</span>
             </div>
           </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+    </div>
   );
 }

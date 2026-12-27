@@ -849,14 +849,6 @@ export default function PortfolioUI({
       </main>
 
       <ToastShelf toasts={toasts} onDismiss={dismissToast} />
-      <ProjectModal
-        project={selectedProject}
-        projects={PROJECTS}
-        onSelectProject={onSelectProject}
-        onClose={onCloseProject}
-        onNotify={pushToast}
-      />
-      <ResumeModal isOpen={isResumeOpen} onClose={onCloseResume} />
       <CommandPalette
         isOpen={commandOpen}
         skin={skin}
@@ -872,6 +864,14 @@ export default function PortfolioUI({
           handleSkinChange(skin === "industrial" ? "hardware" : "industrial")
         }
       />
+      <ProjectModal
+        project={selectedProject}
+        projects={PROJECTS}
+        onSelectProject={onSelectProject}
+        onClose={onCloseProject}
+        onNotify={pushToast}
+      />
+      <ResumeModal isOpen={isResumeOpen} onClose={onCloseResume} />
     </div>
   );
 }
