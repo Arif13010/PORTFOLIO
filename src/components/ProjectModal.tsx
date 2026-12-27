@@ -306,7 +306,7 @@ export default function ProjectModal({
                 <div className="p-4 bg-[#0C0D0C]">
                   <div className="aspect-[16/10] w-full rounded-[12px] overflow-hidden border border-[#2A2E2A]">
                     <img
-                      src={project.image || "/projects/rigforge-ai.png"}
+                      src={project.image || "/projects/rigforge-ai.webp"}
                       alt={project.imageAlt || project.title}
                       width={1600}
                       height={1000}

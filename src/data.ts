@@ -77,22 +77,22 @@ export const PROJECTS: Project[] = [
       "Custom PC builder combining deterministic socket, RAM, clearance, and PSU validation across 105 parts with live-synced INR/USD pricing (Amazon, Flipkart, Newegg), Buyhatke-style price history, D3 budget breakdowns, and slot-by-slot AI build auditing.",
     challenge:
       "LLMs frequently suggest incompatible CPU sockets, mismatched DDR4/DDR5 kits, or undersized PSUs when picking PC parts from prompts alone.",
-    image: "/projects/rigforge-ai.png",
+    image: "/projects/rigforge-ai.webp",
     imageAlt: "RigForge AI landing hero, system ledger, and deterministic validation sequence",
     gallery: [
       {
         label: "Overview",
-        src: "/projects/rigforge-ai.png",
+        src: "/projects/rigforge-ai.webp",
         alt: "RigForge AI landing hero, system ledger, and deterministic validation sequence",
       },
       {
         label: "Builder Demo",
-        src: "/projects/rigforge-demo.png",
+        src: "/projects/rigforge-demo.webp",
         alt: "RigForge AI 8-slot System Builder showing verified compatibility, wattage headroom, and INR pricing",
       },
       {
         label: "Catalog & Audit",
-        src: "/projects/rigforge-catalog.png",
+        src: "/projects/rigforge-catalog.webp",
         alt: "RigForge AI parts catalog with compatibility filter and build health meter",
       },
     ],

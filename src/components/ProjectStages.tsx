@@ -603,8 +603,8 @@ export default function ProjectStages({
                   <img
                     src={
                       rigforgeView === "builder"
-                        ? "/projects/rigforge-demo.png"
-                        : "/projects/rigforge-ai.png"
+                        ? "/projects/rigforge-demo.webp"
+                        : "/projects/rigforge-ai.webp"
                     }
                     alt={
                       rigforgeView === "builder"
