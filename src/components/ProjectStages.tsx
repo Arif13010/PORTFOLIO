@@ -366,13 +366,16 @@ export default function ProjectStages({
 
   const [currency, setCurrency] = useState<"INR" | "USD">("INR");
   const [rigforgeChecked, setRigforgeChecked] = useState(false);
+  const [rigforgeBroken, setRigforgeBroken] = useState(false);
   const [rigforgeView, setRigforgeView] = useState<
-    "overview" | "builder" | "rules"
+    "overview" | "builder" | "rules" | "live"
   >("overview");
 
   const [pillsyncView, setPillsyncView] = useState<
-    "preview" | "architecture" | "rtl"
+    "preview" | "architecture" | "rtl" | "live"
   >("preview");
+  const [rxSlot, setRxSlot] = useState<"morning" | "night">("morning");
+  const [rxRtl, setRxRtl] = useState(false);
   const [localeIndex, setLocaleIndex] = useState(0);
   const [decodeStep, setDecodeStep] = useState<1 | 2 | 3>(3);
 
@@ -469,11 +472,126 @@ export default function ProjectStages({
                 >
                   Rules Engine
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setRigforgeView("live")}
+                  aria-pressed={rigforgeView === "live"}
+                  className={tabClass(rigforgeView === "live")}
+                >
+                  Live Window
+                </button>
               </div>
             </div>
 
             <div className="p-4 sm:p-6 flex items-center justify-center flex-1">
-              {rigforgeView === "rules" ? (
+              {rigforgeView === "live" ? (
+                <div className="w-full rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+                  {/* Window Titlebar */}
+                  <div className="px-4 py-3 border-b-[1.5px] border-[var(--border)] bg-[var(--bg)] flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-xs font-bold uppercase tracking-[0.04em] text-[var(--ink)] tabular-nums">
+                      rigforge-ai · compatibilityEngine.ts
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setRigforgeBroken((prev) => !prev)}
+                      className={`px-3 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] text-xs font-bold cursor-pointer transition-colors ${
+                        rigforgeBroken
+                          ? "bg-[var(--status-ok)] text-[#FAF9F7]"
+                          : "bg-[var(--accent)] text-[var(--on-accent)]"
+                      }`}
+                    >
+                      {rigforgeBroken ? "Fix it" : "Break it"}
+                    </button>
+                  </div>
+
+                  {/* Live Status Body */}
+                  <div className="p-4 sm:p-6 space-y-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span
+                        className={`text-lg font-bold tabular-nums ${
+                          rigforgeBroken
+                            ? "text-[var(--status-err)]"
+                            : "text-[var(--status-ok)]"
+                        }`}
+                      >
+                        {rigforgeBroken
+                          ? "0 / 3 Checks Passing — Blocked"
+                          : "3 / 3 Checks Passing — Ready"}
+                      </span>
+                      <span className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+                        {rigforgeBroken
+                          ? "Est. ~690W / 650W PSU"
+                          : "Est. ~460W / 850W PSU"}
+                      </span>
+                    </div>
+
+                    <div className="rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] divide-y-[1.5px] divide-[var(--border)] overflow-hidden">
+                      {(rigforgeBroken
+                        ? [
+                            {
+                              slot: "AM5 Socket",
+                              spec: "Ryzen 7 7800X3D vs B550 (AM4)",
+                              status: "CONFLICT",
+                            },
+                            {
+                              slot: "DDR5 Memory",
+                              spec: "32GB DDR5-6000 vs DDR4 DIMM slots",
+                              status: "CONFLICT",
+                            },
+                            {
+                              slot: "PSU Headroom",
+                              spec: "RTX 4090 (450W) on 650W Bronze PSU",
+                              status: "UNDERSIZED",
+                            },
+                          ]
+                        : [
+                            {
+                              slot: "AM5 Socket",
+                              spec: "Ryzen 7 7800X3D matched to B650 (AM5)",
+                              status: "PASS",
+                            },
+                            {
+                              slot: "DDR5 Memory",
+                              spec: "32GB DDR5-6000 matched to DDR5 slots",
+                              status: "PASS",
+                            },
+                            {
+                              slot: "PSU Headroom",
+                              spec: "RTX 4070 Super (220W) on 850W Gold PSU",
+                              status: "PASS",
+                            },
+                          ]
+                      ).map((row) => {
+                        const ok = row.status === "PASS";
+                        return (
+                          <div
+                            key={row.slot}
+                            className="p-4 flex items-center justify-between gap-4 text-xs"
+                          >
+                            <div className="space-y-1 min-w-0">
+                              <div className="font-bold text-[var(--ink)]">
+                                {row.slot}
+                              </div>
+                              <div className="text-[var(--ink-muted)] tabular-nums truncate">
+                                {row.spec}
+                              </div>
+                            </div>
+                            <span
+                              className={`font-bold uppercase tracking-[0.04em] tabular-nums shrink-0 ${
+                                ok
+                                  ? "text-[var(--status-ok)]"
+                                  : "text-[var(--status-err)]"
+                              }`}
+                            >
+                              {row.status}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              ) : rigforgeView === "rules" ? (
                 <div className="w-full space-y-4">
                   <div className="text-xs font-bold uppercase tracking-[0.04em] text-[var(--ink-muted)]">
                     Deterministic Compatibility Pipeline (105 SKUs · 11 Unit Tests)
@@ -521,7 +639,7 @@ export default function ProjectStages({
 
               <p className="text-xs font-medium leading-relaxed text-[var(--ink)] border-l-[1.5px] border-[var(--accent)] pl-3 tabular-nums">
                 Deterministic compatibility rules engine across 105 SKUs, 4-way
-                spec comparator, and 7 automated unit tests.
+                spec comparator, and 11 automated unit tests.
               </p>
 
               {/* Live Interactive Mini-Control */}
@@ -843,8 +961,101 @@ export default function ProjectStages({
                 >
                   RTL / OCR
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setPillsyncView("live")}
+                  aria-pressed={pillsyncView === "live"}
+                  className={tabClass(pillsyncView === "live")}
+                >
+                  Live Window
+                </button>
               </div>
             </div>
+
+            {pillsyncView === "live" && (
+              <div className="p-6 sm:p-8 flex flex-col items-center justify-center flex-1 gap-4">
+                {/* Phone-proportioned prescription notification frame */}
+                <div className="w-full max-w-[340px] rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+                  {/* Top Bar: Time + Toggle Controls */}
+                  <div className="px-4 py-3 border-b-[1.5px] border-[var(--border)] bg-[var(--bg)] flex items-center justify-between gap-2 text-xs font-bold tabular-nums">
+                    <span className="text-[var(--ink)]">
+                      {rxSlot === "morning" ? "08:00 Alarm" : "20:00 Alarm"}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setRxSlot((prev) =>
+                            prev === "morning" ? "night" : "morning"
+                          )
+                        }
+                        className="px-2 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] text-[11px] font-bold cursor-pointer hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+                      >
+                        {rxSlot === "morning" ? "Night" : "Morning"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setRxRtl((prev) => !prev)}
+                        aria-pressed={rxRtl}
+                        className={`px-2 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] text-[11px] font-bold cursor-pointer transition-colors ${
+                          rxRtl
+                            ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                            : "bg-[var(--surface)] text-[var(--ink)]"
+                        }`}
+                      >
+                        {rxRtl ? "LTR EN" : "RTL UR"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Notification Content */}
+                  <div dir={rxRtl ? "rtl" : "ltr"} className="p-4 space-y-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="space-y-1">
+                        <div className="text-xs font-bold uppercase tracking-[0.04em] text-[var(--accent)]">
+                          {rxRtl
+                            ? rxSlot === "morning"
+                              ? "صبح کی خوراک"
+                              : "رات کی خوراک"
+                            : rxSlot === "morning"
+                              ? "Morning Dose"
+                              : "Night Dose"}
+                        </div>
+                        <div className="text-base font-bold text-[var(--ink)]">
+                          {rxRtl ? "اموکسیسلین 500 mg" : "Amoxicillin 500 mg"}
+                        </div>
+                      </div>
+
+                      <span
+                        dir="ltr"
+                        className="px-2 py-1 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-xs font-bold text-[var(--ink)] tabular-nums shrink-0"
+                      >
+                        1 - 0 - 1
+                      </span>
+                    </div>
+
+                    <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+                      {rxRtl
+                        ? rxSlot === "morning"
+                          ? "ناشتے کے بعد ایک گلاس پانی کے ساتھ لیں۔ 5 دن کا پورا کورس مکمل کریں۔"
+                          : "رات کے کھانے کے بعد لیں۔ اگلا الارم کل صبح 08:00 پر بجے گا۔"
+                        : rxSlot === "morning"
+                          ? "Take with water after breakfast. Finish the full 5-day course."
+                          : "Take after dinner. Next reminder rings tomorrow at 08:00."}
+                    </p>
+
+                    <div className="pt-2 border-t-[1.5px] border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+                      <span className="text-[var(--ink-muted)] tabular-nums">
+                        {rxRtl ? "آف لائن محفوظ" : "Stored offline"}
+                      </span>
+                      <span className="font-bold text-[var(--status-ok)]">
+                        {rxRtl ? "عددی لاک آن" : "Dose Lock On"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {pillsyncView === "preview" && (
               <div className="p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center flex-1">

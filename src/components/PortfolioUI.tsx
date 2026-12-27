@@ -335,6 +335,31 @@ export default function PortfolioUI({
               copiedEmail={copiedEmail}
             />
 
+            {/* COVERAGE & LOCALIZATION STRIP (TEXT-ONLY) */}
+            <div
+              aria-label="Supported languages and marketplaces"
+              className="w-full bg-[var(--surface)] border-b-[1.5px] border-[var(--border)] px-4 sm:px-8 py-4"
+            >
+              <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-8 text-xs font-medium tabular-nums">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span className="font-bold uppercase tracking-[0.04em] text-[var(--accent)]">
+                    Scripts
+                  </span>
+                  <span className="text-[var(--ink-muted)]">
+                    EN · HI · UR (RTL) · TE · BN · MR · TA
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span className="font-bold uppercase tracking-[0.04em] text-[var(--accent)]">
+                    Marketplaces
+                  </span>
+                  <span className="text-[var(--ink-muted)]">
+                    Amazon · Flipkart · Newegg (INR / USD)
+                  </span>
+                </div>
+              </div>
+            </div>
+
             {/* SECTION 02: FULL-BLEED INTERACTIVE PRODUCT STAGES */}
             <ProjectStages
               projects={PROJECTS}
