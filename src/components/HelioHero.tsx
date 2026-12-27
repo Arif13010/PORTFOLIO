@@ -20,14 +20,14 @@ const FOCUS_ENTRIES = [
     tabLabel: "01 · RigForge AI",
     subtitle: "Live web PC configurator & deterministic rules engine",
     logLine:
-      "Validating 105 hardware SKUs across socket, DDR4/DDR5, GPU clearance, and transient PSU rules with 7 passing unit tests.",
+      "Validating 105 hardware SKUs across socket, DDR4/DDR5, GPU clearance, and transient PSU rules with 11 passing unit tests.",
   },
   {
     id: "pillsync",
-    tabLabel: "02 · PillSync v1.6",
-    subtitle: "Offline-first Android OCR & 7-language dosage app",
+    tabLabel: "02 · PillSync v2.9",
+    subtitle: "Zero-key Android OCR & 7-language dosage app",
     logLine:
-      "Pairing Gemini Vision with client-side Tesseract.js fallback, RTL Urdu & 6 Indian scripts, and Capacitor 8 local dose alarms.",
+      "Routing a two-pass Gemini 3 failover chain through a stateless Cloudflare Worker proxy, with RTL Urdu & 6 Indian scripts, WebCrypto backups, and Capacitor 8 alarms.",
   },
 ] as const;
 

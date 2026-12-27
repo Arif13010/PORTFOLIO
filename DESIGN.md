@@ -99,14 +99,14 @@ Strict **1 Background + 1 Accent** active at any time, driven by CSS custom prop
 - Ban generic system text (`"Copied to clipboard!"`, `"Error occurred"`).
 - **Exact Human Copy:**
   - **Email copied:** `"Copied syedaafaqarif2021@gmail.com — send something worth building."`
-  - **PillSync APK download:** `"Grabbing PillSync v1.6 APK. Signed, offline-first, zero Play Store needed."`
+  - **PillSync APK download:** `"Grabbing PillSync v2.9 APK. Signed, offline-first, zero Play Store needed."`
   - **Skin switched:** `"Switched skin to [Skin Name]. Same grid, different attitude."`
 
 ### Priority 3: Signature Moment (Passes the Delete Test)
 - **Tactile 3-Skin Hardware Switcher:** Pinned in a **solid, opaque, zero-bleed sticky top bar** (`bg-[var(--bg)]` / `bg-[var(--surface)]`, `border-[1.5px]`, zero transparency bleed), switching the entire portfolio skin (`industrial`, `hardware`, `blueprint`) instantaneously with a `SPRING_TACTILE` active indicator.
 - **Full-Bleed Interactive Product Stages** (replacing static cards):
   - **RigForge AI Stage:** Full-bleed showcase featuring a live, 1-click interactive **Compatibility & INR/USD Check Mini-Simulator** right on the page alongside the product preview, Live link, and Source link.
-  - **PillSync Stage:** Full-bleed showcase framing the mobile UI intentionally (no awkward beige matting) with a live interactive **Prescription Decode Slider / 7-Indian-Language Toggle** letting visitors preview how handwritten notes decode into Hindi, Telugu, Urdu (RTL), Tamil, Bengali, Marathi, and English dosage cards, plus APK v1.6 and Source links.
+  - **PillSync Stage:** Full-bleed showcase framing the mobile UI intentionally (no awkward beige matting) with a live interactive **Prescription Decode Slider / 7-Indian-Language Toggle** letting visitors preview how handwritten notes decode into Hindi, Telugu, Urdu (RTL), Tamil, Bengali, Marathi, and English dosage cards, plus APK v2.9 and Source links.
 
 ---
 

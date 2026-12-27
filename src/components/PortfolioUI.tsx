@@ -658,9 +658,9 @@ export default function PortfolioUI({
                       rel="noopener noreferrer"
                       className="p-4 flex items-center justify-between gap-4 text-sm font-medium hover:bg-[var(--surface)] transition-colors"
                     >
-                      <span>PillSync v1.6 · GitHub Release / APK</span>
+                      <span>PillSync v2.9 · GitHub Release / APK</span>
                       <span className="inline-flex items-center gap-2 text-xs text-[var(--ink-muted)] tabular-nums">
-                        <span>Android v1.6</span>
+                        <span>Android v2.9</span>
                         <ArrowUpRight
                           className="w-4 h-4 shrink-0"
                           strokeWidth={1.75}

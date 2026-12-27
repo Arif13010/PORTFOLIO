@@ -200,7 +200,7 @@ function PillSyncPipelineSvg() {
       {/* Connector down */}
       <path d="M 210 68 V 88" stroke="var(--border)" strokeWidth="1.5" />
 
-      {/* Node 2A: Gemini OCR + Node 2B: Tesseract Fallback */}
+      {/* Node 2A: Cloudflare Worker Proxy + Node 2B: Gemini 3 Failover */}
       <rect
         x={16}
         y={88}
@@ -229,7 +229,7 @@ function PillSyncPipelineSvg() {
         fontWeight="700"
         fontFamily="Space Grotesk, sans-serif"
       >
-        Gemini Structured OCR
+        Gemini 3 Two-Pass OCR
       </text>
       <text
         x={30}
@@ -238,7 +238,7 @@ function PillSyncPipelineSvg() {
         fontSize="10.5"
         fontFamily="Space Grotesk, sans-serif"
       >
-        JSON dosage schema
+        pillsync-proxy (zero key)
       </text>
 
       <rect
@@ -260,7 +260,7 @@ function PillSyncPipelineSvg() {
         fontWeight="700"
         fontFamily="Space Grotesk, sans-serif"
       >
-        02B · OFFLINE BRANCH
+        02B · FAILOVER CHAIN
       </text>
       <text
         x={232}
@@ -270,7 +270,7 @@ function PillSyncPipelineSvg() {
         fontWeight="700"
         fontFamily="Space Grotesk, sans-serif"
       >
-        Tesseract.js Fallback
+        18s Model Failover
       </text>
       <text
         x={232}
@@ -279,7 +279,7 @@ function PillSyncPipelineSvg() {
         fontSize="10.5"
         fontFamily="Space Grotesk, sans-serif"
       >
-        Zero-network local OCR
+        Flash / Lite / 3.8 chain
       </text>
 
       {/* Connector between 2A/2B and down to Node 3 */}
@@ -476,7 +476,7 @@ export default function ProjectStages({
               {rigforgeView === "rules" ? (
                 <div className="w-full space-y-4">
                   <div className="text-xs font-bold uppercase tracking-[0.04em] text-[var(--ink-muted)]">
-                    Deterministic Compatibility Pipeline (105 SKUs · 7 Unit Tests)
+                    Deterministic Compatibility Pipeline (105 SKUs · 11 Unit Tests)
                   </div>
                   <RigForgeRulesSvg />
                 </div>
@@ -787,14 +787,14 @@ export default function ProjectStages({
                   rel="noopener noreferrer"
                   onClick={() =>
                     onNotify(
-                      "Grabbing PillSync v1.6 APK. Signed, offline-first, zero Play Store needed.",
+                      "Grabbing PillSync v2.9 APK. Signed, offline-first, zero Play Store needed.",
                       "download"
                     )
                   }
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-[12px] border-[1.5px] border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] text-xs font-medium hover:bg-[var(--accent)] hover:text-[var(--on-accent)] transition-colors"
                 >
                   <Download className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>APK v1.6</span>
+                  <span>APK v2.9</span>
                 </a>
                 <a
                   href="https://github.com/Arif13010/PillSync"
@@ -809,7 +809,7 @@ export default function ProjectStages({
 
               <p className="text-xs text-[var(--ink-muted)]">
                 Desktop visitor? Test the interactive 7-language decoder above —
-                the v1.6 APK is signed for Android devices.
+                the v2.9 APK is signed for Android devices.
               </p>
             </div>
           </div>
@@ -817,7 +817,7 @@ export default function ProjectStages({
           {/* Right 7-col: Split Mobile Preview + Inline SVG Pipeline Diagram */}
           <div className="lg:col-span-7 bg-[var(--bg)] border-b-[1.5px] lg:border-b-0 lg:border-l-[1.5px] border-[var(--border)] flex flex-col justify-between order-1 lg:order-2">
             <div className="px-4 py-3 border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-              <span>Stage 02 / PillSync Android v1.6</span>
+              <span>Stage 02 / PillSync Android v2.9</span>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"

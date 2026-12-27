@@ -40,7 +40,7 @@ function ArchitectureFlowSvg({ projectId }: { projectId: string }) {
     projectId === "pillsync"
       ? [
           { step: "01", title: "Camera / HEIC / PDF", sub: "Pre-OCR blur check" },
-          { step: "02", title: "Gemini + Tesseract.js", sub: "Structured fallback" },
+          { step: "02", title: "Worker + Gemini 3", sub: "18s failover chain" },
           { step: "03", title: "7-Script Templates", sub: "Number-lock check" },
           { step: "04", title: "IndexedDB + Alarms", sub: "Capacitor 8 APK" },
         ]
@@ -48,7 +48,7 @@ function ArchitectureFlowSvg({ projectId }: { projectId: string }) {
           { step: "01", title: "8-Slot Part Pick", sub: "105-SKU JSON catalog" },
           { step: "02", title: "compatibilityEngine", sub: "Socket / DDR / PSU" },
           { step: "03", title: "partComparison.ts", sub: "4-way INR / USD" },
-          { step: "04", title: "Verified Build", sub: "7 node:test suites" },
+          { step: "04", title: "Verified Build", sub: "11 node:test suites" },
         ];
 
   return (
