@@ -15,8 +15,8 @@ export default function HelioHero({
 }: HelioHeroProps) {
   const isLight = theme === "light";
 
-  const secondary = isLight ? "text-[#52525B]" : "text-[#A1A1AA]";
-  const muted = isLight ? "text-[#71717A]" : "text-[#71717A]";
+  const secondary = isLight ? "text-[#52525B]" : "text-[#B4B4BC]";
+  const muted = isLight ? "text-[#595962]" : "text-[#9E9EA8]";
   const primaryBtn = isLight
     ? "bg-[#18181B] hover:bg-[#27272A] text-[#FAFAFA]"
     : "bg-[#F4F4F5] hover:bg-[#FFFFFF] text-[#09090B]";
@@ -28,7 +28,7 @@ export default function HelioHero({
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative w-full min-h-[88svh] pt-28 pb-16 flex flex-col justify-center"
+      className="relative w-full min-h-[88svh] pt-28 pb-16 scroll-mt-24 flex flex-col justify-center"
     >
       <div className="max-w-5xl mx-auto px-6 sm:px-10 w-full space-y-8">
         <p className={`font-mono text-xs ${muted}`}>

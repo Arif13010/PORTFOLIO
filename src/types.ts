@@ -51,6 +51,7 @@ export interface SkillPillar {
   title: string;
   description: string;
   tags: string[];
+  usedIn?: string;
 }
 
 export interface MilestoneItem {

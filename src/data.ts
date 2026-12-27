@@ -16,9 +16,11 @@ export const PROFILE = {
   graduationYear: "2028",
   email: "syedaafaqarif2021@gmail.com",
   githubUrl: "https://github.com/Arif13010",
+  rigforgeLiveUrl: "https://rigforge-ai.vercel.app",
+  pillsyncReleaseUrl: "https://github.com/Arif13010/PillSync/releases/latest",
   pillsyncApkUrl:
     "https://github.com/Arif13010/PillSync/releases/latest/download/PillSync.apk",
-  statusText: "Open to SWE & Full-Stack Internships · 2026",
+  statusText: "Open to SWE & Full-Stack Internships · Hyderabad or Remote",
 };
 
 export const SECTIONS: ActiveSection[] = [
@@ -187,6 +189,7 @@ export const SKILL_PILLARS: SkillPillar[] = [
     description:
       "Building responsive React 19 interfaces in strict TypeScript with Tailwind CSS, Vite, Three.js, D3 data charts, and jsPDF export pipelines.",
     tags: ["TypeScript", "React 19", "Tailwind CSS", "Vite", "Three.js", "D3.js"],
+    usedIn: "RigForge AI · PillSync",
   },
   {
     id: "backend",
@@ -194,6 +197,7 @@ export const SKILL_PILLARS: SkillPillar[] = [
     description:
       "Writing REST endpoints in Node.js + Express, stateless Cloudflare Worker proxies, Vercel functions, WebCrypto-encrypted IndexedDB stores, and JSON-backed domain engines.",
     tags: ["Node.js", "Express", "Cloudflare Workers", "IndexedDB", "WebCrypto"],
+    usedIn: "RigForge AI · PillSync",
   },
   {
     id: "mobile",
@@ -201,6 +205,7 @@ export const SKILL_PILLARS: SkillPillar[] = [
     description:
       "Packaging React web builds into signed Android release APKs with Capacitor 8, home-screen Chronometer widgets, local notifications, HEIC/PDF ingestion, and RTL typography.",
     tags: ["Capacitor 8", "Android APK", "Local Notifications", "RTL Scripts", "jsPDF"],
+    usedIn: "PillSync",
   },
   {
     id: "ai",
@@ -208,6 +213,7 @@ export const SKILL_PILLARS: SkillPillar[] = [
     description:
       "Pairing accuracy-verified Gemini 3 structured outputs (`@google/genai`) with deterministic validators, failover chains, and automated unit test suites.",
     tags: ["Gemini 3 API", "Structured Outputs", "Rule Engines", "node:test / tsx"],
+    usedIn: "RigForge AI · PillSync",
   },
 ];
 
@@ -243,10 +249,10 @@ export const MILESTONES: MilestoneItem[] = [
     summary:
       "Undergraduate CSE coursework focused on data structures, algorithms, software architecture, and practical application engineering.",
     tags: [
-      "B.E. CSE",
-      "Hyderabad",
-      "MCET",
-      ...(PROFILE.graduationYear ? [`Class of ${PROFILE.graduationYear}`] : []),
+      "DSA",
+      "DBMS",
+      "OS",
+      "Software Architecture",
     ],
   },
 ];
