@@ -78,10 +78,10 @@ Strict **1 Background + 1 Accent** active at any time, driven by CSS custom prop
 
 ## 6. Surface Specs (Strict Build Priority Order)
 
-### Priority 1: Widget (2-Second Recruiter Glance Card)
-- Anchored inside the Hero grid (eliminating dead right-hand space).
-- Displays **exactly 1 hero number** (`02` — `"Shipped Products Live"`) with a **live Hyderabad IST clock** (`tabular-nums`) and **1 primary action button** (`Copy Email` — `syedaafaqarif2021@gmail.com`).
-- Must be readable in 2 seconds flat.
+### Priority 1: Widget (`// dev_focus.log` Hero Card)
+- Anchored inside the Hero grid (`HelioHero.tsx`), eliminating dead right-hand space.
+- Top strip displays `HYDERABAD, IN · 2026`, a **live Hyderabad `IST` clock** (`tabular-nums`), and `READY`.
+- Interactive focus tabs (`01 · RigForge AI` / `02 · PillSync v2.9`) switch the live architecture log line and connect directly to `Inspect +`, followed by an inline email row (`syedaafaqarif2021@gmail.com` + compact `Copy email` button).
 
 ### Priority 2: Notifications (Human Micro-Feedback Engine)
 - Spring-settled (`SPRING_TACTILE`) toast system anchored **bottom-right** on desktop (`top-center` on mobile) with a thin spring countdown bar.
@@ -92,10 +92,11 @@ Strict **1 Background + 1 Accent** active at any time, driven by CSS custom prop
   - **Skin switched:** `"Switched skin to [Skin Name]. Same grid, different attitude."`
 
 ### Priority 3: Signature Moment (Passes the Delete Test)
-- **Tactile 2-Skin Hardware Switcher:** Pinned in a **solid, opaque, zero-bleed sticky top bar** (`bg-[var(--bg)]` / `bg-[var(--surface)]`, `border-[1.5px]`, zero transparency bleed), switching the entire portfolio skin (`industrial`, `hardware`) instantaneously with a `SPRING_TACTILE` active indicator.
-- **Full-Bleed Interactive Product Stages** (replacing static cards):
-  - **RigForge AI Stage:** Full-bleed showcase featuring a live, 1-click interactive **Compatibility & INR/USD Check Mini-Simulator** right on the page alongside the product preview, Live link, and Source link.
-  - **PillSync Stage:** Full-bleed showcase framing the mobile UI intentionally (no awkward beige matting) with a live interactive **Prescription Decode Slider / 7-Indian-Language Toggle** letting visitors preview how handwritten notes decode into Hindi, Telugu, Urdu (RTL), Tamil, Bengali, Marathi, and English dosage cards, plus APK v2.9 and Source links.
+- **Tactile 2-Skin Hardware Switcher:** Pinned in a **solid, opaque, zero-bleed sticky top bar** (`bg-[var(--bg)]`, `border-b-[1.5px]`, zero transparency bleed), switching the entire portfolio skin (`industrial`, `hardware`) instantaneously with a `SPRING_TACTILE` active indicator.
+- **Full-Bleed Interactive Product Stages & `Live Window` Tabs (`ProjectStages.tsx`):**
+  - **RigForge AI Stage:** Problem-outcome header, interactive `INR / USD` toggle + 1-click live GPU/chassis clearance simulator (`PASS` state), `Overview` / `8-Slot Builder` / `Rules Engine` / `Live Window` tabs, and a 3-cell `1.5px`-divided `tabular-nums` strip (`105 Parts | 3 Marketplaces | 11 Passing Tests`).
+  - **PillSync Stage:** Problem-outcome header, `390×844` Today Home device frame alongside an inline SVG architecture flow, `Preview` / `Architecture` / `RTL / OCR` / `Live Window` tabs, interactive 3-step Rx decode slider + 7-Indian-language toggle (`EN / HI / UR RTL / TE / BN / MR / TA`), and a 3-cell `1.5px`-divided `tabular-nums` strip (`v2.9 APK | 7 Languages | 15 Test Suites`).
+- **60-Second Walkthrough Switcher (`WalkthroughSwitcher.tsx`) & Core Modules Ledger:** 3-track step-by-step system walkthrough directly after the stages, plus a `1.5px` hairline-divided `Core modules / Sandbox` ledger directly below Engineering Stack linking straight to `compatibilityEngine.ts`, `partComparison.ts`, `pillsync-proxy`, and `Encrypted .pillsync.json` on GitHub.
 
 ---
 

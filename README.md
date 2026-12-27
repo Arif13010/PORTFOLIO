@@ -2,9 +2,9 @@
 
 **Live Site:** [portfolio.syedaafaqarif2021.workers.dev](https://portfolio.syedaafaqarif2021.workers.dev) · **GitHub:** [github.com/Arif13010](https://github.com/Arif13010)
 
-Personal developer portfolio built with **React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, and GSAP**. Designed around a **Warm Editorial Paper (`#F4F1EA`) & Matte Obsidian (`#0D0D0C`)** system with `#FF4D1F` Vermilion accents, showcasing deterministic web systems and offline-first Android tools.
+Personal developer portfolio built with **React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, and Lucide React**. Styled with a 2-skin structural system (**`industrial`** `#F2EFE9` canvas / `#B82E00` burnt-rust accent and **`hardware`** `#0C0D0C` canvas / `#00E676` green accent), single **`Space Grotesk`** typography (`tabular-nums`), `12px` radius, and `1.5px` structural grid borders.
 
-![RigForge AI Preview](public/projects/rigforge-ai.png)
+![RigForge AI Preview](public/projects/rigforge-ai.webp)
 
 ## Featured Systems
 
@@ -21,13 +21,14 @@ Personal developer portfolio built with **React 19, TypeScript, Vite 6, Tailwind
 
 ## Portfolio Architecture & Accessibility
 
-- **Dual-System Hero & Asymmetric Bento Grid:** Interactive switcher for RigForge AI and PillSync, 12-column Bento cards, and verifiable metric links backed directly by GitHub repos and releases.
-- **Interactive Showcases:** `<DepthCarousel />` 3D screenshot archive, `<ScrollReveal />` headings, `<SpotlightCard />` cursor highlights, and a desktop `<FloatingDock />`.
-- **Accessibility & Print:** Keyboard focus-trapped modals (`useDialogFocus`), `prefers-reduced-motion` support, and an ATS-friendly `@media print` resume sheet.
+- **2-Skin Hardware Switcher & `// dev_focus.log` Hero Widget:** Solid opaque sticky header switching between `industrial` and `hardware` skins with `SPRING_TACTILE` physics, paired with a live Hyderabad `IST` clock (`tabular-nums`), project focus tabs, `Inspect +` trigger, and 1-click email copy.
+- **Interactive Product Stages & `Live Window` Tabs:** Full-bleed 12-column stages for RigForge AI (`Overview`, `8-Slot Builder`, `Rules Engine`, and `Live Window` interactive INR/USD + clearance check) and PillSync (`Preview`, `Architecture`, `RTL / OCR`, and `Live Window` 7-language decoder), each with 3-cell `tabular-nums` verified metric strips.
+- **60-Second Walkthrough Switcher & Core Modules Ledger:** Interactive 3-track technical walkthrough (`WalkthroughSwitcher`) and a `1.5px` hairline-divided `Core modules / Sandbox` ledger directly below Engineering Stack linking straight to `compatibilityEngine.ts`, `partComparison.ts`, `pillsync-proxy`, and `Encrypted .pillsync.json` on GitHub.
+- **Accessibility, Security Headers & Print:** Native `<dialog>` case-study modal (`ProjectModal`) with keyboard/Escape focus return, `prefers-reduced-motion` support, Cloudflare security headers (`public/_headers`), and an ATS-friendly `@media print` resume sheet.
 
 ## Verification & Local Development
 
-CI runs automatically on push/PR via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+CI runs on push/PR via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ```bash
 npm ci
